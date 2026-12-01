@@ -114,6 +114,7 @@ MARGEN_ESPERA = 20.0  # s antes de la media: empezar a intentarlo un poco antes 
 PESTANA_INDURA = (490, 292)  # la ultima pestana de la ventana de union (medido en la ventana nueva, 2026-11-27;
 # en 258 tocaba fuera de la pestana, la ventana se cerraba y se quedaba en bucle)
 OK_UNION = (277, 869)
+PUNTO_DAILY = (270, 150)  # la pestana Daily del menu Battle (captura real, 2026-12-01)
 PUNTO_UNIRSE = (491, 238)  # "Join Real-time" del menu Death Match (captura real, 2026-12-01)
 ESPERA_DESCONOCIDA = 15.0  # s con una pantalla sin reconocer antes de volver atras
 
@@ -265,12 +266,9 @@ class DemonioTiempoReal(Modo):
             return "elegir"
         conocida = (self.clic_si(juego.ok, p, o)  # avisos que tapan el menu
                     | self.clic_si(juego.menu_batalla, p, o, umbral=0.6, espera=1.0))
-        if not conocida and self.clic_si(juego.pestana_daily, p, o, umbral=0.85, espera=1.0):
-            # Menu Battle en Weekly o Season/Event: Death Match esta en Daily
-            self.log("Paso a la pestaña Daily (ahí está Death Match).", "debug")
-            conocida = True
         conocida = conocida or (self.clic_si(BOSS_BATTLE, p, o, umbral=0.75, espera=1.0)
                                 | self.clic_si(TIEMPO_REAL, p, o, umbral=0.75, espera=1.0))
+        conocida = conocida or self._pasar_a_daily(p, o)
         if not conocida and DM_INDURA.esta(p, 0.85):
             # Menu Death Match pero el icono de "Join Real-time" no llega al umbral (en las capturas da 0,85 contra
             # 0,75: poco margen). La tarjeta de Indura si se reconoce: se toca el sitio del boton.
@@ -296,6 +294,20 @@ class DemonioTiempoReal(Modo):
             self.log("Llevo 3 min sin reconocer la pantalla. Te mando una foto al móvil.", "aviso")
             avisos.enviar(f"LumenFarm ({self.nombre}): llevo 3 min sin reconocer la pantalla del juego.", p)
         return None
+
+    def _pasar_a_daily(self, p, o) -> bool:
+        """Menu Battle en otra pestana (el juego recuerda la ultima: tras las bestias se abre en Weekly) y Death Match
+        no se ve: se toca Daily. Llamar despues de buscar Death Match, para no tocar Daily estando ya en ella.
+        Si la imagen de la pestana no coincide, el contenido de Weekly ("Demonic Beast Battle") basta para tocar su
+        sitio (el usuario, 2026-12-01: "no va a Daily"). True si toco."""
+        if self.clic_si(juego.pestana_daily, p, o, umbral=0.75, espera=1.0):
+            self.log("Paso a la pestaña Daily (ahí está Death Match).", "info")
+            return True
+        if juego.nido_criaturas.esta(p, 0.75):
+            self.log("Menú Battle en Weekly: toco la pestaña Daily (ahí está Death Match).", "info")
+            entrada.clic(PUNTO_DAILY, o, espera=1.0)
+            return True
+        return False
 
     def elegir(self, p, o):
         if not VENTANA_UNION.esta(p, 0.85):
@@ -526,13 +538,11 @@ class DemonioTiempoReal(Modo):
         if self.clic_si(DM_INDURA, p, o, umbral=0.75, espera=1.5):
             self.desconocida_desde = None
             return None
-        conocida = self.clic_si(juego.menu_batalla, p, o, umbral=0.6, espera=1.0)
-        if not conocida and self.clic_si(juego.pestana_daily, p, o, umbral=0.85, espera=1.0):
-            # Menu Battle en Weekly (el juego recuerda la ultima pestana): Death Match esta en Daily. Sin esto
-            # volvia atras, entraba otra vez en Weekly y asi sin parar (el arreglo de la 0.48.2 solo era al buscar).
-            self.log("Paso a la pestaña Daily (ahí está Death Match).", "debug")
-            conocida = True
-        conocida = conocida or self.clic_si(BOSS_BATTLE, p, o, umbral=0.75, espera=1.0)
+        # Menu Battle en Weekly: sin pasar a Daily volvia atras, entraba otra vez en Weekly y asi sin parar (el
+        # arreglo de la 0.48.2 solo era al buscar partidas)
+        conocida = (self.clic_si(juego.menu_batalla, p, o, umbral=0.6, espera=1.0)
+                    or self.clic_si(BOSS_BATTLE, p, o, umbral=0.75, espera=1.0)
+                    or self._pasar_a_daily(p, o))
         minutos = float(self.valores["minutos_sin_invitacion"])
         if minutos and ahora - self.buscando_desde > minutos * 60:
             self.log(f"{minutos:.0f} min sin poder abrir la sala de Indura. Termino.", "aviso")

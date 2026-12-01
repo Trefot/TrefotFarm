@@ -205,3 +205,49 @@ class EnviarSolicitudEnWeekly(unittest.TestCase):
         self.assertEqual(len(toques), 1)
         x, y, w, h = toques[0]
         self.assertTrue(238 <= x <= 302 and 139 <= y <= 161, toques)
+
+
+class DailyPorElContenidoDeWeekly(unittest.TestCase):
+    """"No va a Daily" (el usuario, 2026-12-01): si la imagen de la pestana Daily no coincide, el contenido de Weekly
+    basta para tocar su sitio. Y estando ya en Daily nunca se toca Daily: se va a Death Match."""
+
+    def _toques(self, captura, partidas, sin_pestana=False):
+        from unittest import mock
+        from lumen import entrada
+        m = I.Indura({"nivel": "Chaos", "partidas": partidas, "minutos_sin_invitacion": 0})
+        m.log = lambda *a, **k: None
+        toques = []
+        parches = [mock.patch.object(entrada, "clic", lambda pt, o, espera=0: toques.append(pt))]
+        if sin_pestana:
+            parches.append(mock.patch.object(juego.pestana_daily, "buscar", lambda *a, **k: None))
+        for pa in parches:
+            pa.start()
+            self.addCleanup(pa.stop)
+        p = cv2.imread(str(Path(__file__).with_name(captura)))
+        (m.abrir_sala if partidas == I.ENVIAR else m.ir_a_indura)(p, (0, 0))
+        return toques
+
+    def test_weekly_sin_imagen_de_la_pestana(self):
+        for partidas in (I.BUSCAR, I.ENVIAR):
+            self.assertEqual(self._toques("menu_weekly_2026.png", partidas, sin_pestana=True), [I.PUNTO_DAILY],
+                             partidas)
+
+    def test_el_punto_cae_en_la_pestana_daily(self):
+        p = cv2.imread(str(Path(__file__).with_name("menu_weekly_2026.png")))
+        x, y, w, h = juego.pestana_daily.buscar(p, 0.75)
+        self.assertTrue(x <= I.PUNTO_DAILY[0] <= x + w + 20 and y <= I.PUNTO_DAILY[1] <= y + h)
+
+    def test_en_daily_va_a_death_match(self):
+        for partidas in (I.BUSCAR, I.ENVIAR):
+            toques = self._toques("menu_batalla_2026.png", partidas)
+            self.assertEqual(len(toques), 1, partidas)
+            x, y, w, h = toques[0]
+            self.assertTrue(740 < y < 790, (partidas, toques))
+
+    def test_weekly_no_se_ve_en_otras_pantallas(self):
+        for nombre in ("menu_batalla_2026.png", "indura_sala/menu_death_match.jpg", "niveles_demonio_2026.png",
+                       "indura_sala/niveles.jpg", "botin_sa/menu_fuerte_solgres.png", "oro_lista_pisos.png"):
+            p = cv2.imread(str(Path(__file__).with_name(nombre)) if "/" not in nombre
+                           else str(Path(__file__).parent / nombre))
+            self.assertFalse(juego.nido_criaturas.esta(p, 0.75), nombre)
+            self.assertFalse(juego.pestana_daily.esta(p, 0.75), nombre)
