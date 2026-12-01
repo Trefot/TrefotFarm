@@ -29,6 +29,12 @@ Etapas previstas:
 
 CAMBIOS
 -------
+0.48.5-alpha
+  - Indura, Enviar solicitud: la espera tras rendirse ya no se mide sola (crecia, iba en 4 min, y el PC se bloqueo).
+    Ahora es fija: 2:50 antes de volver a abrir la sala. En "Esperar tras salir" se puede poner otra (0 = 2:50).
+  - Indura y demas demonios: reconocen la ventana de la pocion de estamina (la de Fuerte Solgres) y usan una. En
+    Enviar solicitud el que invita se quedaba en esa ventana en bucle sin poder abrir la sala.
+
 0.48.4-alpha
   - requirements.txt con la version exacta de cada paquete (las que se instalaban hasta hoy). Antes, una version
     nueva podia romper Lumen en una PC recien instalada (OpenCV 5 ya no trae algo que Lumen usa). Al actualizar,
