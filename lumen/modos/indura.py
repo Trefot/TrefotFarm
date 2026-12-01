@@ -114,6 +114,8 @@ MARGEN_ESPERA = 20.0  # s antes de la media: empezar a intentarlo un poco antes 
 PESTANA_INDURA = (490, 292)  # la ultima pestana de la ventana de union (medido en la ventana nueva, 2026-11-27;
 # en 258 tocaba fuera de la pestana, la ventana se cerraba y se quedaba en bucle)
 OK_UNION = (277, 869)
+PUNTO_UNIRSE = (491, 238)  # "Join Real-time" del menu Death Match (captura real, 2026-12-01)
+ESPERA_DESCONOCIDA = 15.0  # s con una pantalla sin reconocer antes de volver atras
 
 # PC lentos (maquina virtual, prueba de la 0.13.1): mirar la pantalla tarda tanto que el bot veia la invitacion
 # tarde y tocaba despues de los 9.3 s. Lo que pase de lo normal en un PC rapido se descuenta de la espera.
@@ -269,13 +271,27 @@ class DemonioTiempoReal(Modo):
             conocida = True
         conocida = conocida or (self.clic_si(BOSS_BATTLE, p, o, umbral=0.75, espera=1.0)
                                 | self.clic_si(TIEMPO_REAL, p, o, umbral=0.75, espera=1.0))
+        if not conocida and DM_INDURA.esta(p, 0.85):
+            # Menu Death Match pero el icono de "Join Real-time" no llega al umbral (en las capturas da 0,85 contra
+            # 0,75: poco margen). La tarjeta de Indura si se reconoce: se toca el sitio del boton.
+            self.log("Menú Death Match: toco «Join Real-time».", "debug")
+            self.clic_si(DM_INDURA, p, o, umbral=0.85, punto=PUNTO_UNIRSE, espera=1.0)
+            conocida = True
         if conocida:
             self.desconocida_desde, self.avisado_desconocida = None, False
             return None
-        # Nada conocido en pantalla: en una prueba el bot se quedo asi 6 min sin decir nada. A los 3 min,
-        # aviso al movil con la foto (una vez) para que el jugador mire que paso.
-        self.desconocida_desde = self.desconocida_desde or time.time()
-        if not self.avisado_desconocida and time.time() - self.desconocida_desde > 180:
+        # Nada conocido en pantalla. Antes se quedaba quieto en silencio (en una prueba 6 min): ahora lo dice, a los
+        # ESPERA_DESCONOCIDA s vuelve atras (un menu de mas: hacia la Taberna) y a los 3 min manda la foto al movil.
+        ahora = time.time()
+        if self.desconocida_desde is None:
+            self.desconocida_desde = ahora
+            self.log("No reconozco esta pantalla: espero un poco y, si sigue, vuelvo atrás.", "aviso")
+        if (ahora - self.desconocida_desde >= ESPERA_DESCONOCIDA
+                and ahora - getattr(self, "atras_en", 0.0) >= ESPERA_DESCONOCIDA):
+            self.atras_en = ahora
+            if self.clic_si(ATRAS, p, o, umbral=0.75, espera=1.0):
+                self.log("Sigo sin reconocer la pantalla: vuelvo atrás.", "aviso")
+        if not self.avisado_desconocida and ahora - self.desconocida_desde > 180:
             self.avisado_desconocida = True
             self.log("Llevo 3 min sin reconocer la pantalla. Te mando una foto al móvil.", "aviso")
             avisos.enviar(f"LumenFarm ({self.nombre}): llevo 3 min sin reconocer la pantalla del juego.", p)
@@ -510,8 +526,13 @@ class DemonioTiempoReal(Modo):
         if self.clic_si(DM_INDURA, p, o, umbral=0.75, espera=1.5):
             self.desconocida_desde = None
             return None
-        conocida = (self.clic_si(juego.menu_batalla, p, o, umbral=0.6, espera=1.0)
-                    | self.clic_si(BOSS_BATTLE, p, o, umbral=0.75, espera=1.0))
+        conocida = self.clic_si(juego.menu_batalla, p, o, umbral=0.6, espera=1.0)
+        if not conocida and self.clic_si(juego.pestana_daily, p, o, umbral=0.85, espera=1.0):
+            # Menu Battle en Weekly (el juego recuerda la ultima pestana): Death Match esta en Daily. Sin esto
+            # volvia atras, entraba otra vez en Weekly y asi sin parar (el arreglo de la 0.48.2 solo era al buscar).
+            self.log("Paso a la pestaña Daily (ahí está Death Match).", "debug")
+            conocida = True
+        conocida = conocida or self.clic_si(BOSS_BATTLE, p, o, umbral=0.75, espera=1.0)
         minutos = float(self.valores["minutos_sin_invitacion"])
         if minutos and ahora - self.buscando_desde > minutos * 60:
             self.log(f"{minutos:.0f} min sin poder abrir la sala de Indura. Termino.", "aviso")

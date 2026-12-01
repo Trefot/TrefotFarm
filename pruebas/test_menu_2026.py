@@ -134,3 +134,74 @@ class DeathMatchEnDaily(unittest.TestCase):
         self.assertEqual(len(toques), 1)
         x, y, w, h = toques[0]
         self.assertTrue(160 < x + w / 2 < 270 and 740 < y < 790, toques)
+
+
+class MenuDeathMatchSinIcono(unittest.TestCase):
+    """Indura (Buscar partidas): en el menu Death Match no encontraba "Join Real-time" y se quedaba congelado sin
+    decir nada (2026-12-01). Ahora reconoce el menu por la tarjeta de Indura y, ante una pantalla desconocida, lo dice
+    y vuelve atras."""
+
+    def setUp(self):
+        from unittest import mock
+        from lumen import entrada
+        self.m = I.Indura({"nivel": "Chaos", "partidas": I.BUSCAR})
+        self.mensajes, self.toques = [], []
+        self.m.log = lambda texto, *a, **k: self.mensajes.append(texto)
+        parche = mock.patch.object(entrada, "clic", lambda pt, o, espera=0: self.toques.append(pt))
+        parche.start()
+        self.addCleanup(parche.stop)
+
+    def _captura(self, nombre):
+        return cv2.imread(str(Path(__file__).parent / nombre))
+
+    def test_toca_join_real_time_con_el_icono(self):
+        self.m.ir_a_indura(self._captura("indura_sala/menu_death_match.jpg"), (0, 0))
+        self.assertEqual(len(self.toques), 1)
+        x, y, w, h = self.toques[0]
+        self.assertTrue(460 <= x + w / 2 <= 520 and 215 <= y + h / 2 <= 260, self.toques)
+
+    def test_sin_icono_toca_el_sitio_del_boton(self):
+        from unittest import mock
+        with mock.patch.object(I.TIEMPO_REAL, "buscar", lambda *a, **k: None):
+            self.assertIsNone(self.m.ir_a_indura(self._captura("indura_sala/menu_death_match.jpg"), (0, 0)))
+        self.assertEqual(self.toques, [I.PUNTO_UNIRSE])
+        self.assertIsNone(self.m.desconocida_desde)
+
+    def test_la_tarjeta_no_se_confunde_con_otras_pantallas(self):
+        for nombre in ("menu_batalla_2026.png", "menu_weekly_2026.png", "indura_sala/niveles.jpg",
+                       "niveles_demonio_2026.png", "botin_sa/menu_fuerte_solgres.png"):
+            self.assertFalse(I.DM_INDURA.esta(self._captura(nombre), 0.85), nombre)
+
+    def test_pantalla_desconocida_lo_dice_y_vuelve_atras(self):
+        from unittest import mock
+        reloj = [1000.0]
+        atras = []
+        self.m.clic_si = lambda plantilla, p, o, **k: plantilla is I.ATRAS and not atras.append(1)
+        with mock.patch.object(I.time, "time", lambda: reloj[0]), \
+                mock.patch.object(I.Plantilla, "esta", lambda *a, **k: False), \
+                mock.patch.object(I.avisos, "enviar"):
+            self.m.ir_a_indura(None, (0, 0))
+            self.assertTrue(any("No reconozco" in t for t in self.mensajes))
+            self.assertEqual(atras, [])
+            reloj[0] += I.ESPERA_DESCONOCIDA
+            self.m.ir_a_indura(None, (0, 0))
+            self.assertEqual(atras, [1])
+            reloj[0] += 1
+            self.m.ir_a_indura(None, (0, 0))
+            self.assertEqual(atras, [1], "no vuelve atras en cada paso")
+
+
+class EnviarSolicitudEnWeekly(unittest.TestCase):
+    """Enviar solicitud: con el menu Battle en Weekly volvia atras y entraba otra vez en Weekly sin parar."""
+
+    def test_en_weekly_toca_daily(self):
+        from unittest import mock
+        from lumen import entrada
+        m = I.Indura({"nivel": "Chaos", "partidas": I.ENVIAR, "minutos_sin_invitacion": 0})
+        m.log = lambda *a, **k: None
+        toques = []
+        with mock.patch.object(entrada, "clic", lambda pt, o, espera=0: toques.append(pt)):
+            m.abrir_sala(cv2.imread(str(Path(__file__).with_name("menu_weekly_2026.png"))), (0, 0))
+        self.assertEqual(len(toques), 1)
+        x, y, w, h = toques[0]
+        self.assertTrue(238 <= x <= 302 and 139 <= y <= 161, toques)
