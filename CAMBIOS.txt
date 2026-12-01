@@ -29,6 +29,10 @@ Etapas previstas:
 
 CAMBIOS
 -------
+0.47.5-alpha
+  - Indura, Enviar solicitud: con las dos cuentas listas, el que invita pulsa "Death Match Start" (antes se quedaba
+    esperando en la sala).
+
 0.47.4-alpha
   - Indura, Enviar solicitud: no entraba a Indura. Se creia ya en la sala por un texto que tambien se parecia en el
     menu Death Match; y si no reconocia la pantalla de niveles o la sala, pulsaba atras al momento y entraba y

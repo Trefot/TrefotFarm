@@ -12,7 +12,7 @@ from lumen.vision import leer_imagen
 CARPETA = Path(__file__).with_name("indura_sala")
 F = {n: leer_imagen(CARPETA / f"{n}.jpg") for n in ("menu_death_match", "niveles", "sala_vacia", "invitar_favoritos",
                                                      "invitar_amigos", "sala_con_amigo", "pelea", "rendirse",
-                                                     "despues_de_salir")}
+                                                     "despues_de_salir", "sala_lista_empezar")}
 NEGRA = np.zeros((940, 550, 3), np.uint8)
 
 
@@ -151,6 +151,15 @@ class Flujo(unittest.TestCase):
             reloj[0] += 6
             self.m.abrir_sala(NEGRA, (0, 0))
             self.assertIn("back", self.clics)
+
+    def test_los_dos_listos_pulsa_death_match_start(self):
+        self.m.abrir_sala(F["sala_vacia"], (0, 0))
+        self.m.listo_en = M.time.time()  # ya pulso Preparation Complete
+        self.assertIsNone(self.m.sala_propia(F["sala_lista_empezar"], (0, 0)))
+        self.assertEqual(self.clics, ["sala_empezar"])
+        self.assertTrue(M.SALA_EMPEZAR.esta(F["sala_lista_empezar"], 0.8))
+        for otra in ("sala_vacia", "sala_con_amigo", "menu_death_match", "pelea"):
+            self.assertFalse(M.SALA_EMPEZAR.esta(F[otra], 0.8), otra)
 
     def test_tres_cartas_y_se_rinde(self):
         self.m._empezar_pelea_corta()
