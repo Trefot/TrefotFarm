@@ -11,6 +11,7 @@ from PyQt5.QtWidgets import (
 )
 from lumen import config, historial, metas
 from lumen.gui import tema
+from lumen.gui.metas import miles
 from lumen.gui.actualizaciones import PanelActualizaciones
 from lumen.gui.heroes_nuevos import PanelHeroesNuevos
 from lumen.gui.aventura import PanelAventura, escena_taberna
@@ -317,7 +318,7 @@ class PaginaObjetivos(Pagina):
         objetivos = metas.cargar()
         for meta in objetivos:
             w, c = panel(
-                meta.nombre, f"{meta.actual} de {meta.quiero} · Faltan {meta.faltan}"
+                meta.nombre, f"{miles(meta.actual)} de {miles(meta.quiero)} · Faltan {miles(meta.faltan)}"
             )
             progreso = QProgressBar()
             progreso.setRange(0, max(1, meta.quiero))

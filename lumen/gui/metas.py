@@ -1,5 +1,5 @@
-"""Metas de material en la interfaz, sin ventanas: la fila "Metas" (los materiales de un contenido, cada
-uno una vez y sin %) y la franja que se abre debajo al tocar uno (tengo / quiero, donde sale mas).
+"""Metas de material en la interfaz, sin ventanas: la fila "Metas" (solo los materiales con meta activa; "+" despliega
+los demas materiales del contenido) y la franja que se abre debajo al tocar uno (tengo / quiero, donde sale mas).
 Inicio usa las dos; Farmear, la fila (al tocar un material lleva a Inicio con su franja abierta)."""
 
 from PyQt5.QtCore import Qt, QTimer, pyqtSignal
@@ -12,6 +12,15 @@ from lumen.modos import MODOS
 
 ICONO = "mdi6.bullseye-arrow"
 GUARDAR_MS = 800  # tras teclear un numero, guardar cuando se deja de escribir
+
+
+def miles(n: int) -> str:
+    """29808 -> '29.808' (con cifras grandes, como las de los fragmentos, se leia mal)."""
+    return f"{int(n):,}".replace(",", ".")
+
+
+def cuenta_meta(meta: metas.Meta) -> str:
+    return f"{miles(meta.actual)}/{miles(meta.quiero)}"
 
 
 def barra(actual: int, quiero: int, alto: int = 6, ancho: int | None = None) -> QProgressBar:
@@ -71,7 +80,8 @@ def estimacion(meta: metas.Meta) -> str:
 
 
 class FilaMateriales(QWidget):
-    """'Metas': los materiales de un destino. Con meta: borde dorado, barrita y '12/40'."""
+    """'Metas': los materiales de un destino con meta activa (borde dorado, barrita y '12/40'). Los que no tienen meta no
+    salen (el usuario, 2026-12-01): la casilla "+" los despliega para ponerle meta a uno."""
 
     tocado = pyqtSignal(str)  # objeto
 
@@ -91,9 +101,14 @@ class FilaMateriales(QWidget):
         capa.addLayout(self.fila)
         if centrar:
             capa.addStretch()
-        self.objetos: list[str] = []
+        self.objetos: list[str] = []  # todos los materiales del destino (salgan o no en la fila)
+        self.ver_todos = False  # "+" pulsado: se ven tambien los materiales sin meta
+        self._pintado: tuple | None = None  # (id_destino, todas, abierto) para repintar al tocar "+"
 
     def pintar(self, id_destino: str, todas: list[metas.Meta], abierto: str | None = None):
+        if self._pintado and self._pintado[0] != id_destino:
+            self.ver_todos = False  # otro destino: empieza recogida
+        self._pintado = (id_destino, todas, abierto)
         while self.fila.count():
             w = self.fila.takeAt(0).widget()
             if w:
@@ -101,8 +116,37 @@ class FilaMateriales(QWidget):
         lista = materiales(id_destino)
         self.objetos = [p.objeto for p in lista]
         self.titulo.setVisible(bool(lista))
-        for p in lista:
-            self.fila.addWidget(self._casilla(id_destino, p, metas.de(p.objeto, todas), p.objeto == abierto))
+        con_meta = {p.objeto: metas.de(p.objeto, todas) for p in lista}
+        visibles = [p for p in lista if self.ver_todos or con_meta[p.objeto] or p.objeto == abierto]
+        for p in visibles:
+            self.fila.addWidget(self._casilla(id_destino, p, con_meta[p.objeto], p.objeto == abierto))
+        if len(visibles) < len(lista) or self.ver_todos:
+            self.fila.addWidget(self._casilla_mas(len(lista) - len(visibles)))
+        self.fila.addStretch(1)  # con pocas casillas, que no se estiren a lo ancho
+
+    def _casilla_mas(self, ocultos: int) -> QFrame:
+        """'+': despliega los materiales sin meta; '−' los vuelve a recoger."""
+        casilla = QFrame(objectName=self.nombre_casilla)
+        casilla.setCursor(Qt.PointingHandCursor)
+        capa = QVBoxLayout(casilla)
+        capa.setContentsMargins(3, 3, 3, 2)
+        dibujo = QLabel(alignment=Qt.AlignCenter)
+        dibujo.setPixmap(iconos.pixmap("mdi6.minus" if self.ver_todos else "mdi6.plus", self.tam, tema.TENUE))
+        capa.addWidget(dibujo)
+        capa.addSpacing(5)
+        casilla.setToolTip("Ocultar los materiales sin meta" if self.ver_todos else
+                           f"Ver los otros {ocultos} materiales para ponerte una meta")
+        casilla.mousePressEvent = lambda _e: self._alternar()
+        return casilla
+
+    def _alternar(self):
+        self.ver_todos = not self.ver_todos
+        if self._pintado:
+            self.pintar(*self._pintado)
+
+    def _tocar(self, objeto: str):
+        self.ver_todos = False  # elegido el material: la fila se recoge (el suyo sigue a la vista mientras se edita)
+        self.tocado.emit(objeto)
 
     def _casilla(self, id_destino: str, p: premios.Premio, meta: metas.Meta | None, abierta: bool) -> QFrame:
         casilla = QFrame(objectName=self.nombre_casilla)
@@ -120,10 +164,10 @@ class FilaMateriales(QWidget):
         if meta:
             color = tema.OK if meta.completa else tema.ACENTO
             capa.addWidget(barra(meta.actual, meta.quiero, 4, self.tam), 0, Qt.AlignHCenter)
-            cuenta.setText(f"{meta.actual}/{meta.quiero}")
+            cuenta.setText(cuenta_meta(meta))
             cuenta.setStyleSheet(f"color: {color}; font-weight: 700; font-size: 8pt;")
             borde = f"2px solid {color}"
-            ayuda = f"<b>Meta: {meta.actual} de {meta.quiero}</b><br>" + ayuda
+            ayuda = f"<b>Meta: {miles(meta.actual)} de {miles(meta.quiero)}</b><br>" + ayuda
         else:
             capa.addSpacing(5)
             borde = f"2px solid {tema.ACENTO}" if abierta else ""
@@ -132,7 +176,7 @@ class FilaMateriales(QWidget):
         if borde:
             casilla.setStyleSheet(f"QFrame#{self.nombre_casilla} {{ border: {borde}; }}")
         casilla.setToolTip(ayuda)
-        casilla.mousePressEvent = lambda _e, o=p.objeto: self.tocado.emit(o)
+        casilla.mousePressEvent = lambda _e, o=p.objeto: self._tocar(o)
         return casilla
 
 
@@ -207,7 +251,7 @@ class EditorMeta(QFrame):
         nueva = meta is None
         if nueva:  # aun no es meta: unas 10 victorias de botin como punto de partida
             meta = metas.Meta(self.objeto, 0, max(10, round(mejor[1] * 10)) if mejor else 10, 0)
-        self.nombre.setText(f"<b>{info.get('nombre', self.objeto)}</b>" + ("" if nueva else f"  ·  {meta.actual} / {meta.quiero}"))
+        self.nombre.setText(f"<b>{info.get('nombre', self.objeto)}</b>" + ("" if nueva else f"  ·  {miles(meta.actual)} / {miles(meta.quiero)}"))
         self.donde.setText(estimacion(meta))
         for spin, valor in ((self.tengo, meta.actual), (self.quiero, meta.quiero)):
             if nueva or not spin.hasFocus():
