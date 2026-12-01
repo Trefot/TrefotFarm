@@ -29,6 +29,12 @@ Etapas previstas:
 
 CAMBIOS
 -------
+0.48.1-alpha
+  - Indura, Aceptar solicitud: desde el buzon pulsaba Accept pero no la ventana que sale despues ("Accept
+    Invitation") y se quedaba ahi. Ahora la acepta tambien (aunque el titulo no se reconozca con el buzon detras).
+  - Botin de Indura (y demas Death Match): la pantalla de victoria pone los objetos en otro sitio que la de las
+    bestias y no se leia ninguno (salia la victoria pero no el botin). Las fotos ya guardadas se vuelven a leer solas.
+
 0.48.0-alpha
   - Indura, Enviar solicitud: tras rendirse ya no intenta abrir la sala en cuanto sale. Espera lo que suele tardar
     tu cuenta principal en acabar Indura: lo mide solo (desde que se rinde hasta que la sala vuelve a abrirse) y

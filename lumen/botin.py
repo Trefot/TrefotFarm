@@ -33,6 +33,11 @@ from lumen.vision import guardar_imagen, leer_imagen
 
 COLUMNAS_X = [85 + 81 * i for i in range(5)]
 FILAS_Y = {1: [405], 2: [362, 449], 3: [319, 406, 493]}
+# Victoria de Death Match (Indura, demonios): una fila de 5 algo mas abajo y a la izquierda (5 fotos del usuario,
+# 2026-12-01). Con la rejilla de las bestias no se encontraba ninguna casilla y el botin salia vacio.
+COLUMNAS_X_DM = [42 + 81 * i for i in range(5)]
+FILAS_Y_DM = {1: [414]}
+REJILLAS = [(COLUMNAS_X, FILAS_Y), (COLUMNAS_X_DM, FILAS_Y_DM)]
 LADO = 63
 ZONA_ORO = (85, 540, 175, 572)  # x1, y1, x2, y2: "24,000" a la derecha de la moneda
 UMBRAL_OBJETO = 0.88  # parecido minimo de forma para decir que dos iconos son el mismo objeto
@@ -130,10 +135,11 @@ def casillas(pantalla) -> list[tuple[int, int]]:
     Por el marco de cada casilla de la rejilla: con los bordes sueltos veia 1 de 5 (el texto "Guaranteed Reward"
     tapa el borde de abajo) y, sin bordes, el fondo claro del pajaro pasaba por 8 objetos (2026-11-13)."""
     mejor = []
-    for ys in FILAS_Y.values():
-        encontradas = [(x, y) for y in ys for x in COLUMNAS_X if marco(pantalla, x, y) >= MARCO_MIN]
-        if len(encontradas) > len(mejor):
-            mejor = encontradas
+    for columnas, filas in REJILLAS:  # la de las bestias primero: en un empate, se queda con ella
+        for ys in filas.values():
+            encontradas = [(x, y) for y in ys for x in columnas if marco(pantalla, x, y) >= MARCO_MIN]
+            if len(encontradas) > len(mejor):
+                mejor = encontradas
     return mejor
 
 

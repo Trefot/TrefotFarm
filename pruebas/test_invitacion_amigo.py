@@ -70,9 +70,14 @@ class Esperar(unittest.TestCase):
             self.assertEqual(clics, ["sobre"])
             self.assertIsNone(self.m.esperar_amigo(buzon, (0, 0)))  # pestana Invites
             self.assertEqual(clics[-1], "pestana_invites")
-            self.assertEqual(self.m.esperar_amigo(invites, (0, 0)), "preparar")
-        x, y, w, h = self.toques[-1]
-        self.assertTrue(420 < x + 9 < 520 and 370 < y < 520)  # el Accept verde de la fila de Indura
+            # pulsa el Accept de la fila y se queda: sale la ventana de la invitacion (foto del 2026-12-01)
+            self.assertIsNone(self.m.esperar_amigo(invites, (0, 0)))
+            x, y, w, h = self.toques[-1]
+            self.assertTrue(420 < x + 9 < 520 and 370 < y < 520)  # el Accept verde de la fila de Indura
+            # la ventana sale con el buzon detras: aunque el titulo no se reconozca, se acepta
+            with mock.patch.object(M.INVITACION_INDURA, "esta", return_value=False):
+                self.assertEqual(self.m.esperar_amigo(FOTO, (0, 0)), "preparar")
+        self.assertNotIn("ver_luego", clics)
 
     def test_buzon_sin_indura_cierra_y_espera(self):
         invites = leer_imagen(Path(__file__).with_name("indura_sala") / "buzon_invites.jpg").copy()

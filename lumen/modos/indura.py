@@ -416,7 +416,10 @@ class DemonioTiempoReal(Modo):
         if CARGANDO.esta(p, 0.8) or PREPARACION.esta(p, 0.8):
             self._fuera_de_sala()
             return "preparar"
-        if ACEPTAR_AMIGO.esta(p, 0.8) and not INVITACION_INDURA.esta(p, 0.8):
+        # Recien pulsado el Accept de una fila de Indura en el buzon, la ventana que sale es esa misma invitacion
+        # (se sabe que es de Indura aunque el titulo, con el buzon detras, no se reconozca)
+        del_buzon = time.time() - getattr(self, "buzon_aceptada_en", 0.0) < 15.0
+        if ACEPTAR_AMIGO.esta(p, 0.8) and not del_buzon and not INVITACION_INDURA.esta(p, 0.8):
             # Solo Indura (el usuario, 2026-12-01: "acepta cualquier invitacion, no solo la de Indura")
             if self.clic_si(VER_LUEGO, p, o, umbral=0.8, espera=1.5):
                 self.log("Invitación de otro demonio: la dejo para luego.", "aviso")
@@ -431,9 +434,11 @@ class DemonioTiempoReal(Modo):
             self._fuera_de_sala()
             return "preparar"
         if self._mirar_buzon(p, o):
-            self.buscando_desde = time.time()
-            self._fuera_de_sala()
-            return "preparar"
+            # El Accept del buzon abre la ventana "X is inviting you... Accept Invitation" (foto del usuario,
+            # 2026-12-01): antes se pasaba a la sala sin pulsarla y se quedaba ahi. Se sigue aqui y la siguiente
+            # vuelta la acepta como cualquier invitacion.
+            self.buzon_aceptada_en = self.buscando_desde = time.time()
+            return None
         self.clic_si(juego.ok, p, o)  # avisos que taparian la invitacion
         minutos = float(self.valores["minutos_sin_invitacion"])
         if minutos and time.time() - self.buscando_desde > minutos * 60:
@@ -449,7 +454,7 @@ class DemonioTiempoReal(Modo):
             for r in BUZON_ACEPTAR.buscar_todas(p, 0.85):
                 if any(0 <= r[1] - f[1] <= 50 for f in filas):  # el Accept de la misma fila (debajo del nombre)
                     entrada.clic(tuple(r), o, espera=2.0)
-                    self.log("¡Invitación de Indura en el buzón! Aceptada.", "ok")
+                    self.log("¡Invitación de Indura en el buzón! La abro.", "ok")
                     self.buzon_en = ahora
                     return True
             self.clic_si(BUZON_CERRAR, p, o, umbral=0.85, espera=1.0)  # nada de Indura: cerrar y seguir esperando
@@ -709,6 +714,8 @@ class DemonioTiempoReal(Modo):
     def preparar(self, p, o):
         ahora = time.time()
         self.sala_desde = self.sala_desde or ahora
+        if self.de_amigos and self.clic_si(ACEPTAR_AMIGO, p, o, umbral=0.8, espera=2.0):
+            return None  # una ventana de invitacion sin aceptar todavia (por si acaso)
         # "The party leader has left. Cannot proceed with battle." [OK] (foto del usuario, 2026-11-16): tapa la sala
         # y no se va solo. Antes nadie lo pulsaba y el bot se quedo ahi 5 h.
         if self.clic_si(juego.ok, p, o, espera=1.5):
