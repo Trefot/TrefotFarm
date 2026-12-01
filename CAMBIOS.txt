@@ -29,6 +29,10 @@ Etapas previstas:
 
 CAMBIOS
 -------
+0.48.2-alpha
+  - Demonios (Indura y los demas): si el menu Battle se abria en la pestana Weekly (el juego recuerda la ultima,
+    por ejemplo tras las bestias), no encontraba Death Match y se quedaba parado. Ahora pasa a Daily.
+
 0.48.1-alpha
   - Indura, Aceptar solicitud: desde el buzon pulsaba Accept pero no la ventana que sale despues ("Accept
     Invitation") y se quedaba ahi. Ahora la acepta tambien (aunque el titulo no se reconozca con el buzon detras).
