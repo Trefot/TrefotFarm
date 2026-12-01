@@ -1,17 +1,24 @@
+# Versiones fijas (Windows, Python 3.12): las que instalaba Instalar.bat el 2026-12-01.
+# Sin fijarlas, una version nueva puede romper Lumen en una PC recien instalada (OpenCV 5 quito
+# HOGDescriptor; OpenCV 4.13+ y numpy 2 no van con numpy 1.26). Para subir una, probarla antes:
+# cambiar aqui el numero, Instalar.bat en una PC y Probar.bat.
 numpy==1.26.1
-opencv-python
-PyQt5
-pyautogui
-pynput
-pywin32
-pyyaml
-requests
-qtawesome
+opencv-python==4.11.0.86
+PyQt5==5.15.11
+PyQt5-Qt5==5.15.2
+PyQt5-sip==12.20.1
+pyautogui==0.9.54
+pynput==1.8.2
+pywin32==312
+PyYAML==6.0.4
+requests==2.34.2
+QtAwesome==1.4.2
+QtPy==2.4.3
 # Lector de texto de Windows (captura de heroes)
-winrt-runtime
-winrt-Windows.Media.Ocr
-winrt-Windows.Graphics.Imaging
-winrt-Windows.Storage.Streams
-winrt-Windows.Foundation
-winrt-Windows.Foundation.Collections
-winrt-Windows.Globalization
+winrt-runtime==4.2.1
+winrt-Windows.Media.Ocr==4!10.0.28000.2957
+winrt-Windows.Graphics.Imaging==4!10.0.28000.2957
+winrt-Windows.Storage.Streams==4!10.0.28000.2957
+winrt-Windows.Foundation==4!10.0.28000.2957
+winrt-Windows.Foundation.Collections==4!10.0.28000.2957
+winrt-Windows.Globalization==4!10.0.28000.2957
