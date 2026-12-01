@@ -29,6 +29,12 @@ Etapas previstas:
 
 CAMBIOS
 -------
+0.48.6-alpha
+  - Indura y demas demonios con "Mis cartas": ganaba pero a veces tardaba mucho porque dejaba la pelea en AUTO (pega
+    menos). Bastaban 3 vistazos sin reconocer el equipo (una fraccion de segundo, con las cartas aun entrando); ahora
+    hacen falta 3 turnos. Y si la pelea empezaba sin ver la preparacion, arrastraba el AUTO de la anterior y no
+    jugaba cartas: ahora cada pelea empieza de cero.
+
 0.48.5-alpha
   - Indura, Enviar solicitud: la espera tras rendirse ya no se mide sola (crecia, iba en 4 min, y el PC se bloqueo).
     Ahora es fija: 2:50 antes de volver a abrir la sala. En "Esperar tras salir" se puede poner otra (0 = 2:50).
