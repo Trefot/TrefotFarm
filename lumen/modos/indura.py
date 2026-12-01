@@ -109,7 +109,9 @@ CADA_REINTENTO = 15.0  # s entre intentos de abrir la sala mientras la otra cuen
 # que se rinde hasta que la sala vuelve a abrirse, y se guarda (ultimas MEDIDAS_MAX) para las siguientes sesiones.
 MEDIDAS = LOGS / "indura_ayudas.json"
 MEDIDAS_MAX = 10
-MARGEN_ESPERA = 20.0  # s antes de la media: empezar a intentarlo un poco antes de que acabe
+# La espera medida crecia (iba en 4 min) y con tantos intentos el PC se bloqueo (el usuario, 2026-12-01): ahora es fija.
+# Lo medido solo se apunta en el registro.
+ESPERA_AYUDA = 170.0  # s tras rendirse antes de volver a abrir la sala (un poco menos de 3 min)
 
 PESTANA_INDURA = (490, 292)  # la ultima pestana de la ventana de union (medido en la ventana nueva, 2026-11-27;
 # en 258 tocaba fuera de la pestana, la ventana se cerraba y se quedaba en bucle)
@@ -652,15 +654,12 @@ class DemonioTiempoReal(Modo):
             pass  # sin guardar, la proxima vez se intenta antes; nunca para el bot
 
     def espera_tras_salir(self) -> float:
-        """Segundos que esperar tras rendirse: los de la opcion o, con 0, la media medida menos un margen."""
+        """Segundos que esperar tras rendirse: los de la opcion o, con 0 o vacia, ESPERA_AYUDA (fija)."""
         try:
             fija = float(self.valores.get("espera_ayuda") or 0)
         except (TypeError, ValueError):
             fija = 0.0
-        if fija > 0:
-            return fija
-        medidas = self.medidas()
-        return max(0.0, sum(medidas) / len(medidas) - MARGEN_ESPERA) if medidas else 0.0
+        return fija if fija > 0 else ESPERA_AYUDA
 
     def _rendido(self) -> str:
         self.bandera_en, self.ok_a_ciegas = 0.0, False
@@ -670,7 +669,7 @@ class DemonioTiempoReal(Modo):
         self.esperar_hasta = ahora + espera
         if espera >= 1:
             m, sg = divmod(int(espera), 60)
-            self.log(f"Espero {m}:{sg:02d} (lo que suele tardar tu equipo en Indura) antes de abrir la sala.")
+            self.log(f"Espero {m}:{sg:02d} antes de abrir la sala (mientras tu equipo acaba Indura).")
         self.victorias += 1  # cada ayuda completada cuenta como una
         self.log(f"Me rendí tras lanzar las cartas. Ayudas: {self.victorias}.", "ok")
         self._stats()
@@ -992,10 +991,9 @@ def _opciones(nivel: str, niveles: list[str], jugar: str, solicitudes: bool = Fa
                              "acepta las invitaciones que te manden, y juega normal. Enviar solicitud: abre la sala, "
                              "invita a Favoritos (deja ahí solo tu cuenta principal), lanza 3 cartas y se sale.")]
     if solicitudes:
-        partidas.append(Opcion("espera_ayuda", "Esperar tras salir (s, 0 = automático)", "entero", 0, maximo=3600,
+        partidas.append(Opcion("espera_ayuda", "Esperar tras salir (s, 0 = 2:50)", "entero", 0, maximo=3600,
                                ayuda="Enviar solicitud: tras rendirse, cuánto esperar antes de volver a abrir la sala "
-                                     "(lo que tarda tu cuenta principal en acabar Indura). Con 0, Lumen lo mide solo "
-                                     "y espera la media de las últimas 10 menos 20 s."))
+                                     "(lo que tarda tu cuenta principal en acabar Indura). Con 0 espera 2:50."))
     return (partidas if solicitudes else []) + [
         Opcion("nivel", "Nivel", "lista", nivel, opciones=niveles),
         Opcion("jugar", "Cómo pelear", "lista", jugar, opciones=["Inteligente", "Mis cartas", "AUTO"],

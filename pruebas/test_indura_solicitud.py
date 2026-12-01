@@ -212,7 +212,7 @@ if __name__ == "__main__":
 
 
 class EsperaTrasSalir(unittest.TestCase):
-    """Tras rendirse, esperar lo que suele tardar la otra cuenta antes de volver a abrir la sala (2026-12-01)."""
+    """Tras rendirse, esperar un tiempo fijo (2:50) antes de volver a abrir la sala (2026-12-01)."""
 
     def setUp(self):
         M.MEDIDAS.unlink(missing_ok=True)
@@ -235,34 +235,33 @@ class EsperaTrasSalir(unittest.TestCase):
             parche.start()
             self.addCleanup(parche.stop)
 
-    def test_sin_medidas_no_espera_y_mide_la_primera(self):
-        self.assertEqual(self.m.espera_tras_salir(), 0.0)
+    def test_espera_fija_y_apunta_lo_que_tardo(self):
+        M.MEDIDAS.write_text("[280, 320]", encoding="utf-8")  # lo medido ya no cambia la espera
+        self.assertEqual(self.m.espera_tras_salir(), M.ESPERA_AYUDA)
+        self.assertTrue(150 <= M.ESPERA_AYUDA < 180, "un poco menos de 3 min")
         self.m._rendido()
-        self.reloj[0] += 300  # 5 min hasta que la sala vuelve a abrirse
-        self.assertEqual(self.m.abrir_sala(F["sala_vacia"], (0, 0)), "sala_propia")
-        self.assertEqual(self.m.medidas(), [300.0])
-
-    def test_espera_la_media_menos_el_margen(self):
-        M.MEDIDAS.write_text("[280, 320]", encoding="utf-8")
-        self.assertEqual(self.m.espera_tras_salir(), 300 - M.MARGEN_ESPERA)
-        self.m._rendido()
-        self.reloj[0] += 60
+        self.reloj[0] += M.ESPERA_AYUDA - 10
         self.assertIsNone(self.m.abrir_sala(F["menu_death_match"], (0, 0)))
         self.assertEqual(self.clics, [])  # aun no entra a Indura
-        self.reloj[0] += 230
+        self.reloj[0] += 10
         self.m.abrir_sala(F["menu_death_match"], (0, 0))
         self.assertEqual(self.clics, ["dm_indura"])
+        self.reloj[0] += 60
+        self.assertEqual(self.m.abrir_sala(F["sala_vacia"], (0, 0)), "sala_propia")
+        self.assertEqual(self.m.medidas()[-1], M.ESPERA_AYUDA + 60)
 
     def test_la_opcion_manda(self):
-        M.MEDIDAS.write_text("[280, 320]", encoding="utf-8")
         self.m.valores["espera_ayuda"] = 120
         self.assertEqual(self.m.espera_tras_salir(), 120)
 
     def test_no_termina_por_minutos_mientras_espera(self):
-        M.MEDIDAS.write_text("[1800]", encoding="utf-8")  # 30 min, mas que "minutos sin invitaciones" (20)
+        self.m.valores["espera_ayuda"] = 1800  # 30 min, mas que "minutos sin invitaciones" (20)
         self.m._rendido()
         self.reloj[0] += 1790
         self.m.abrir_sala(F["menu_death_match"], (0, 0))  # no lanza TerminarModo
+        self.assertEqual(self.clics, [])
+        self.reloj[0] += 10
+        self.m.abrir_sala(F["menu_death_match"], (0, 0))
         self.assertEqual(self.clics, ["dm_indura"])
 
     def test_solo_guarda_las_ultimas(self):
