@@ -35,6 +35,11 @@ CAMBIOS
   - Indura y demas demonios: reconocen la ventana de la pocion de estamina (la de Fuerte Solgres) y usan una. En
     Enviar solicitud el que invita se quedaba en esa ventana en bucle sin poder abrir la sala.
 
+0.48.4-alpha
+  - requirements.txt con la version exacta de cada paquete (las que se instalaban hasta hoy). Antes, una version
+    nueva podia romper Lumen en una PC recien instalada (OpenCV 5 ya no trae algo que Lumen usa). Al actualizar,
+    Lumen reinstala las dependencias una vez.
+
 0.48.3-alpha
   - Indura y demas demonios, Buscar partidas: en el menu Death Match a veces no encontraba "Join Real-time" y se
     quedaba congelado sin decir nada. Ahora reconoce el menu por la tarjeta de Indura y toca el boton por su sitio.
