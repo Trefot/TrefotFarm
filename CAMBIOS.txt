@@ -29,11 +29,19 @@ Etapas previstas:
 
 CAMBIOS
 -------
-0.47.1-alpha
+0.47.3-alpha
   - Indura, Enviar solicitud: el que invita no pulsaba "Preparation Complete" (prueba en la maquina virtual). Ahora
     lo pulsa en cuanto la otra cuenta entra en la sala (antes esperaba a verla lista) y, si no reconoce el boton,
     toca su sitio. Si la otra cuenta ya esta lista y debajo de el sigue "Preparing for Battle", vuelve a pulsar.
     Si a los 90 s la pelea no empieza, manda una foto al movil.
+
+0.47.2-alpha
+- Indura: en la ventana nueva de Real-time Join Request tocaba su pestaña demasiado arriba; la ventana se cerraba y
+  se quedaba abriéndola y cerrándola sin parar. Ahora toca dentro de la pestaña y, tras 2 toques, sigue al nivel.
+
+0.47.1-alpha (2026-11-27)
+- Demonios con la ventana nueva de Real-time Join Request: Lumen lee el nombre del nivel (Normal, Hard, Extreme,
+  Hell, Chaos) y desliza la fila hasta encontrarlo. Antes repetia "No veo el nivel Normal de Red Demon".
 
 0.47.0-alpha
   - Indura: "Partidas" tiene ahora 3 modos (solo en Indura; los otros demonios vuelven a buscar como siempre):

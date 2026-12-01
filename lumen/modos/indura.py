@@ -36,7 +36,7 @@ import time
 
 import cv2
 
-from lumen import avisos, botin, cartas, entrada, estrategias, inteligencia, juego, ventana
+from lumen import avisos, botin, cartas, entrada, estrategias, inteligencia, juego, ocr, ventana
 from lumen.control import Detenido, control
 from lumen.ia import aprendizaje, diario
 from lumen.motor import Modo, Opcion, TerminarModo
@@ -50,6 +50,11 @@ VENTANA_UNION = P("demons/union_tiempo_real.png")  # titulo "Real-time Join Requ
 INDURA = P("demons/indura_lumen.png")  # pestana de Indura seleccionada (captura propia)
 NIVELES = {"Normal": P("demons/normal.png"), "Hard": P("demons/hard.png"), "Extreme": P("demons/extreme.png"),
            "Hell": P("demons/hell.png"), "Chaos": P("demons/chaos.png")}
+# Ventana nueva (actualizacion del 2026-11-27): los niveles son cartas en una fila que se desliza y su nombre tiene
+# otra letra. Se leen con OCR en la franja de los nombres; si el que toca no se ve, se desliza hacia el.
+ORDEN_NIVELES = ["Normal", "Hard", "Extreme", "Hell", "Chaos"]
+FRANJA_NIVELES = (590, 670)  # y de los nombres de las cartas
+DESLIZAR_NIVELES = ((450, 500), (130, 500))  # arrastre hacia la izquierda: se ven los niveles mas altos
 ACEPTAR = P("demons/accept.png")
 ACEPTAR_AMIGO = P("demons/aceptar_invitacion.png")  # "Accept Invitation" de un amigo (foto del usuario, 2026-11-27)
 CANCELAR_BUSQUEDA = P("demons/cancel.png")
@@ -85,7 +90,8 @@ CARTAS_ANTES_DE_SALIR = 3
 CADA_INVITACION = 60.0  # s: si la otra cuenta no entra, se vuelve a invitar
 CADA_REINTENTO = 15.0  # s entre intentos de abrir la sala mientras la otra cuenta acaba su pelea
 
-PESTANA_INDURA = (490, 258)  # la ultima pestana de la ventana de union (medido)
+PESTANA_INDURA = (490, 292)  # la ultima pestana de la ventana de union (medido en la ventana nueva, 2026-11-27;
+# en 258 tocaba fuera de la pestana, la ventana se cerraba y se quedaba en bucle)
 OK_UNION = (277, 869)
 
 # PC lentos (maquina virtual, prueba de la 0.13.1): mirar la pantalla tarda tanto que el bot veia la invitacion
@@ -159,7 +165,7 @@ class DemonioTiempoReal(Modo):
         self.desconocida_desde: float | None = None  # pantalla sin nada conocido desde...
         self.avisado_desconocida = False
         self.tocado_en = 0.0
-        self.pestana_elegida = False
+        self.pestana_elegida = self.pestana_forzada = False
         self.sala_desde: float | None = None  # en la sala de preparacion desde...
         self.salida_en = 0.0
         self.intentos_salida = 0
@@ -232,7 +238,7 @@ class DemonioTiempoReal(Modo):
             self.buscando_desde = time.time()
             return "buscar"
         if VENTANA_UNION.esta(p, 0.85):
-            self.pestana_elegida = False
+            self.pestana_elegida = self.pestana_forzada = False
             return "elegir"
         conocida = (self.clic_si(juego.ok, p, o)  # avisos que tapan el menu
                     | self.clic_si(juego.menu_batalla, p, o, umbral=0.6, espera=1.0)
@@ -253,11 +259,15 @@ class DemonioTiempoReal(Modo):
     def elegir(self, p, o):
         if not VENTANA_UNION.esta(p, 0.85):
             return "ir_a_indura"
-        if self.pestana_elegida_img is not None:
+        if self.pestana_elegida_img is not None and not getattr(self, "pestana_forzada", False):
             self.pestana_elegida = self.pestana_elegida_img.esta(p, 0.85)
         if not self.pestana_elegida:
             if self.punto_pestana:
                 self.clic_si(VENTANA_UNION, p, o, punto=self.punto_pestana, espera=1.0)
+                # La ventana nueva no muestra la pestana elegida como la imagen vieja: tras 2 toques se da por hecha.
+                self.intentos_pestana = getattr(self, "intentos_pestana", 0) + 1
+                if self.intentos_pestana >= 2:
+                    self.pestana_elegida, self.pestana_forzada, self.intentos_pestana = True, True, 0
             elif self.pestana is not None and self.clic_si(self.pestana, p, o, umbral=0.75, espera=1.0):
                 self.pestana_elegida = self.pestana_elegida_img is None  # sin imagen de "elegida": se da por hecha
             else:
@@ -269,13 +279,39 @@ class DemonioTiempoReal(Modo):
                     self.pestana_elegida, self.intentos_pestana = True, 0
             return None
         nivel = self.valores["nivel"]
-        if not self.clic_si(NIVELES[nivel], p, o, umbral=0.8, espera=0.8):
-            self.log(f"No veo el nivel {nivel} de {self.nombre}.", "aviso")
+        if not self.clic_si(NIVELES[nivel], p, o, umbral=0.8, espera=0.8) and not self._nivel_por_texto(p, o, nivel):
             return None
         self.clic_si(VENTANA_UNION, p, o, punto=OK_UNION, espera=1.5)  # OK: empieza a buscar
         self.log(f"Buscando partidas de {self.nombre} ({nivel}).", "ok")
         self.buscando_desde = time.time()
         return "buscar"
+
+    def _nivel_por_texto(self, p, o, nivel) -> bool:
+        """Ventana nueva: busca el nombre del nivel con OCR y lo toca; si no se ve, desliza la fila hacia el (antes
+        se quedaba repitiendo "No veo el nivel Normal de Red Demon", 2026-11-27). True si lo toco."""
+        if not ocr.disponible():
+            self.log(f"No veo el nivel {nivel} de {self.nombre}.", "aviso")
+            return False
+        vistos = {}
+        for texto, (x, y, w, h) in ocr.lineas_con_posicion(p):
+            if FRANJA_NIVELES[0] <= y + h // 2 <= FRANJA_NIVELES[1]:
+                for n in ORDEN_NIVELES:
+                    if n.lower() in texto.lower():
+                        vistos[n] = (x + w // 2, y + h // 2)
+        if nivel in vistos:
+            entrada.clic(vistos[nivel], o, espera=0.8)
+            self.deslizes_nivel = 0
+            return True
+        objetivo = ORDEN_NIVELES.index(nivel)
+        self.deslizes_nivel = getattr(self, "deslizes_nivel", 0) + 1
+        if vistos:
+            hacia_altos = max(ORDEN_NIVELES.index(n) for n in vistos) < objetivo
+        else:  # no se lee nada: ir y volver
+            hacia_altos = (self.deslizes_nivel // 4) % 2 == 0
+        desde, hasta = DESLIZAR_NIVELES if hacia_altos else DESLIZAR_NIVELES[::-1]
+        self.log(f"No veo el nivel {nivel} de {self.nombre}: deslizo la fila.", "debug")
+        entrada.arrastrar(desde, hasta, o)
+        return False
 
     def _vigilar_aceptar(self):
         """Mira solo el boton Accept, lo mas seguido posible, durante VIGILANCIA s. Devuelve (rect, origen)."""
