@@ -29,6 +29,11 @@ Etapas previstas:
 
 CAMBIOS
 -------
+0.47.6-alpha
+  - Indura, Enviar solicitud: tocaba la bandera para rendirse pero no confirmaba. Ahora reconoce la ventana tambien
+    por el OK de siempre y, si no la reconoce, toca el sitio del OK; ya no vuelve a tocar la bandera mientras sale
+    la ventana (eso la cerraba).
+
 0.47.5-alpha
   - Indura, Enviar solicitud: con las dos cuentas listas, el que invita pulsa "Death Match Start" (antes se quedaba
     esperando en la sala).
