@@ -262,9 +262,13 @@ class DemonioTiempoReal(Modo):
             self.pestana_elegida = self.pestana_forzada = False
             return "elegir"
         conocida = (self.clic_si(juego.ok, p, o)  # avisos que tapan el menu
-                    | self.clic_si(juego.menu_batalla, p, o, umbral=0.6, espera=1.0)
-                    | self.clic_si(BOSS_BATTLE, p, o, umbral=0.75, espera=1.0)
-                    | self.clic_si(TIEMPO_REAL, p, o, umbral=0.75, espera=1.0))
+                    | self.clic_si(juego.menu_batalla, p, o, umbral=0.6, espera=1.0))
+        if not conocida and self.clic_si(juego.pestana_daily, p, o, umbral=0.85, espera=1.0):
+            # Menu Battle en Weekly o Season/Event: Death Match esta en Daily
+            self.log("Paso a la pestaña Daily (ahí está Death Match).", "debug")
+            conocida = True
+        conocida = conocida or (self.clic_si(BOSS_BATTLE, p, o, umbral=0.75, espera=1.0)
+                                | self.clic_si(TIEMPO_REAL, p, o, umbral=0.75, espera=1.0))
         if conocida:
             self.desconocida_desde, self.avisado_desconocida = None, False
             return None

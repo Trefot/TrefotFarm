@@ -66,6 +66,9 @@ ok = P(
 # Menu Battle nuevo (actualizacion del 2026-11-27): las bestias estan en la pestana Weekly, casilla "Demonic Beast Battle"
 nido_criaturas = P("demonic_beasts/creature_nest.png", "menu_2026/demonic_beast.png", nombre="nido_criaturas")
 pestana_weekly = P("menu_2026/pestana_weekly.png")  # "Weekly" sin elegir (si ya esta elegida no coincide)
+# "Daily" sin elegir (sin la insignia roja, que se va al acabar las diarias). El juego recuerda la ultima pestana: tras
+# las bestias el menu se abre en Weekly y Death Match no se ve (el usuario, 2026-12-01)
+pestana_daily = P("menu_2026/pestana_daily.png")
 pantalla_bestias = P("demonic_beasts/demonic_beast_battle.png")
 carga_bestias = P("demonic_beasts/loading_screen.png")
 pajaro = P("demonic_beasts/hraesvelgr.png")

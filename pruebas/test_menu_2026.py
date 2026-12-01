@@ -108,3 +108,29 @@ class NivelesDemonio(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class DeathMatchEnDaily(unittest.TestCase):
+    """El menu Battle recuerda la ultima pestana: abierto en Weekly, Indura no encontraba Death Match (2026-12-01)."""
+
+    def _toques(self, captura):
+        from unittest import mock
+        from lumen import entrada
+        m = I.Indura({"nivel": "Chaos", "partidas": I.BUSCAR})
+        m.log = lambda *a, **k: None
+        toques = []
+        with mock.patch.object(entrada, "clic", lambda pt, o, espera=0: toques.append(pt)):
+            m.ir_a_indura(cv2.imread(str(Path(__file__).with_name(captura))), (0, 0))
+        return toques
+
+    def test_en_weekly_toca_daily(self):
+        toques = self._toques("menu_weekly_2026.png")
+        self.assertEqual(len(toques), 1)
+        x, y, w, h = toques[0]
+        self.assertTrue(238 <= x <= 302 and 139 <= y <= 161, toques)
+
+    def test_en_daily_toca_death_match(self):
+        toques = self._toques("menu_batalla_2026.png")
+        self.assertEqual(len(toques), 1)
+        x, y, w, h = toques[0]
+        self.assertTrue(160 < x + w / 2 < 270 and 740 < y < 790, toques)
