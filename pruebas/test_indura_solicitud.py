@@ -269,3 +269,31 @@ class EsperaTrasSalir(unittest.TestCase):
             self.m._guardar_medida(100 + i)
         self.assertEqual(len(self.m.medidas()), M.MEDIDAS_MAX)
         self.assertEqual(self.m.medidas()[-1], 100 + M.MEDIDAS_MAX + 2)
+
+
+class PocionDeEstamina(unittest.TestCase):
+    """Enviar solicitud: el que invita no reconocia la ventana de la pocion de estamina y se quedaba en bucle."""
+
+    def setUp(self):
+        import cv2
+        from pathlib import Path
+        self.pocion = cv2.imread(str(Path(__file__).with_name("oro_ventana_pocion.png")))
+        self.otra = cv2.imread(str(Path(__file__).with_name("menu_batalla_2026.png")))
+        self.m = M.Indura({"partidas": M.ENVIAR, "nivel": "Chaos", "victorias": 0, "jugar": "Mis cartas",
+                           "espera": "9.3", "minutos_sin_invitacion": 20, "espera_ayuda": 0})
+        self.mensajes, self.toques = [], []
+        self.m.log = lambda texto, *a, **k: self.mensajes.append(texto)
+        parche = mock.patch.object(M.entrada, "clic", side_effect=lambda r, o, espera=0: self.toques.append(r))
+        parche.start()
+        self.addCleanup(parche.stop)
+
+    def test_usa_la_pocion(self):
+        self.assertTrue(self.m.comprobaciones_globales(self.pocion, (0, 0)))
+        self.assertEqual(len(self.toques), 1)
+        x, y, w, h = self.toques[0]
+        self.assertTrue(200 < x + w / 2 < 350 and 700 < y + h / 2 < 750, self.toques)  # el boton Use
+        self.assertEqual(self.m.pociones, 1)
+
+    def test_sin_ventana_no_toca_nada(self):
+        self.assertFalse(self.m.comprobaciones_globales(self.otra, (0, 0)))
+        self.assertEqual(self.toques, [])

@@ -32,6 +32,8 @@ CAMBIOS
 0.48.5-alpha
   - Indura, Enviar solicitud: la espera tras rendirse ya no se mide sola (crecia, iba en 4 min, y el PC se bloqueo).
     Ahora es fija: 2:50 antes de volver a abrir la sala. En "Esperar tras salir" se puede poner otra (0 = 2:50).
+  - Indura y demas demonios: reconocen la ventana de la pocion de estamina (la de Fuerte Solgres) y usan una. En
+    Enviar solicitud el que invita se quedaba en esa ventana en bucle sin poder abrir la sala.
 
 0.48.3-alpha
   - Indura y demas demonios, Buscar partidas: en el menu Death Match a veces no encontraba "Join Real-time" y se

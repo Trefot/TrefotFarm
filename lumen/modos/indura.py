@@ -243,7 +243,19 @@ class DemonioTiempoReal(Modo):
     def _stats(self):
         total = self.victorias + self.derrotas
         self.publicar_stats(victorias=self.victorias, derrotas=self.derrotas, invitaciones_perdidas=self.perdidas,
-                            tasa=(100 * self.victorias / total) if total else 0.0)
+                            tasa=(100 * self.victorias / total) if total else 0.0,
+                            pociones=getattr(self, "pociones", 0))
+
+    def comprobaciones_globales(self, pantalla, origen) -> bool:
+        # Sin estamina el juego abre la ventana de la pocion (la misma que en Fuerte Solgres). Los demonios no la
+        # conocian: en Enviar solicitud el que invita se quedaba ahi en bucle sin poder abrir la sala (2026-12-01).
+        if juego.pocion_stamina.esta(pantalla) and self.clic_si(juego.usar_pocion, pantalla, origen, umbral=0.8,
+                                                                 espera=1.0):
+            self.pociones = getattr(self, "pociones", 0) + 1
+            self.log(f"Sin estamina: uso una poción ({self.pociones} en la sesión).", "aviso")
+            self._stats()
+            return True
+        return super().comprobaciones_globales(pantalla, origen)
 
     # ------------------------------------------------------------- navegacion
     def ir_a_indura(self, p, o):
