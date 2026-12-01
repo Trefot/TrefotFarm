@@ -127,6 +127,31 @@ class Flujo(unittest.TestCase):
         self.m.sala_propia(F["sala_vacia"], (0, 0))
         self.assertNotIn("sala_preparacion", self.clics)
 
+    def test_fuera_de_la_sala_no_se_cree_dentro(self):
+        # 0.47.3: el texto "Preparation Complete" llego a 0.65 en el menu Death Match y no entraba a Indura
+        with mock.patch.object(M.AMIGO_LISTO, "esta", return_value=True):
+            for pantalla in ("menu_death_match", "despues_de_salir", "niveles"):
+                self.assertFalse(self.m._en_sala_propia(F[pantalla]), pantalla)
+            self.assertIsNone(self.m.abrir_sala(F["menu_death_match"], (0, 0)))
+            self.assertEqual(self.clics[-1], "dm_indura")
+            self.clics.clear()
+            self.m.invitado_en = M.time.time()
+            self.assertEqual(self.m.sala_propia(F["menu_death_match"], (0, 0)), "abrir_sala")
+            self.assertEqual(self.clics, [])  # no toca el sitio del boton fuera de la sala
+
+    def test_pantalla_desconocida_espera_antes_de_volver_atras(self):
+        # 2026-12-01: si no reconocia la pantalla de niveles pulsaba atras enseguida y entraba y salia sin parar
+        reloj = [1000.0]
+        with mock.patch.object(M.time, "time", side_effect=lambda: reloj[0]), \
+                mock.patch.object(M.ATRAS, "esta", return_value=True), mock.patch.object(M.avisos, "enviar"):
+            self.m.abrir_sala(NEGRA, (0, 0))
+            reloj[0] += 5
+            self.m.abrir_sala(NEGRA, (0, 0))
+            self.assertNotIn("back", self.clics)
+            reloj[0] += 6
+            self.m.abrir_sala(NEGRA, (0, 0))
+            self.assertIn("back", self.clics)
+
     def test_tres_cartas_y_se_rinde(self):
         self.m._empezar_pelea_corta()
         with mock.patch.object(M.cartas, "casillas_libres_demonio", side_effect=[3, 2, 1, 0]), \
