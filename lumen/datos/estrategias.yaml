@@ -6,6 +6,7 @@
 #   prioridad: cartas "personaje.carta" de la que se juega primero a la ultima. Entre dos cartas iguales
 #              va primero la de mas rango (oro > plata > bronce). Una carta que no esta en la lista no se juega
 #              mientras haya alguna que si.
+#   prioridad_por_fase (opcional): fase -> otra prioridad para esa fase (el bot lee "Phase N" en la pelea).
 
 indura:
   - nombre: Enjin, Shō, Roxy y Zanka
@@ -29,3 +30,19 @@ indura:
       - cleaner_zanka_azul.skill_2
       # Flame Grinder (Roxy): casi no la uso
       - roxy_of_madness_azul.skill_2
+    prioridad_por_fase:
+      # Ultima fase (Phase 3): las ultis y los de un objetivo de Sho y Roxy, no los de area (el usuario, 2026-12-01:
+      # en el muestrario siempre lanzo esos; con las de area ganaba pero tardaba mucho mas)
+      3:
+        - cleaner_enjin_claro.ulti
+        - sh_kusakabe_azul.ulti
+        - roxy_of_madness_azul.ulti
+        - cleaner_zanka_azul.ulti
+        - sh_kusakabe_azul.skill_1
+        - roxy_of_madness_azul.skill_1
+        - cleaner_enjin_claro.skill_1
+        - cleaner_zanka_azul.skill_1
+        - cleaner_zanka_azul.skill_2
+        - cleaner_enjin_claro.skill_2
+        - sh_kusakabe_azul.skill_2
+        - roxy_of_madness_azul.skill_2

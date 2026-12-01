@@ -33,6 +33,7 @@ partidas, el bot se queda esperando invitaciones que no llegan; se para con un t
 """
 
 import json
+import re
 import time
 
 import cv2
@@ -130,6 +131,8 @@ ADELANTO_MAX = 3.0
 VIGILANCIA = 2.0
 # Tras una derrota el juego a veces deja al grupo en la sala para la revancha. Si los demas se van, la sala se
 # queda ahi: el 2026-11-16 el bot espero asi 5 h. Lo normal es que la pelea empiece en menos de 1 min.
+REGION_FASE = (20, 112, 112, 136)  # el letrero "Phase N" bajo la cara del demonio (captura real, 2026-12-01)
+TURNOS_SIN_EQUIPO = 3  # turnos sin reconocer el equipo ("Mis cartas") antes de dejar la pelea en AUTO
 ESPERA_SALA = 180.0  # s en la sala sin empezar: me salgo y vuelvo a buscar
 CADA_SALIDA = 10.0  # s entre intentos de salir (dar tiempo a la pantalla)
 INTENTOS_SALIDA = 6  # sin poder salir tras tantos intentos: aviso al movil con la foto
@@ -181,7 +184,8 @@ class DemonioTiempoReal(Modo):
         self.estrategia: estrategias.Estrategia | None = None
         self.jugador = inteligencia.Jugador(enemigos=1, arrastrar=False)
         self.jugador.equipo = ()
-        self.turnos_sin_equipo = 0
+        self.turnos_sin_reconocer: set[int] = set()  # turnos de la pelea en los que no se reconocio el equipo
+        self.fase_pelea, self.fase_leida = 1, None  # fase de la pelea ("Phase N") y la ultima lectura
         self.turno_diario = 0
         self.libres_observados = 0
         self.decision_pendiente = None
@@ -269,7 +273,7 @@ class DemonioTiempoReal(Modo):
     def _ir_a_indura(self, p, o):
         if AUTO.esta(p, 0.8):
             self.log("Ya estaba en una pelea: sigo con ella.", "aviso")
-            return "pelea"
+            return self._empezar_pelea()
         if PREPARACION.esta(p, 0.8):
             return "preparar"
         if CANCELAR_BUSQUEDA.esta(p, 0.8):
@@ -458,7 +462,7 @@ class DemonioTiempoReal(Modo):
         """Esperar la invitacion de un amigo donde se este (la Taberna) y aceptarla."""
         if AUTO.esta(p, 0.8):
             self.log("Ya estaba en una pelea: sigo con ella.", "aviso")
-            return "pelea"
+            return self._empezar_pelea()
         if CARGANDO.esta(p, 0.8) or PREPARACION.esta(p, 0.8):
             self._fuera_de_sala()
             return "preparar"
@@ -775,13 +779,8 @@ class DemonioTiempoReal(Modo):
         self.clic_si(PREPARACION, p, o, umbral=0.8, espera=1.0)
         if AUTO.esta(p, 0.8):
             self._fuera_de_sala()
-            self.auto_puesto = False
-            self.estrategia = None
-            self.turnos_sin_equipo = 0
-            self.libres_antes = -1
             self.log("¡Empieza la pelea!", "ok")
-            self._abrir_diario()
-            return "pelea"
+            return self._empezar_pelea()
         if juego.menu_batalla.esta(p, 0.6) or TIEMPO_REAL.esta(p, 0.75):
             if self.intentos_salida or self.avisado_lider:
                 self.log("Fuera de la sala. Vuelvo a buscar partidas.", "ok")
@@ -885,10 +884,13 @@ class DemonioTiempoReal(Modo):
 
     def _jugar_carta(self, p, o):
         """Si es nuestro turno, juega la carta que toca segun la estrategia del equipo."""
+        if self.auto_puesto:
+            return  # ya juega el juego: no tocar AUTO otra vez (lo quitaria)
         libres = cartas.casillas_libres_demonio(p)
         self._confirmar_accion(libres)
         if libres > 0 and (self.libres_observados == 0 or libres > self.libres_observados):
             self.turno_diario += 1
+            self._mirar_fase(p)
         self.libres_observados = libres
         if libres == 0:
             return
@@ -916,9 +918,12 @@ class DemonioTiempoReal(Modo):
         if self.estrategia is None:
             self.estrategia = estrategias.reconocer(self.estrategias, mano)
             if self.estrategia is None:
-                self.turnos_sin_equipo += 1
-                if self.turnos_sin_equipo >= 3:  # equipo sin estrategia: que juegue el juego
-                    self.log("No reconozco este equipo: lo dejo en AUTO.", "aviso")
+                # Se cuentan TURNOS sin reconocer el equipo, no vistazos: antes bastaban 3 lecturas seguidas (una
+                # fraccion de segundo, con las cartas aun entrando) para dejar toda la pelea en AUTO, que pega mucho
+                # menos: ganaba pero tardaba mucho mas (el usuario, 2026-12-01).
+                self.turnos_sin_reconocer.add(self.turno_diario)
+                if len(self.turnos_sin_reconocer) >= TURNOS_SIN_EQUIPO:  # equipo sin estrategia: que juegue el juego
+                    self.log(f"No reconozco este equipo en {TURNOS_SIN_EQUIPO} turnos: lo dejo en AUTO.", "aviso")
                     self.auto_puesto = self.clic_si(AUTO, p, o, umbral=0.8)
                 return
             self.log(f"Equipo reconocido: {self.estrategia.nombre}. Juego como tú.", "ok")
@@ -926,7 +931,7 @@ class DemonioTiempoReal(Modo):
             if self.diario.pelea is not None:
                 self.diario.pelea["estrategia"] = self.estrategia.nombre
         self.estrategia.etiquetar(mano)
-        carta = self.estrategia.elegir(mano) or estrategias.la_de_mas_rango(mano)
+        carta = self.estrategia.elegir(mano, self.fase_pelea) or estrategias.la_de_mas_rango(mano)
         if carta is None:
             return
         self._apuntar(mano, next((i for i, c in enumerate(mano) if c is carta), carta.posicion))
@@ -990,6 +995,40 @@ class DemonioTiempoReal(Modo):
                 self.buscando_desde = time.time()  # el reloj de "sin invitaciones" empieza al acabar la pelea
             return self._volver()
         return None
+
+    @staticmethod
+    def leer_fase(p) -> int | None:
+        """El numero del letrero "Phase N" de la pelea, o None si no se lee (sin OCR, animaciones...)."""
+        if p is None or not ocr.disponible():
+            return None
+        try:
+            texto = " ".join(ocr.leer_region(p, REGION_FASE))
+        except Exception:
+            return None
+        m = re.search(r"phase\s*([1-9])", texto, re.IGNORECASE)
+        return int(m.group(1)) if m else None
+
+    def _mirar_fase(self, p):
+        """Al empezar cada turno. Las estrategias pueden tener otra prioridad por fase (en Indura, la 3.a: un objetivo).
+        Solo avanza: la fase siguiente vale con una lectura; un salto mayor, si se lee igual dos turnos seguidos (una
+        mala lectura no debe cambiar la forma de jugar)."""
+        leida = self.leer_fase(p)
+        if leida is not None and leida > self.fase_pelea and (leida == self.fase_pelea + 1 or leida == self.fase_leida):
+            self.fase_pelea = leida
+            self.log(f"Fase {leida} de {self.nombre}.", "info")
+        self.fase_leida = leida
+
+    def _empezar_pelea(self) -> str:
+        """Todo lo de la pelea anterior, a cero. Si la pelea empezaba sin ver la preparacion (se acepto la invitacion y
+        cargo rapido), se arrastraba el AUTO de la anterior: no jugaba cartas ni pulsaba AUTO."""
+        self.auto_puesto = False
+        self.estrategia = None
+        self.turnos_sin_reconocer = set()
+        self.fase_pelea, self.fase_leida = 1, None
+        self.libres_antes, self.libres_observados, self.turno_diario = -1, 0, 0
+        self.ultima_tocada, self.rechazadas = None, []
+        self._abrir_diario()
+        return "pelea"
 
     def al_terminar(self):
         self._cerrar_diario("abandonada")  # se paro el bot a media pelea

@@ -23,7 +23,11 @@ class Estrategia:
     nombre: str
     equipo: list[str]
     prioridad: list[str]
+    por_fase: dict[int, list[str]] = field(default_factory=dict)  # fase -> su prioridad (si no, la de siempre)
     _equipo: Equipo | None = field(default=None, repr=False)
+
+    def prioridad_de(self, fase: int | None = None) -> list[str]:
+        return self.por_fase.get(fase) or self.prioridad
 
     @property
     def reconocedor(self) -> Equipo:
@@ -36,12 +40,13 @@ class Estrategia:
         self.reconocedor.etiquetar(mano)
         return sum(1 for c in mano if c.nombre)
 
-    def elegir(self, mano: list[Carta]) -> Carta | None:
-        """La carta a jugar ahora (o None si no hay ninguna de la lista)."""
-        candidatas = [c for c in mano if c.tipo not in NO_JUGABLES and c.nombre in self.prioridad]
+    def elegir(self, mano: list[Carta], fase: int | None = None) -> Carta | None:
+        """La carta a jugar ahora (o None si no hay ninguna de la lista), con la prioridad de la fase si la tiene."""
+        prioridad = self.prioridad_de(fase)
+        candidatas = [c for c in mano if c.tipo not in NO_JUGABLES and c.nombre in prioridad]
         if not candidatas:
             return None
-        return min(candidatas, key=lambda c: (self.prioridad.index(c.nombre), ORDEN_RANGO.get(c.rango, 3), -c.posicion))
+        return min(candidatas, key=lambda c: (prioridad.index(c.nombre), ORDEN_RANGO.get(c.rango, 3), -c.posicion))
 
 
 def la_de_mas_rango(mano: list[Carta]) -> Carta | None:
@@ -57,7 +62,9 @@ def cargar(contenido: str) -> list[Estrategia]:
         return []
     with ARCHIVO.open(encoding="utf-8") as f:
         datos = (yaml.safe_load(f) or {}).get(contenido) or []
-    return [Estrategia(d.get("nombre", ""), list(d.get("equipo") or []), list(d.get("prioridad") or [])) for d in datos]
+    return [Estrategia(d.get("nombre", ""), list(d.get("equipo") or []), list(d.get("prioridad") or []),
+                       {int(f): list(p or []) for f, p in (d.get("prioridad_por_fase") or {}).items()})
+            for d in datos]
 
 
 def reconocer(estrategias: list[Estrategia], mano: list[Carta]) -> Estrategia | None:
