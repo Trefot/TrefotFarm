@@ -45,6 +45,9 @@ atexit.register(shutil.rmtree, TEMPORAL, True)
 from lumen.ia import diario  # noqa: E402
 
 diario.CARPETA = TEMPORAL / "diario"  # el diario de peleas de las pruebas no se mezcla con el real
+from lumen.modos import indura as _indura  # noqa: E402
+
+_indura.MEDIDAS = TEMPORAL / "indura_ayudas.json"  # lo que tarda la otra cuenta (Enviar solicitud), no el real
 
 from lumen import propias  # noqa: E402
 
