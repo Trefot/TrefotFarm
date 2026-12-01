@@ -59,6 +59,15 @@ ACEPTAR = P("demons/accept.png")
 ACEPTAR_AMIGO = P("demons/aceptar_invitacion.png")  # "Accept Invitation" de un amigo (foto del usuario, 2026-11-27)
 INVITACION_INDURA = P("demons/invitacion_indura.png")  # titulo "Indura of Retribution" de esa invitacion
 VER_LUEGO = P("demons/ver_luego.png")  # "View Later": para las invitaciones de otros demonios
+# El buzon (el sobre de arriba a la derecha) -> Invites -> Battle Invites: ahi quedan las invitaciones que llegaron
+# mientras la cuenta aun salia de la pelea anterior y la ventana no salio (el usuario, 2026-12-01)
+SOBRE = P("indura_sala/sobre.png")
+BUZON_PESTANA_INVITES = P("indura_sala/pestana_invites.png")  # la pestana Invites, sin elegir
+BUZON_INVITES = P("indura_sala/invites_titulo.png")  # titulo "Invites"
+BUZON_FILA_INDURA = P("indura_sala/fila_indura.png")  # "Indura of Retribution" en una fila
+BUZON_ACEPTAR = P("indura_sala/aceptar_fila.png")  # "Accept" verde de una fila
+BUZON_CERRAR = P("indura_sala/invitar_cerrar.png")  # la X roja (la misma que en la ventana de invitar)
+CADA_BUZON = 20.0  # s entre vistazos al buzon mientras se espera
 CANCELAR_BUSQUEDA = P("demons/cancel.png")
 CARGANDO = P("demons/demons_loading_screen.png")
 PREPARACION = P("demons/preparation_incomplete.png")
@@ -413,12 +422,37 @@ class DemonioTiempoReal(Modo):
             self.buscando_desde = time.time()
             self._fuera_de_sala()
             return "preparar"
+        if self._mirar_buzon(p, o):
+            self.buscando_desde = time.time()
+            self._fuera_de_sala()
+            return "preparar"
         self.clic_si(juego.ok, p, o)  # avisos que taparian la invitacion
         minutos = float(self.valores["minutos_sin_invitacion"])
         if minutos and time.time() - self.buscando_desde > minutos * 60:
             self.log(f"{minutos:.0f} min sin invitaciones de amigos. Termino.", "aviso")
             raise TerminarModo()
         return None
+
+    def _mirar_buzon(self, p, o) -> bool:
+        """Cada CADA_BUZON s: sobre -> Invites -> aceptar la invitacion de Indura que haya. True si acepto una."""
+        ahora = time.time()
+        if BUZON_INVITES.esta(p, 0.85):
+            filas = [r for r in BUZON_FILA_INDURA.buscar_todas(p, 0.8)]
+            for r in BUZON_ACEPTAR.buscar_todas(p, 0.85):
+                if any(0 <= r[1] - f[1] <= 50 for f in filas):  # el Accept de la misma fila (debajo del nombre)
+                    entrada.clic(tuple(r), o, espera=2.0)
+                    self.log("¡Invitación de Indura en el buzón! Aceptada.", "ok")
+                    self.buzon_en = ahora
+                    return True
+            self.clic_si(BUZON_CERRAR, p, o, umbral=0.85, espera=1.0)  # nada de Indura: cerrar y seguir esperando
+            self.buzon_en = ahora
+            return False
+        if BUZON_PESTANA_INVITES.esta(p, 0.85):  # buzon abierto en otra pestana
+            self.clic_si(BUZON_PESTANA_INVITES, p, o, umbral=0.85, espera=1.0)
+            return False
+        if ahora - getattr(self, "buzon_en", 0.0) >= CADA_BUZON and self.clic_si(SOBRE, p, o, umbral=0.85, espera=1.5):
+            self.buzon_en = ahora
+        return False
 
     # ------------------------------------------------------------- enviar solicitud
     def abrir_sala(self, p, o):
