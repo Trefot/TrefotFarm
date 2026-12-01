@@ -29,6 +29,14 @@ Etapas previstas:
 
 CAMBIOS
 -------
+0.48.3-alpha
+  - Indura y demas demonios, Buscar partidas: en el menu Death Match a veces no encontraba "Join Real-time" y se
+    quedaba congelado sin decir nada. Ahora reconoce el menu por la tarjeta de Indura y toca el boton por su sitio.
+    Ante una pantalla que no reconoce lo dice en el registro y a los 15 s vuelve atras (a los 3 min, foto al movil).
+  - Indura y demas demonios: con el menu Battle en Weekly no pasaba a Daily (en Enviar solicitud nunca: entraba y
+    salia sin parar). Ahora pasa a Daily en todos los modos y, si no reconoce la pestana, le basta ver el
+    contenido de Weekly para tocarla por su sitio.
+
 0.48.2-alpha
   - Demonios (Indura y los demas): si el menu Battle se abria en la pestana Weekly (el juego recuerda la ultima,
     por ejemplo tras las bestias), no encontraba Death Match y se quedaba parado. Ahora pasa a Daily.
