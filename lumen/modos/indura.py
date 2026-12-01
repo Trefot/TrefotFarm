@@ -77,6 +77,9 @@ NIVEL_SALA = {"Chaos": P(S + "sala_chaos.png"), "Hell": P(S + "sala_hell.png"), 
 SALA_INVITAR = P(S + "sala_invitar.png")  # el hexagono verde de invitar (solo en la sala propia)
 SALA_PREPARACION = P(S + "sala_preparacion.png")  # el boton grande "Preparation Complete"
 AMIGO_LISTO = P(S + "amigo_listo.png")  # "Preparation Complete" debajo de la otra cuenta
+PREPARANDO = P(S + "yo_preparando.png", S + "yo_preparando_2.png", nombre="preparando")  # "Preparing for Battle"
+SET_TEAM = P(S + "sala_set_team.png")  # "Set Team", abajo a la derecha: se ve en la sala con o sin la otra cuenta
+PUNTO_PREPARACION = (277, 891)  # el boton grande, por si su imagen no se reconoce (2026-12-01: no lo pulsaba)
 INVITAR_VENTANA = P(S + "invitar_cerrar.png")  # la X roja de la ventana de invitar
 INVITAR_TODOS = P(S + "invitar_todos.png")  # "Invite All" en amarillo (gris = nadie a quien invitar)
 RENDIRSE = P(S + "pelea_rendirse.png")  # el boton junto a AUTO
@@ -444,8 +447,8 @@ class DemonioTiempoReal(Modo):
 
     @staticmethod
     def _en_sala_propia(p) -> bool:
-        return (SALA_INVITAR.esta(p, 0.8) or SALA_PREPARACION.esta(p, 0.8) or INVITAR_VENTANA.esta(p, 0.85)
-                or AMIGO_LISTO.esta(p, 0.75))
+        return (SALA_INVITAR.esta(p, 0.8) or SET_TEAM.esta(p, 0.85) or SALA_PREPARACION.esta(p, 0.8)
+                or INVITAR_VENTANA.esta(p, 0.85) or AMIGO_LISTO.esta(p, 0.65))
 
     def sala_propia(self, p, o):
         """Invitar (Favoritos -> Invite All), esperar a que la otra cuenta este lista y empezar."""
@@ -466,14 +469,28 @@ class DemonioTiempoReal(Modo):
                              "aviso")
             self.clic_si(INVITAR_VENTANA, p, o, umbral=0.85, espera=1.0)
             return None
-        if AMIGO_LISTO.esta(p, 0.75):
-            if ahora - getattr(self, "listo_en", 0.0) >= 15.0:  # una vez: pulsarlo otra vez lo quitaria
-                self.log("La otra cuenta está lista. Empiezo.", "ok")
-                if self.clic_si(SALA_PREPARACION, p, o, umbral=0.75, espera=2.0):
-                    self.listo_en = ahora
+        amigo_listo = AMIGO_LISTO.esta(p, 0.65)
+        # La otra cuenta entro: al entrar alguien desaparece el hexagono de invitar (captura del 2026-11-27)
+        otro_dentro = amigo_listo or (SET_TEAM.esta(p, 0.85) and not SALA_INVITAR.esta(p, 0.8))
+        if otro_dentro:
+            self.otro_desde = getattr(self, "otro_desde", None) or ahora
+            listo_en = getattr(self, "listo_en", 0.0)
+            # Pulsar una vez al entrar la otra cuenta. Otra vez solo si ella ya esta lista y debajo de mi sigue
+            # "Preparing for Battle" (el toque no entro): pulsarlo estando listo lo quitaria.
+            if not listo_en or (amigo_listo and PREPARANDO.esta(p, 0.7) and ahora - listo_en >= 10.0):
+                self.log("La otra cuenta está en la sala. Pulso Preparation Complete.", "ok")
+                if not self.clic_si(SALA_PREPARACION, p, o, umbral=0.65, espera=2.0):
+                    entrada.clic(PUNTO_PREPARACION, o, espera=2.0)
+                self.listo_en = ahora
+            elif ahora - self.otro_desde > 90 and not getattr(self, "avisado_sala", False):
+                self.avisado_sala = True
+                self.log("La pelea no empieza con la otra cuenta en la sala. Te mando una foto al móvil.", "aviso")
+                avisos.enviar("LumenFarm (Indura, Enviar solicitud): la pelea no empieza con la otra cuenta en la sala.",
+                              p)
             return None
         if not self._en_sala_propia(p):
             return "abrir_sala"  # se cerro la sala o esta cargando la pelea (abrir_sala sabe esperar)
+        self.listo_en, self.otro_desde = 0.0, None  # sola en la sala (la otra cuenta se fue): empezar de cero
         if ahora - self.invitado_en >= CADA_INVITACION:
             self.clic_si(SALA_INVITAR, p, o, umbral=0.8, espera=1.5)
         minutos = float(self.valores["minutos_sin_invitacion"])
@@ -483,6 +500,7 @@ class DemonioTiempoReal(Modo):
         return None
 
     def _empezar_pelea_corta(self):
+        self.listo_en, self.otro_desde, self.avisado_sala = 0.0, None, False  # la proxima sala empieza de cero
         self.lanzadas, self.libres_vistas = 0, None
         self.libres_antes, self.tocado_en, self.ultima_tocada, self.rechazadas = -1, 0.0, None, []
         self.log("¡Empieza la pelea! Lanzo 3 cartas y me salgo.", "ok")

@@ -100,6 +100,33 @@ class Flujo(unittest.TestCase):
         self.assertEqual(self.clics.count("sala_preparacion"), 1)
         self.assertEqual(self.m.sala_propia(F["pelea"], (0, 0)), "pelea_corta")
 
+    def test_si_no_reconoce_el_boton_toca_su_sitio(self):
+        self.m.abrir_sala(F["sala_vacia"], (0, 0))
+        with mock.patch.object(M.SALA_PREPARACION, "buscar", return_value=None):
+            self.m.sala_propia(F["sala_con_amigo"], (0, 0))
+        self.assertEqual(self.clics[-1], M.PUNTO_PREPARACION)
+
+    def test_pulsa_aunque_la_otra_cuenta_aun_no_este_lista(self):
+        # entro alguien (ya no esta el hexagono de invitar) pero sin "Preparation Complete" todavia
+        self.m.abrir_sala(F["sala_vacia"], (0, 0))
+        with mock.patch.object(M.AMIGO_LISTO, "buscar", return_value=None):
+            self.m.sala_propia(F["sala_con_amigo"], (0, 0))
+            self.m.sala_propia(F["sala_con_amigo"], (0, 0))
+        self.assertEqual(self.clics.count("sala_preparacion"), 1)
+
+    def test_vuelve_a_pulsar_si_su_toque_no_entro(self):
+        self.m.abrir_sala(F["sala_vacia"], (0, 0))
+        self.m.sala_propia(F["sala_con_amigo"], (0, 0))
+        self.m.listo_en -= 11  # 11 s despues, la otra lista y debajo de mi sigue "Preparing for Battle"
+        self.m.sala_propia(F["sala_con_amigo"], (0, 0))
+        self.assertEqual(self.clics.count("sala_preparacion"), 2)
+
+    def test_sola_en_la_sala_no_pulsa(self):
+        self.m.abrir_sala(F["sala_vacia"], (0, 0))
+        self.m.invitado_en = M.time.time()
+        self.m.sala_propia(F["sala_vacia"], (0, 0))
+        self.assertNotIn("sala_preparacion", self.clics)
+
     def test_tres_cartas_y_se_rinde(self):
         self.m._empezar_pelea_corta()
         with mock.patch.object(M.cartas, "casillas_libres_demonio", side_effect=[3, 2, 1, 0]), \
