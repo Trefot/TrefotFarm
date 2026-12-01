@@ -29,6 +29,13 @@ Etapas previstas:
 
 CAMBIOS
 -------
+0.47.4-alpha
+  - Indura, Enviar solicitud: no entraba a Indura. Se creia ya en la sala por un texto que tambien se parecia en el
+    menu Death Match; y si no reconocia la pantalla de niveles o la sala, pulsaba atras al momento y entraba y
+    salia sin parar. Ahora la sala se reconoce solo por lo que no sale fuera de ella, y ante una pantalla
+    desconocida espera 10 s antes de volver atras (al minuto, foto al movil).
+  - Indura, Aceptar solicitud: solo acepta las invitaciones de Indura; las de otros demonios, "View Later".
+
 0.47.3-alpha
   - Indura, Enviar solicitud: el que invita no pulsaba "Preparation Complete" (prueba en la maquina virtual). Ahora
     lo pulsa en cuanto la otra cuenta entra en la sala (antes esperaba a verla lista) y, si no reconoce el boton,

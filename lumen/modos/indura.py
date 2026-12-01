@@ -57,6 +57,8 @@ FRANJA_NIVELES = (590, 670)  # y de los nombres de las cartas
 DESLIZAR_NIVELES = ((450, 500), (130, 500))  # arrastre hacia la izquierda: se ven los niveles mas altos
 ACEPTAR = P("demons/accept.png")
 ACEPTAR_AMIGO = P("demons/aceptar_invitacion.png")  # "Accept Invitation" de un amigo (foto del usuario, 2026-11-27)
+INVITACION_INDURA = P("demons/invitacion_indura.png")  # titulo "Indura of Retribution" de esa invitacion
+VER_LUEGO = P("demons/ver_luego.png")  # "View Later": para las invitaciones de otros demonios
 CANCELAR_BUSQUEDA = P("demons/cancel.png")
 CARGANDO = P("demons/demons_loading_screen.png")
 PREPARACION = P("demons/preparation_incomplete.png")
@@ -395,6 +397,11 @@ class DemonioTiempoReal(Modo):
         if CARGANDO.esta(p, 0.8) or PREPARACION.esta(p, 0.8):
             self._fuera_de_sala()
             return "preparar"
+        if ACEPTAR_AMIGO.esta(p, 0.8) and not INVITACION_INDURA.esta(p, 0.8):
+            # Solo Indura (el usuario, 2026-12-01: "acepta cualquier invitacion, no solo la de Indura")
+            if self.clic_si(VER_LUEGO, p, o, umbral=0.8, espera=1.5):
+                self.log("Invitación de otro demonio: la dejo para luego.", "aviso")
+            return None
         if self.clic_si(ACEPTAR_AMIGO, p, o, umbral=0.8, espera=2.0):
             p, _ = self.capturar()
             if ACEPTAR_AMIGO.esta(p, 0.8):
@@ -418,6 +425,7 @@ class DemonioTiempoReal(Modo):
         if AUTO.esta(p, 0.8):
             return "pelea_corta"
         if self._en_sala_propia(p):
+            self.desconocida_desde = None
             self.log("Sala abierta. Invito a la otra cuenta.", "ok")
             self.invitado_en, self.sala_desde_envio = 0.0, time.time()
             return "sala_propia"
@@ -426,7 +434,8 @@ class DemonioTiempoReal(Modo):
         if self.clic_si(juego.ok, p, o, espera=1.0):  # "no puedes abrir otra pelea todavia" y otros avisos
             return None
         ahora = time.time()
-        if NIVELES_INDURA.esta(p, 0.8):
+        if NIVELES_INDURA.esta(p, 0.7) or any(n.esta(p, 0.85) for n in NIVEL_SALA.values()):
+            self.desconocida_desde = None
             nivel = self.valores.get("nivel", "Chaos")
             if ahora - getattr(self, "reintento_en", 0.0) >= CADA_REINTENTO:
                 self.reintento_en = ahora
@@ -434,6 +443,7 @@ class DemonioTiempoReal(Modo):
                     self.log(f"No veo el nivel {nivel} de Indura.", "aviso")
             return None
         if self.clic_si(DM_INDURA, p, o, umbral=0.75, espera=1.5):
+            self.desconocida_desde = None
             return None
         conocida = (self.clic_si(juego.menu_batalla, p, o, umbral=0.6, espera=1.0)
                     | self.clic_si(BOSS_BATTLE, p, o, umbral=0.75, espera=1.0))
@@ -441,14 +451,28 @@ class DemonioTiempoReal(Modo):
         if minutos and ahora - self.buscando_desde > minutos * 60:
             self.log(f"{minutos:.0f} min sin poder abrir la sala de Indura. Termino.", "aviso")
             raise TerminarModo()
-        if not conocida:
+        if conocida:
+            self.desconocida_desde = None
+            return None
+        # Pantalla sin reconocer. Antes se pulsaba atras enseguida: si la pantalla de niveles o la sala no se
+        # reconocian, salia de ellas y volvia a entrar sin parar (2026-12-01). Ahora se espera 10 s (puede estar
+        # cargando) y, si sigue, se vuelve atras; al minuto, foto al movil.
+        self.desconocida_desde = self.desconocida_desde or ahora
+        if ahora - self.desconocida_desde >= 10 and ahora - getattr(self, "atras_en", 0.0) >= 10:
+            self.atras_en = ahora
             self.clic_si(ATRAS, p, o, umbral=0.75, espera=1.0)  # un menu de mas: volver hacia la Taberna
+        if ahora - self.desconocida_desde > 60 and not self.avisado_desconocida:
+            self.avisado_desconocida = True
+            self.log("Llevo 1 min sin reconocer la pantalla. Te mando una foto al móvil.", "aviso")
+            avisos.enviar("LumenFarm (Indura, Enviar solicitud): no reconozco esta pantalla.", p)
         return None
 
     @staticmethod
     def _en_sala_propia(p) -> bool:
+        # Solo imagenes que no salen fuera de la sala. "Preparation Complete" (el texto pequeno) no vale: en la 0.47.3
+        # llego a 0.65 en el menu Death Match, Lumen se creia en la sala y no entraba a Indura (2026-12-01).
         return (SALA_INVITAR.esta(p, 0.8) or SET_TEAM.esta(p, 0.85) or SALA_PREPARACION.esta(p, 0.8)
-                or INVITAR_VENTANA.esta(p, 0.85) or AMIGO_LISTO.esta(p, 0.65))
+                or INVITAR_VENTANA.esta(p, 0.85))
 
     def sala_propia(self, p, o):
         """Invitar (Favoritos -> Invite All), esperar a que la otra cuenta este lista y empezar."""
@@ -469,9 +493,10 @@ class DemonioTiempoReal(Modo):
                              "aviso")
             self.clic_si(INVITAR_VENTANA, p, o, umbral=0.85, espera=1.0)
             return None
-        amigo_listo = AMIGO_LISTO.esta(p, 0.65)
+        en_sala = SET_TEAM.esta(p, 0.85)
+        amigo_listo = en_sala and AMIGO_LISTO.esta(p, 0.7)
         # La otra cuenta entro: al entrar alguien desaparece el hexagono de invitar (captura del 2026-11-27)
-        otro_dentro = amigo_listo or (SET_TEAM.esta(p, 0.85) and not SALA_INVITAR.esta(p, 0.8))
+        otro_dentro = en_sala and (amigo_listo or not SALA_INVITAR.esta(p, 0.8))
         if otro_dentro:
             self.otro_desde = getattr(self, "otro_desde", None) or ahora
             listo_en = getattr(self, "listo_en", 0.0)

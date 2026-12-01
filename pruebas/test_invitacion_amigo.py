@@ -50,6 +50,15 @@ class Esperar(unittest.TestCase):
         self.assertEqual(self.m.esperar_amigo(FOTO, (0, 0)), "preparar")
         self.assertEqual(len(self.toques), 1)
 
+    def test_otro_demonio_lo_deja_para_luego(self):
+        otra = FOTO.copy()
+        otra[585:620, 150:400] = 0  # sin el titulo "Indura of Retribution"
+        clics = []
+        with mock.patch.object(self.m, "clic_si", side_effect=lambda pl, p, o, umbral=0.7, punto=None, espera=0.25:
+                               pl.esta(p, umbral) and not clics.append(pl.nombre)):
+            self.assertIsNone(self.m.esperar_amigo(otra, (0, 0)))
+        self.assertEqual(clics, ["ver_luego"])
+
     def test_si_el_toque_no_entra_sigue_esperando(self):
         self.capturas = [FOTO]
         self.assertIsNone(self.m.esperar_amigo(FOTO, (0, 0)))
