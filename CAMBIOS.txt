@@ -29,6 +29,11 @@ Etapas previstas:
 
 CAMBIOS
 -------
+0.48.0-alpha
+  - Indura, Enviar solicitud: tras rendirse ya no intenta abrir la sala en cuanto sale. Espera lo que suele tardar
+    tu cuenta principal en acabar Indura: lo mide solo (desde que se rinde hasta que la sala vuelve a abrirse) y
+    espera la media de las ultimas 10 menos 20 s. Opcion nueva "Esperar tras salir" para poner los segundos a mano.
+
 0.47.7-alpha
   - Indura, Aceptar solicitud: la invitacion a veces llega mientras la cuenta aun sale de la pelea anterior y la
     ventana no sale. Ahora, mientras espera, cada 20 s abre el sobre (arriba a la derecha) -> Invites y acepta la

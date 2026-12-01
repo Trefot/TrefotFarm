@@ -32,6 +32,7 @@ Indura tiene limite diario de peleas (el juego lo dice en la ventana de union): 
 partidas, el bot se queda esperando invitaciones que no llegan; se para con un tiempo maximo de espera.
 """
 
+import json
 import time
 
 import cv2
@@ -40,6 +41,7 @@ from lumen import avisos, botin, cartas, entrada, estrategias, inteligencia, jue
 from lumen.control import Detenido, control
 from lumen.ia import aprendizaje, diario
 from lumen.motor import Modo, Opcion, TerminarModo
+from lumen.rutas import LOGS
 from lumen.vision import Plantilla
 
 P = Plantilla
@@ -102,6 +104,12 @@ PESTANA_FAVORITOS = (68, 373)
 CARTAS_ANTES_DE_SALIR = 3
 CADA_INVITACION = 60.0  # s: si la otra cuenta no entra, se vuelve a invitar
 CADA_REINTENTO = 15.0  # s entre intentos de abrir la sala mientras la otra cuenta acaba su pelea
+# Tras rendirse, el juego no deja abrir otra sala hasta que la otra cuenta acaba su pelea. En vez de intentarlo en
+# cuanto sale (el usuario, 2026-12-01: "que no pierda el tiempo"), espera lo que suele tardar: se mide solo, desde
+# que se rinde hasta que la sala vuelve a abrirse, y se guarda (ultimas MEDIDAS_MAX) para las siguientes sesiones.
+MEDIDAS = LOGS / "indura_ayudas.json"
+MEDIDAS_MAX = 10
+MARGEN_ESPERA = 20.0  # s antes de la media: empezar a intentarlo un poco antes de que acabe
 
 PESTANA_INDURA = (490, 292)  # la ultima pestana de la ventana de union (medido en la ventana nueva, 2026-11-27;
 # en 258 tocaba fuera de la pestana, la ventana se cerraba y se quedaba en bucle)
@@ -462,6 +470,16 @@ class DemonioTiempoReal(Modo):
             return "pelea_corta"
         if self._en_sala_propia(p):
             self.desconocida_desde = None
+            salida = getattr(self, "salida_en_envio", None)
+            if salida:
+                self.salida_en_envio = None
+                tardo = time.time() - salida
+                if 30 <= tardo <= 7200:
+                    self._guardar_medida(tardo)
+                    medidas = self.medidas()
+                    media = sum(medidas) / len(medidas)
+                    self.log(f"Tu equipo tardó {int(tardo) // 60}:{int(tardo) % 60:02d} en Indura "
+                             f"(media {int(media) // 60}:{int(media) % 60:02d} de {len(medidas)}).")
             self.log("Sala abierta. Invito a la otra cuenta.", "ok")
             self.invitado_en, self.sala_desde_envio = 0.0, time.time()
             return "sala_propia"
@@ -470,6 +488,8 @@ class DemonioTiempoReal(Modo):
         if self.clic_si(juego.ok, p, o, espera=1.0):  # "no puedes abrir otra pelea todavia" y otros avisos
             return None
         ahora = time.time()
+        if ahora < getattr(self, "esperar_hasta", 0.0):
+            return None  # la otra cuenta aun esta en su pelea: no intentarlo todavia
         if NIVELES_INDURA.esta(p, 0.7) or any(n.esta(p, 0.85) for n in NIVEL_SALA.values()):
             self.desconocida_desde = None
             nivel = self.valores.get("nivel", "Chaos")
@@ -573,12 +593,48 @@ class DemonioTiempoReal(Modo):
         self.libres_antes, self.tocado_en, self.ultima_tocada, self.rechazadas = -1, 0.0, None, []
         self.log("¡Empieza la pelea! Lanzo 3 cartas y me salgo.", "ok")
 
+    # ------------------------------------------------------------- lo que tarda la otra cuenta
+    @staticmethod
+    def medidas() -> list[float]:
+        try:
+            datos = json.loads(MEDIDAS.read_text(encoding="utf-8"))
+            return [float(x) for x in datos if isinstance(x, (int, float)) and 30 <= x <= 7200]
+        except (OSError, ValueError, TypeError):
+            return []
+
+    @staticmethod
+    def _guardar_medida(segundos: float):
+        datos = (DemonioTiempoReal.medidas() + [round(segundos, 1)])[-MEDIDAS_MAX:]
+        try:
+            MEDIDAS.parent.mkdir(parents=True, exist_ok=True)
+            MEDIDAS.write_text(json.dumps(datos), encoding="utf-8")
+        except OSError:
+            pass  # sin guardar, la proxima vez se intenta antes; nunca para el bot
+
+    def espera_tras_salir(self) -> float:
+        """Segundos que esperar tras rendirse: los de la opcion o, con 0, la media medida menos un margen."""
+        try:
+            fija = float(self.valores.get("espera_ayuda") or 0)
+        except (TypeError, ValueError):
+            fija = 0.0
+        if fija > 0:
+            return fija
+        medidas = self.medidas()
+        return max(0.0, sum(medidas) / len(medidas) - MARGEN_ESPERA) if medidas else 0.0
+
     def _rendido(self) -> str:
         self.bandera_en, self.ok_a_ciegas = 0.0, False
+        ahora = time.time()
+        self.salida_en_envio = ahora
+        espera = self.espera_tras_salir()
+        self.esperar_hasta = ahora + espera
+        if espera >= 1:
+            m, sg = divmod(int(espera), 60)
+            self.log(f"Espero {m}:{sg:02d} (lo que suele tardar tu equipo en Indura) antes de abrir la sala.")
         self.victorias += 1  # cada ayuda completada cuenta como una
         self.log(f"Me rendí tras lanzar las cartas. Ayudas: {self.victorias}.", "ok")
         self._stats()
-        self.buscando_desde, self.reintento_en = time.time(), 0.0
+        self.buscando_desde, self.reintento_en = self.esperar_hasta, 0.0  # el reloj de "sin poder abrir" tras esperar
         self.__dict__.pop("lanzadas", None)
         meta = int(self.valores["victorias"])
         if meta and self.victorias >= meta:
@@ -893,6 +949,11 @@ def _opciones(nivel: str, niveles: list[str], jugar: str, solicitudes: bool = Fa
                        ayuda="Buscar partidas: se une a las de cualquiera. Aceptar solicitud: se queda en la Taberna y "
                              "acepta las invitaciones que te manden, y juega normal. Enviar solicitud: abre la sala, "
                              "invita a Favoritos (deja ahí solo tu cuenta principal), lanza 3 cartas y se sale.")]
+    if solicitudes:
+        partidas.append(Opcion("espera_ayuda", "Esperar tras salir (s, 0 = automático)", "entero", 0, maximo=3600,
+                               ayuda="Enviar solicitud: tras rendirse, cuánto esperar antes de volver a abrir la sala "
+                                     "(lo que tarda tu cuenta principal en acabar Indura). Con 0, Lumen lo mide solo "
+                                     "y espera la media de las últimas 10 menos 20 s."))
     return (partidas if solicitudes else []) + [
         Opcion("nivel", "Nivel", "lista", nivel, opciones=niveles),
         Opcion("jugar", "Cómo pelear", "lista", jugar, opciones=["Inteligente", "Mis cartas", "AUTO"],
