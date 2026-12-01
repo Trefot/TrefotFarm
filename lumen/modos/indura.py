@@ -80,6 +80,7 @@ SALA_INVITAR = P(S + "sala_invitar.png")  # el hexagono verde de invitar (solo e
 SALA_PREPARACION = P(S + "sala_preparacion.png")  # el boton grande "Preparation Complete"
 AMIGO_LISTO = P(S + "amigo_listo.png")  # "Preparation Complete" debajo de la otra cuenta
 PREPARANDO = P(S + "yo_preparando.png", S + "yo_preparando_2.png", nombre="preparando")  # "Preparing for Battle"
+SALA_EMPEZAR = P(S + "sala_empezar.png")  # "Death Match Start": sale al lider cuando estan listos los dos
 SET_TEAM = P(S + "sala_set_team.png")  # "Set Team", abajo a la derecha: se ve en la sala con o sin la otra cuenta
 PUNTO_PREPARACION = (277, 891)  # el boton grande, por si su imagen no se reconoce (2026-12-01: no lo pulsaba)
 INVITAR_VENTANA = P(S + "invitar_cerrar.png")  # la X roja de la ventana de invitar
@@ -492,6 +493,13 @@ class DemonioTiempoReal(Modo):
                     self.log("No puedo invitar (¿la cuenta principal no está en Favoritos o no está conectada?).",
                              "aviso")
             self.clic_si(INVITAR_VENTANA, p, o, umbral=0.85, espera=1.0)
+            return None
+        if SALA_EMPEZAR.esta(p, 0.8):  # los dos listos: el lider empieza (captura del 2026-12-01)
+            if ahora - getattr(self, "empezar_en", 0.0) >= 5.0:
+                self.empezar_en = ahora
+                self.log("Los dos listos. Pulso Death Match Start.", "ok")
+                self.clic_si(SALA_EMPEZAR, p, o, umbral=0.8, espera=2.0)
+                self.listo_en = ahora  # mientras carga la pelea no se toca nada mas
             return None
         en_sala = SET_TEAM.esta(p, 0.85)
         amigo_listo = en_sala and AMIGO_LISTO.esta(p, 0.7)
