@@ -162,9 +162,10 @@ class Flujo(unittest.TestCase):
             self.assertFalse(M.SALA_EMPEZAR.esta(F[otra], 0.8), otra)
 
     def test_tres_cartas_y_se_rinde(self):
+        reloj = [1000.0]
         self.m._empezar_pelea_corta()
         with mock.patch.object(M.cartas, "casillas_libres_demonio", side_effect=[3, 2, 1, 0]), \
-                mock.patch.object(M.time, "time", side_effect=[0, 5, 10, 15, 20, 25, 30]):
+                mock.patch.object(M.time, "time", side_effect=lambda: reloj.__setitem__(0, reloj[0] + 5) or reloj[0]):
             for _ in range(3):
                 self.m.pelea_corta(F["pelea"], (0, 0))
             self.assertEqual(self.m.lanzadas, 2)
@@ -176,6 +177,34 @@ class Flujo(unittest.TestCase):
         self.assertEqual(self.m.pelea_corta(F["rendirse"], (0, 0)), "abrir_sala")
         self.assertEqual(self.clics[-1], "rendirse_ok")
         self.assertEqual(self.m.victorias, 1)
+
+    def test_no_reconoce_la_ventana_de_salir_y_toca_el_ok(self):
+        # 2026-12-01: tocaba la bandera pero no confirmaba (las imagenes de esa ventana no llegaban a 0,8)
+        reloj = [1000.0]
+        self.m._empezar_pelea_corta()
+        self.m.lanzadas = 3
+        with mock.patch.object(M.time, "time", side_effect=lambda: reloj[0]), \
+                mock.patch.object(M.RENDIRSE_TEXTO, "buscar", return_value=None), \
+                mock.patch.object(M.juego.ok, "buscar", return_value=None):
+            self.m.pelea_corta(F["pelea"], (0, 0))
+            self.assertEqual(self.clics[-1], "pelea_rendirse")
+            reloj[0] += 1
+            self.m.pelea_corta(F["rendirse"], (0, 0))  # aun no: la ventana esta saliendo
+            self.assertEqual(self.clics.count("pelea_rendirse"), 1)  # no vuelve a tocar la bandera (la cerraria)
+            reloj[0] += 2
+            self.m.pelea_corta(F["rendirse"], (0, 0))
+            self.assertEqual(self.clics[-1], M.PUNTO_OK_RENDIRSE)
+            reloj[0] += 3
+            self.assertEqual(self.m.pelea_corta(F["despues_de_salir"], (0, 0)), "abrir_sala")
+        self.assertEqual(self.m.victorias, 1)
+
+    def test_la_ventana_de_salir_con_el_ok_de_siempre(self):
+        self.m._empezar_pelea_corta()
+        self.m.bandera_en = M.time.time()
+        with mock.patch.object(M.RENDIRSE_TEXTO, "buscar", return_value=None), \
+                mock.patch.object(M.RENDIRSE_OK, "buscar", return_value=None):
+            self.assertEqual(self.m.pelea_corta(F["rendirse"], (0, 0)), "abrir_sala")
+        self.assertEqual(self.clics[-1], M.juego.ok.nombre)
 
 
 if __name__ == "__main__":

@@ -88,6 +88,7 @@ INVITAR_TODOS = P(S + "invitar_todos.png")  # "Invite All" en amarillo (gris = n
 RENDIRSE = P(S + "pelea_rendirse.png")  # el boton junto a AUTO
 RENDIRSE_TEXTO = P(S + "rendirse_texto.png")  # "Are you sure you want to forfeit the battle?"
 RENDIRSE_OK = P(S + "rendirse_ok.png")
+PUNTO_OK_RENDIRSE = (358, 579)  # el OK de esa ventana, por si su imagen no se reconoce (2026-12-01: no confirmaba)
 PESTANA_FAVORITOS = (68, 373)
 CARTAS_ANTES_DE_SALIR = 3
 CADA_INVITACION = 60.0  # s: si la otra cuenta no entra, se vuelve a invitar
@@ -538,23 +539,42 @@ class DemonioTiempoReal(Modo):
         self.libres_antes, self.tocado_en, self.ultima_tocada, self.rechazadas = -1, 0.0, None, []
         self.log("¡Empieza la pelea! Lanzo 3 cartas y me salgo.", "ok")
 
+    def _rendido(self) -> str:
+        self.bandera_en, self.ok_a_ciegas = 0.0, False
+        self.victorias += 1  # cada ayuda completada cuenta como una
+        self.log(f"Me rendí tras lanzar las cartas. Ayudas: {self.victorias}.", "ok")
+        self._stats()
+        self.buscando_desde, self.reintento_en = time.time(), 0.0
+        self.__dict__.pop("lanzadas", None)
+        meta = int(self.valores["victorias"])
+        if meta and self.victorias >= meta:
+            self.log(f"Llegué a {meta} ayudas.", "ok")
+            raise TerminarModo()
+        return "abrir_sala"
+
     def pelea_corta(self, p, o):
         """Lanzar 3 cartas (Inteligente, o la de mas rango; nunca AUTO) y rendirse."""
-        if RENDIRSE_TEXTO.esta(p, 0.8):
-            if self.clic_si(RENDIRSE_OK, p, o, umbral=0.8, espera=2.0):
-                self.victorias += 1  # cada ayuda completada cuenta como una
-                self.log(f"Me rendí tras lanzar las cartas. Ayudas: {self.victorias}.", "ok")
-                self._stats()
-                self.buscando_desde, self.reintento_en = time.time(), 0.0
-                del self.lanzadas
-                meta = int(self.valores["victorias"])
-                if meta and self.victorias >= meta:
-                    self.log(f"Llegué a {meta} ayudas.", "ok")
-                    raise TerminarModo()
-                return "abrir_sala"
+        ahora = time.time()
+        desde_bandera = ahora - getattr(self, "bandera_en", 0.0)
+        # La ventana "Are you sure you want to forfeit the battle?": sus imagenes salen de una captura reescalada y en
+        # la maquina virtual no llegaban a 0,8 (2026-12-01: tocaba la bandera y no confirmaba). Ahora vale tambien el
+        # OK de siempre y, recien tocada la bandera, si no se reconoce nada se toca el sitio del OK.
+        ventana_salir = RENDIRSE_TEXTO.esta(p, 0.65) or (desde_bandera < 8.0 and juego.ok.esta(p, 0.8))
+        if ventana_salir or (2.0 <= desde_bandera < 8.0 and not getattr(self, "ok_a_ciegas", False)):
+            if ventana_salir:
+                tocado = (self.clic_si(RENDIRSE_OK, p, o, umbral=0.65, espera=2.0)
+                          or self.clic_si(juego.ok, p, o, umbral=0.8, espera=2.0))
+            else:
+                self.ok_a_ciegas = True
+                entrada.clic(PUNTO_OK_RENDIRSE, o, espera=2.0)
+                tocado = False
+            if tocado:
+                return self._rendido()
             return None
         if not AUTO.esta(p, 0.8):
             if DM_INDURA.esta(p, 0.75) or NIVELES_INDURA.esta(p, 0.8):
+                if desde_bandera < 30.0:
+                    return self._rendido()  # el OK tocado en su sitio entro
                 self.__dict__.pop("lanzadas", None)
                 return "abrir_sala"  # la pelea ya acabo
             return None
@@ -570,7 +590,8 @@ class DemonioTiempoReal(Modo):
             self.lanzadas += self.libres_vistas - libres  # entraron en su casilla
             self.libres_vistas = libres
         if self.lanzadas >= CARTAS_ANTES_DE_SALIR:
-            self.clic_si(RENDIRSE, p, o, umbral=0.8, espera=1.5)
+            if desde_bandera >= 8.0 and self.clic_si(RENDIRSE, p, o, umbral=0.8, espera=1.5):
+                self.bandera_en, self.ok_a_ciegas = ahora, False  # tocar otra vez la cerraria: se espera a la ventana
             return None
         if libres <= 0:
             return None
