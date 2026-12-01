@@ -59,6 +59,33 @@ class Esperar(unittest.TestCase):
             self.assertIsNone(self.m.esperar_amigo(otra, (0, 0)))
         self.assertEqual(clics, ["ver_luego"])
 
+    def test_buzon_abre_invites_y_acepta_la_de_indura(self):
+        carpeta = Path(__file__).with_name("indura_sala")
+        buzon, invites = leer_imagen(carpeta / "buzon.jpg"), leer_imagen(carpeta / "buzon_invites.jpg")
+        menu = leer_imagen(carpeta / "menu_death_match.jpg")
+        clics = []
+        with mock.patch.object(self.m, "clic_si", side_effect=lambda pl, p, o, umbral=0.7, punto=None, espera=0.25:
+                               pl.esta(p, umbral) and not clics.append(pl.nombre)):
+            self.assertIsNone(self.m.esperar_amigo(menu, (0, 0)))  # abre el sobre
+            self.assertEqual(clics, ["sobre"])
+            self.assertIsNone(self.m.esperar_amigo(buzon, (0, 0)))  # pestana Invites
+            self.assertEqual(clics[-1], "pestana_invites")
+            self.assertEqual(self.m.esperar_amigo(invites, (0, 0)), "preparar")
+        x, y, w, h = self.toques[-1]
+        self.assertTrue(420 < x + 9 < 520 and 370 < y < 520)  # el Accept verde de la fila de Indura
+
+    def test_buzon_sin_indura_cierra_y_espera(self):
+        invites = leer_imagen(Path(__file__).with_name("indura_sala") / "buzon_invites.jpg").copy()
+        invites[440:480, 290:440] = 240  # sin "Indura of Retribution"
+        clics = []
+        with mock.patch.object(self.m, "clic_si", side_effect=lambda pl, p, o, umbral=0.7, punto=None, espera=0.25:
+                               pl.esta(p, umbral) and not clics.append(pl.nombre)):
+            self.assertIsNone(self.m.esperar_amigo(invites, (0, 0)))
+            self.assertEqual(clics, ["invitar_cerrar"])
+            self.assertIsNone(self.m.esperar_amigo(leer_imagen(Path(__file__).with_name("indura_sala") / "menu_death_match.jpg"), (0, 0)))
+            self.assertEqual(clics, ["invitar_cerrar"])  # no vuelve a abrir el sobre hasta pasados 20 s
+        self.assertEqual(self.toques, [])
+
     def test_si_el_toque_no_entra_sigue_esperando(self):
         self.capturas = [FOTO]
         self.assertIsNone(self.m.esperar_amigo(FOTO, (0, 0)))
