@@ -23,6 +23,7 @@ from lumen.actualizador import version_local
 from lumen.control import control
 from lumen.gui import iconos, tema
 from lumen.gui.comun import Pagina, formatear_tiempo
+from lumen.gui import metas as metas_gui
 from lumen.gui.metas import EditorMeta, FilaMateriales
 
 from lumen.modos import MODOS
@@ -268,7 +269,7 @@ class PaginaInicio(Pagina):
         self.b_meta.setEnabled(bool(utiles))
         self.b_meta.setToolTip(
             "Parar al completar: "
-            + ", ".join(f"{m.nombre} ({m.actual}/{m.quiero})" for m in utiles)
+            + ", ".join(f"{m.nombre} ({metas_gui.cuenta_meta(m)})" for m in utiles)
             if utiles
             else "Ninguna meta tuya sale aquí. Toca un material de «Metas» para crear una."
         )

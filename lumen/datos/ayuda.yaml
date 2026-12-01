@@ -12,10 +12,10 @@ uso:
   - icono: mdi6.treasure-chest
     titulo: "Metas"
     texto: >-
-      Bajo la rueda (y en Farmear): los materiales que da ese contenido. Pasa el ratón para ver qué es y
-      cuánto sale. <b>Tócalo</b> y debajo pones cuántos <b>tienes</b> y <b>quieres</b>: ves dónde sale más y
-      cuánto falta. Cada victoria suma sola (barrita y <b>12/40</b>). El chip <b>Meta</b> de la barra de
-      Empezar para el bot al conseguirlo.
+      Bajo la rueda (y en Farmear): los materiales de ese contenido que tienen meta. El <b>+</b> muestra los
+      demás: pasa el ratón para ver qué es y cuánto sale. <b>Tócalo</b> y debajo pones cuántos <b>tienes</b> y
+      <b>quieres</b>: ves dónde sale más y cuánto falta. Cada victoria suma sola (barrita y <b>12/40</b>). El chip
+      <b>Meta</b> de la barra de Empezar para el bot al conseguirlo.
   - icono: farmear
     titulo: "Farmear: todo en una pantalla"
     texto: >-

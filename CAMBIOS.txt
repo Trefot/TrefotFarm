@@ -29,6 +29,10 @@ Etapas previstas:
 
 CAMBIOS
 -------
+0.49.1-alpha
+  - Fila "Metas" (Preparar sesion y Sesion en directo): solo salen los materiales con meta activa; el "+" despliega los
+    demas para ponerle meta a uno y se recoge al elegirlo. Las cifras llevan punto de miles (8/29.808).
+
 0.49.0-alpha
   - Indura con "Mis cartas": en la ultima fase (Phase 3) juega las ultis y los ataques de un objetivo de Sho y Roxy,
     como el usuario; antes priorizaba los de area y tardaba mucho mas. Lumen lee la fase en la pelea y las
