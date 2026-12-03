@@ -27,7 +27,7 @@ class Desventajas(unittest.TestCase):
             set(), "la definicion de Release las nombra pero no las pone")
 
     def test_la_que_la_mandaria_donde_ya_esta_no_se_usa(self):
-        d = R.decidir(1, 1, 1, {1, 2, 3}, mano(), 4, False)
+        d = R.decidir(1, 1, 1, {1, 2, 3}, mano(), 1, True)
         self.assertIn(2, d.bloquear, "Poison la manda al 1, donde ya esta")
         self.assertNotIn(0, d.bloquear)
 
@@ -37,6 +37,23 @@ class Piso1(unittest.TestCase):
         d = R.decidir(1, 1, 1, {1, 2, 3}, mano(), 1, True)
         self.assertEqual(d.objetivo, "rata")
         self.assertEqual(d.forzar, {0, 1}, "Bleed o Shock: que no quede en el 1")
+
+    def test_la_desventaja_va_la_ultima(self):
+        """2026-12-03: las cartas se ejecutan al final del turno; tras la desventaja la rata salta y lo que iba detras
+        caia en el tronco. Mientras haya ataques, las desventajas esperan a la ultima casilla."""
+        d = R.decidir(1, 1, 1, {1, 2, 3}, mano(), 4, False)
+        self.assertTrue({0, 1, 2} <= d.bloquear)
+        self.assertFalse(d.forzar)
+
+    def test_sin_ataques_puede_usar_la_desventaja_antes(self):
+        solo = [C(0, {"bleed"}), C(1, {"shock"})]
+        d = R.decidir(1, 1, 1, {1, 2, 3}, solo, 3, False)
+        self.assertNotIn(0, d.bloquear)
+
+    def test_una_sola_desventaja_por_turno(self):
+        d = R.decidir(1, 1, 1, {1, 2, 3}, mano(), 1, True, {"bleed"})
+        self.assertTrue({0, 1, 2} <= d.bloquear)
+        self.assertFalse(d.forzar, "ya salto: no forzar otra")
 
 
 class Piso2(unittest.TestCase):

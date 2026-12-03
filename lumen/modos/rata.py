@@ -100,11 +100,21 @@ def decidir(piso: int, fase: int, rata_en: int | None, vivos: set[int], cartas: 
             d.bloquear.add(c.indice)
 
     if piso == 1:
-        if ultima_del_turno and rata_en is not None:
+        # Las cartas se ejecutan al final del turno, en orden: tras una desventaja la rata salta y lo que va detras
+        # cae en el tronco donde estaba (el usuario, 2026-12-03). La desventaja va la ULTIMA y solo una por turno.
+        ya_movida = bool(puestas & set(DESTINO))
+        ataques = [c for c in cartas if c.jugable and not c.desventajas and c.indice not in d.bloquear]
+        if ya_movida:
+            d.bloquear |= {c.indice for c in con_desventaja}
+            d.motivo = "ya lleva una desventaja este turno: el resto, ataques"
+        elif ultima_del_turno and rata_en is not None:
             mover = [c.indice for c in con_desventaja if c.indice not in d.bloquear]
             if mover:
                 d.forzar = set(mover)
                 d.motivo = "acaba el turno: la muevo de tronco para no quedar bloqueado"
+        elif ataques:
+            d.bloquear |= {c.indice for c in con_desventaja}
+            d.motivo = "primero los ataques: la desventaja, en la ultima casilla"
         return d
 
     if piso == 2:
