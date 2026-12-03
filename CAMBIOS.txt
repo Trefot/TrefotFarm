@@ -29,6 +29,14 @@ Etapas previstas:
 
 CAMBIOS
 -------
+0.51.2-alpha
+  - Botin: las cartas ya tienen nombre y cuentan. En la victoria el juego no ensena la carta sino su reverso, que solo
+    dice la rareza (gris R, morado SSR, rojo UR): eran los "Sin nombre (46/47/48)". Ahora se mira que carta de esa
+    rareza da el modo: la R de los perros F4 es el Campamento de las fuerzas aliadas, la del pajaro F4 su Campo de
+    batalla, y la SSR de Indura el "Eliminador oscuro". Si hay varias (UR de los perros: Skoll, Hati o el Mural
+    antiguo) sale como una sola "Carta UR". Las fotos de antes se vuelven a leer solas.
+  - Pruebas: la del menu normal ya no falla en el PC del administrador.
+
 0.51.1-alpha
   - Indura con "Inteligente": ya sabe lo que hace el jefe en cada fase (Enemy Info del juego, capturas del usuario;
     igual en Extreme, Hell y Chaos). En la fase 3 las ultis valen el doble (quitan la inmunidad a las habilidades) y en

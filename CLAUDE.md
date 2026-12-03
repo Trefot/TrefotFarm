@@ -29,7 +29,8 @@ el lector de los textos de cartas capturados y que frases faltan (anadirlas con 
   color de la barra del jefe (`lumen/vida_jefe.py`, 0.41.5). Pájaro F4 probado: 9 de 9 victorias (2026-11-13).
 - Metas de material, plan del día con "🎯 Meta", prueba rápida, diario de peleas y aprender solo: en el código y con
   pruebas; el plan de la IA y el estado de cada pieza, en `IA.md`.
-- Pendiente visto en pruebas reales: un objeto del botín del pájaro F4 sin nombre ("Sin nombre (48)").
+- Cartas del botín (0.51.2): en la victoria sale su reverso (solo la rareza); la carta se saca de la tabla del modo
+  (`rareza` en `lumen/datos/premios.yaml`, reversos en `assets/reversos/`). Falta el reverso SR (demonios rojo/gris, Howlex).
 
 ## Notas para trabajar
 

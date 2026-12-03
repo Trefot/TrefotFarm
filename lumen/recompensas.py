@@ -22,7 +22,8 @@ INDICE = CARPETA / "indice.jsonl"
 _lock = threading.Lock()
 # Version de la lectura del botin: al subirla, las fotos leidas con una anterior se vuelven a leer solas
 # (2: cantidades con los digitos del juego y fotos sin boton OK fuera, 0.3.0; 3: el "3" sobre fondo claro, 0.7.1).
-LECTURA = 7  # 6: casillas siempre en la rejilla y primero el catalogo del usuario (2026-11-13); 7: rejilla de Death Match
+LECTURA = 8  # 6: casillas siempre en la rejilla y primero el catalogo del usuario (2026-11-13); 7: rejilla de Death Match
+# 8: reversos de carta (la carta de esa rareza que da el modo)
 
 
 def _analizar(pantalla, primera: bool = False, modo: str = "", estable: bool = True) -> dict:

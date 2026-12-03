@@ -74,7 +74,9 @@ class Interfaz(unittest.TestCase):
 
     def test_menu_normal(self):
         entorno.ajustes()["modo_admin"] = False
-        self.v.aplicar_modo_admin()
+        # admin.activo() lee la configuracion guardada de verdad: en el PC del admin (con su llave) fallaba
+        with mock.patch("lumen.admin.activo", lambda: False):
+            self.v.aplicar_modo_admin()
         visibles = [c for c, b in self.v.botones.items() if not b.isHidden()]
         self.assertEqual(visibles, ["contenidos", "farmear", "plan", "personajes", "ajustes", "ayuda"])  # 2026-11-24
 

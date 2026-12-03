@@ -3,6 +3,8 @@
 #
 # objetos: id -> nombre y descripcion (tal como salen en el juego) y su id en la galeria del inventario
 #   (lumen/datos/galeria_objetos.yaml), si esta: une el botin con estas tablas (recompensas.vincular_premios)
+#   rareza (R, SR, SSR, UR): solo las cartas. En el botin sale el reverso de la carta, que solo dice la rareza
+#   (assets/reversos/); la carta se saca de la tabla del modo con esa rareza (botin.carta_por_reverso).
 # <id del destino del catalogo>:
 #   primera_vez: lo que da la primera vez que se supera (una sola vez)
 #   garantizados: lo que da siempre, en cada victoria
@@ -21,6 +23,7 @@ objetos:
   carta_hraesvelgr:
     nombre: Hraesvelgr
     descripcion: Carta de artefacto de Hraesvelgr.
+    rareza: UR
   esencia_desconocida:
     galeria: unknown_magic_essence
     nombre: Esencia mágica desconocida
@@ -36,9 +39,11 @@ objetos:
   mural_antiguo:
     nombre: Mural antiguo
     descripcion: Carta especial Mural antiguo.
+    rareza: UR
   campo_hraesvelgr:
     nombre: Campo de batalla de Hraesvelgr
     descripcion: Carta de escena del campo de batalla de Hraesvelgr.
+    rareza: R
   sublimidad_valquirias:
     galeria: sublimity_of_valkyries
     nombre: Sublimidad de las valquirias
@@ -50,6 +55,7 @@ objetos:
   carta_eikthyrnir:
     nombre: Eikthyrnir
     descripcion: Carta de artefacto de Eikthyrnir.
+    rareza: UR
   meticulosidad_eitri:
     galeria: eitri_s_meticulousness
     nombre: Meticulosidad de Eitri
@@ -69,6 +75,7 @@ objetos:
   campamento_aliadas:
     nombre: Campamento de las fuerzas aliadas
     descripcion: Carta de escena del campamento de las fuerzas aliadas.
+    rareza: R
   honor_einheriar:
     galeria: honor_of_the_einherjar
     nombre: Honor del Einheriar
@@ -80,9 +87,11 @@ objetos:
   carta_hati:
     nombre: Hati
     descripcion: Carta de artefacto de Hati.
+    rareza: UR
   carta_skoll:
     nombre: Skoll
     descripcion: Carta de artefacto de Skoll.
+    rareza: UR
   fuerza_brok:
     galeria: brokkr_s_strength
     nombre: Fuerza de Brok
@@ -109,6 +118,7 @@ objetos:
   carta_nidhoggr:
     nombre: Nidhoggr
     descripcion: Carta de artefacto de Nidhoggr.
+    rareza: UR
   tenacidad_volundr:
     galeria: volundr_s_tenacity
     nombre: Tenacidad de Volundr
@@ -140,6 +150,7 @@ objetos:
   carta_demonio_rojo:
     nombre: Demonio rojo
     descripcion: Carta de artefacto del demonio rojo.
+    rareza: SR
   cofre_tesoro:
     galeria: treasure_chest
     nombre: Cofre del tesoro
@@ -159,6 +170,7 @@ objetos:
   carta_demonio_gris:
     nombre: 'Demonio gris'
     descripcion: Carta de artefacto del demonio gris.
+    rareza: SR
   oreja_howlex:
     galeria: demonic_beast_howlex_s_ear
     nombre: 'Oreja de bestia demoníaca Howlex'
@@ -170,6 +182,7 @@ objetos:
   carta_howlex:
     nombre: 'Bestia demoníaca Howlex'
     descripcion: Carta de artefacto de la bestia demoníaca Howlex.
+    rareza: SR
   nucleo_bellmoth:
     galeria: demonic_beast_bellmoth_s_core
     nombre: 'Núcleo de la bestia demoníaca Bellmoth'
@@ -177,6 +190,7 @@ objetos:
   carta_bellmoth:
     nombre: 'Bestia demoníaca Bellmoth'
     descripcion: Carta de artefacto de la bestia demoníaca Bellmoth.
+    rareza: SSR
   energia_original:
     galeria: original_demon_s_energy
     nombre: 'Energía del demonio original'
@@ -184,15 +198,18 @@ objetos:
   carta_demonio_original:
     nombre: 'Demonio original'
     descripcion: Carta de artefacto del demonio original.
+    rareza: SSR
   caja_materiales_atuendos:
     nombre: 'Caja aleatoria de materiales de mejora de atuendos'
     descripcion: Una caja con la que puedes conseguir aleatoriamente un componente brillante, una tela magnífica o un perfume embriagador según probabilidades determinadas.
   carta_eliminador_oscuro:
     nombre: '"Eliminador oscuro"'
     descripcion: Carta de historia del capítulo 1 de Prisioneros del cielo.
+    rareza: SSR
   carta_indura:
     nombre: 'Indura del Castigo'
     descripcion: Carta de artefacto de Indura del Castigo.
+    rareza: UR
   fragmento_moneda_sa:
     galeria: super_awakening_coin_fragment
     nombre: 'Fragmento de moneda de superdespertar'
