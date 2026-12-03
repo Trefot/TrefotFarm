@@ -23,7 +23,8 @@ el lector de los textos de cartas capturados y que frases faltan (anadirlas con 
 
 ## Estado (revisión del 2026-11-23, 0.42.2)
 
-- Modos: bestias Floor 1-3 (pájaro, ciervo, perros, serpiente), Floor 4 de pájaro, ciervo y perros, los 5 demonios
+- Modos: bestias Floor 1-3 (pájaro, ciervo, perros, serpiente), Ratatoskr solo Floor 1-2 (el 3, llevarla a su tronco en
+  cada fase, queda para después; reglas en `lumen/modos/rata.py`), Floor 4 de pájaro, ciervo y perros, los 5 demonios
   e Indura, y Fuerte Solgres (oro y monedas SA). El historial detallado de cada versión está en CAMBIOS.txt.
 - Floor 4 de pájaro y ciervo (`lumen/modos/bestias_piso4.py`): reglas propias por fase (0.41.0) y fase también por el
   color de la barra del jefe (`lumen/vida_jefe.py`, 0.41.5). Pájaro F4 probado: 9 de 9 victorias (2026-11-13).

@@ -95,6 +95,7 @@ class BestiaPisos1a3(PerrosPiso4):
 
     bestia = None  # Plantilla de la bestia en el carrusel
     ciclo_pisos = (1, 2, 3)  # los pisos que recorre (la pagina Farmear los dibuja con el actual marcado)
+    ULTIMO_PISO = 3  # hasta donde llega; tras el ultimo, Reset y otra vuelta
     enemigos = 1  # enemigos en la pelea (las cartas de area valen mas con varios)
     piso3_superado = None  # Plantilla de "Floor 3 Cleared" de esta bestia, si la hay
     objetivos: dict[int, str] = {}  # fase -> enemigo al que atacar ("izq"/"der"); vacio = el que marque el juego
@@ -189,7 +190,7 @@ class BestiaPisos1a3(PerrosPiso4):
 
     def _meta_cumplida(self) -> bool:
         """Lo pidio el usuario (2026-11-09): en Floor 1-3 la meta son VUELTAS (Floor 1, 2 y 3), no peleas."""
-        if self.piso != 3:
+        if self.piso != self.ULTIMO_PISO:
             return False
         self.vueltas_hechas += 1
         self.log(f"¡Vuelta {self.vueltas_hechas} completa (Floor 1, 2 y 3)!", "ok")
@@ -350,6 +351,10 @@ class BestiaPisos1a3(PerrosPiso4):
             self.piso, self.pedir_reset, self._toques_piso = 1, False, 0
             self._recordar_piso()
             return None
+        if self.piso > self.ULTIMO_PISO:
+            self.log(f"El Floor {self.piso} de esta bestia aun no lo hago: te toca a ti. Despues vuelvo a empezar por el "
+                     f"Floor 1.", "aviso")
+            raise TerminarModo()
         if self._ir_al_piso_abierto(p, o):
             return None
         rect = self._buscar_piso(p)
@@ -646,6 +651,10 @@ class RataPisos1a3(_bestia("rata", "Ratatoskr", juego.rata, "rat/ratatoskr.png")
     piso y fase) estan en lumen/modos/rata.py, tal como las explico el usuario jugando una partida (2026-11-09).
     Aqui se mira la pantalla: en que tronco esta la rata y que troncos siguen en pie."""
 
+    # El usuario (2026-12-03): Floor 1 y 2 abiertos; el 3 (llevarla a su tronco en cada fase) queda para despues
+    ULTIMO_PISO = 2
+    ciclo_pisos = (1, 2)
+    nombre = "Ratatoskr · Floor 1-2"
     MINUTOS_PELEA = 15  # sus pisos son largos: en la prueba del 2026-11-09 se rindio a los 8 min en pleno Floor 2
     LADOS = {"centro": 1, "izq": 2, "der": 3}
     # Encima de cada tronco hay una espiral cian; la rata siempre esta subida a uno y tapa la suya (la tapada da
