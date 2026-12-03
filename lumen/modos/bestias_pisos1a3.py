@@ -637,7 +637,8 @@ PerrosPisos1a3 = _bestia("perros", "Skoll & Hati", juego.perros, "demonic_beasts
 PajaroPisos1a3 = _bestia("pajaro", "Hraesvelgr", juego.pajaro, "demonic_beasts/hraesvelgr.png", jugar="AUTO")
 CiervoPisos1a3 = _bestia("ciervo", "Eikthyrnir", juego.ciervo, "deer/Eikthyrnir.png", jugar="AUTO")
 SerpientePisos1a3 = _bestia("serpiente", "Nidhoggr", juego.serpiente, "snake/nidhoggr.png")
-RATA_PELEA = Plantilla("rat/ratatoskr_pelea.png")  # la rata en la pelea (salta de un tronco a otro)
+RATA_PELEA = Plantilla("rat/ratatoskr_pelea.png")
+SALTO_RATA_S = 0.5  # lo que tarda la rata en saltar de un tronco a otro tras una desventaja  # la rata en la pelea (salta de un tronco a otro)
 
 
 class RataPisos1a3(_bestia("rata", "Ratatoskr", juego.rata, "rat/ratatoskr.png")):
@@ -795,6 +796,7 @@ class RataPisos1a3(_bestia("rata", "Ratatoskr", juego.rata, "rat/ratatoskr.png")
             inteligencia.agrupar_por_dibujo(mano, jugador._identificar)  # nombres de las cartas
         except Exception:
             pass
+        self._remarcar_rata()
         d = self.plan_rata(self._ultima_p, fase, mano, accion, total)
         jugables = {i for i, c in enumerate(mano) if c.jugable}
         bloquear = set(d.bloquear)
@@ -830,6 +832,22 @@ class RataPisos1a3(_bestia("rata", "Ratatoskr", juego.rata, "rat/ratatoskr.png")
         self.objetivo_actual = quien
         entrada.clic(punto, self.capturar()[1], espera=0.3)
 
+    def _remarcar_rata(self):
+        """La carta anterior movio a la rata (una desventaja o una ulti): el juego deja la marca en el tronco donde
+        estaba y las siguientes iban a ese tronco (prueba del usuario, 2026-12-03). Se vuelve a marcar donde esta."""
+        if not getattr(self, "_rata_movida", False):
+            return
+        self._rata_movida = False
+        if getattr(self, "objetivo_actual", None) != "rata":
+            return
+        time.sleep(SALTO_RATA_S)  # que acabe el salto antes de buscarla
+        try:
+            punto = self.donde_rata(self.capturar()[0])
+        except Exception:
+            return
+        self.log(f"La rata se movió: la vuelvo a marcar ({punto[0]}, {punto[1]}).")
+        entrada.clic(punto, self.capturar()[1], espera=0.3)
+
     def _apuntar_desventajas(self, jugada, mano):
         """Recuerda que desventajas lleva la carta que se va a jugar (no las que solo se mueven)."""
         if not jugada or not isinstance(jugada[0], int):
@@ -840,6 +858,8 @@ class RataPisos1a3(_bestia("rata", "Ratatoskr", juego.rata, "rat/ratatoskr.png")
         except (StopIteration, Exception):
             return
         self._puestas_turno |= carta.desventajas | ({"ulti"} if carta.ulti else set())
+        if carta.desventajas or carta.ulti:
+            self._rata_movida = True  # la mueven: antes de la siguiente carta, volver a marcarla
 
     def objetivo_rata(self, p, fase: int) -> tuple[str, tuple[int, int]]:
         """(a quien, donde tocar) segun el piso, la fase y lo que se ve."""
@@ -856,6 +876,7 @@ class RataPisos1a3(_bestia("rata", "Ratatoskr", juego.rata, "rat/ratatoskr.png")
 
     def _empezar_turno(self, p, huecos: int):
         self._puestas_turno = set()
+        self._rata_movida = False
         fase = self._detectar_fase(p, huecos) or self.fase or 1
         quien, punto = self.objetivo_rata(p, fase)
         # En CADA turno, no solo al cambiar: la rata salta de un tronco a otro y el juego deja la marca en el tronco
