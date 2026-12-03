@@ -191,6 +191,8 @@ def ficha(d: dict) -> dict:
               if v and v != "Unknown"}
     if perfil:
         f["perfil"] = perfil
+    if (d.get("skin") or {}).get("groupName"):
+        f["grupo"] = d["skin"]["groupName"]  # el personaje: el juego no deja dos del mismo grupo en un equipo
     return f
 
 

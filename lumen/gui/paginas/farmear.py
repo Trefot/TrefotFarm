@@ -28,13 +28,14 @@ from PyQt5.QtWidgets import (
 )
 
 from lumen import actualizador, avisos, botin, config, informe, metas, ordenes, recompensas, ventana
+from lumen import personajes as P
 from lumen.control import control
 from lumen.gui import iconos, plan, resumen, tema
 from lumen.gui.metas import FilaMateriales
 from lumen.gui.reproductor import PanelReproductor
 from lumen.gui.arranque import EMBLEMA
 from lumen.gui.comun import Pagina, formatear_tiempo
-from lumen.gui.paginas.equipos import clave_de_equipos, tarjetas_equipos
+from lumen.gui.paginas.equipos import clave_de_equipos, tarjetas_equipos, tarjetas_propuestas
 from lumen.modos import MODOS
 from lumen.modos.catalogo import CATALOGO, contenido_de, foto_de
 from lumen import propias
@@ -972,7 +973,27 @@ class PaginaFarmear(Pagina):
             self.lista_equipos.addWidget(t)
         if not tarjetas:
             self.lista_equipos.addWidget(QLabel("Todavía no hay equipos recomendados para este modo.", objectName="tenue"))
+        self._pintar_propuestas()
         self.lista_equipos.addStretch(1)
+
+    def _pintar_propuestas(self):
+        """Debajo, los equipos que arma Lumen con tus heroes (IA.md, pieza 7). Solo en los modos que juegan con
+        cualquier equipo: los de equipo fijo necesitan el suyo."""
+        if getattr(self.modo_cls, "equipo", None) is not None:
+            return
+        try:
+            propuestas = tarjetas_propuestas(self.modo_cls.id)
+        except Exception as error:  # una propuesta rota no debe dejar la pagina sin equipos
+            self.escribir(f"No pude proponer equipos: {error}", "debug")
+            return
+        if propuestas:
+            self.lista_equipos.addWidget(QLabel("Con tus héroes (propuestos por Lumen, sin probar)",
+                                                objectName="tenue"))
+            for t in propuestas:
+                self.lista_equipos.addWidget(t)
+        elif sum(1 for pj in P.cargar().values() if pj.tengo) < 4:
+            self.lista_equipos.addWidget(QLabel("Marca en Personajes los héroes que tienes y Lumen te propondrá "
+                                                "equipos.", objectName="tenue", wordWrap=True))
 
     def _pintar_premios(self):
         todas = metas.cargar()

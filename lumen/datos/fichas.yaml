@@ -32,6 +32,7 @@ adventurer_arthur_azul:
     cumpleanos: 8/17
     sangre: A
     voz: Sachi Kokuryu
+  grupo: Arthur
 adventurer_ban_azul:
   skill_1:
     nombre: Rage Attack
@@ -62,6 +63,7 @@ adventurer_ban_azul:
     cumpleanos: 2/14
     sangre: B
     voz: Tatsuhisa Suzuki
+  grupo: Ban
 adventurer_ban_rojo:
   skill_1:
     nombre: Brandisher Stick
@@ -92,6 +94,7 @@ adventurer_ban_rojo:
     cumpleanos: 2/14
     sangre: B
     voz: Tatsuhisa Suzuki
+  grupo: Ban
 adventurer_ban_verde:
   skill_1:
     nombre: Drain
@@ -129,6 +132,7 @@ adventurer_ban_verde:
     cumpleanos: 2/14
     sangre: B
     voz: Tatsuhisa Suzuki
+  grupo: Ban
 aide_gerharde_verde:
   skill_1:
     nombre: Nature's Cage
@@ -157,6 +161,7 @@ aide_gerharde_verde:
     peso: 30kg
     cumpleanos: 5/4
     voz: Sumire Morohoshi
+  grupo: Gerharde
 ainz_ooal_gown_azul:
   skill_1:
     nombre: Death Quartet
@@ -187,6 +192,7 @@ ainz_ooal_gown_azul:
     texto: Increases allies' basic stats by [FFAE00]4%[-] for [FFAE00]every[-] Debuff effect on the enemy.\n[00D5FF](Limit [FFAE00]5 time(s)[-])[-]
   perfil:
     voz: Satoshi Hino
+  grupo: Ainz Ooal Gown
 albedo_azul:
   skill_1:
     nombre: Pillar of Muspelheim
@@ -219,6 +225,7 @@ albedo_azul:
     texto: Decreases the hero's damage taken by [FFAE00]8%[-] for [FFAE00]every[-] Buff on the hero.\n[00D5FF](Limit [FFAE00]5 time(s)[-])[-]
   perfil:
     voz: Yumi Hara
+  grupo: Albedo
 angel_of_despair_mael_oscuro:
   skill_1:
     nombre: Scythe of Silence
@@ -337,6 +344,7 @@ angel_of_despair_mael_oscuro:
     cumpleanos: 1/14
     sangre: O
     voz: Hiroki Touchi
+  grupo: Mael
 another_ban_claro:
   skill_1:
     nombre: Captivating Beauty
@@ -375,6 +383,7 @@ another_ban_claro:
     cumpleanos: 2/14
     sangre: B
     voz: Kotori Koiwai
+  grupo: IF Ban
 another_meliodas_oscuro:
   skill_1:
     nombre: Dark Blade
@@ -414,6 +423,7 @@ another_meliodas_oscuro:
     cumpleanos: 7/25
     sangre: B
     voz: Sora Amamiya
+  grupo: IF Meliodas
 apprentice_holy_knight_twigo_rojo:
   skill_1:
     nombre: Blood Strike
@@ -440,6 +450,7 @@ apprentice_holy_knight_twigo_rojo:
     altura: 300cm
     cumpleanos: 2/15
     voz: Kenta Miyake
+  grupo: Twigo
 athena_asamiya_verde:
   skill_1:
     nombre: Phoenix Arrow
@@ -471,6 +482,7 @@ athena_asamiya_verde:
     cumpleanos: 3/14
     sangre: B
     voz: Haruna Ikezawa
+  grupo: Athena Asamiya
 beatrice_azul:
   skill_1:
     nombre: Mana Collection
@@ -497,6 +509,7 @@ beatrice_azul:
   perfil:
     altura: 130cm
     voz: Satomi Arai
+  grupo: Beatrice
 benimaru_rojo:
   skill_1:
     nombre: Fire Slash
@@ -523,6 +536,7 @@ benimaru_rojo:
   perfil:
     altura: 180cm
     voz: Makoto Furukawa
+  grupo: Benimaru
 berserk_estarossa_azul:
   skill_1:
     nombre: Tentacle Blade
@@ -561,6 +575,7 @@ berserk_estarossa_azul:
     cumpleanos: 1/14
     sangre: AB
     voz: Hiroki Touchi
+  grupo: Estarossa
 berserk_estarossa_rojo:
   skill_1:
     nombre: Ravenous Bash
@@ -604,6 +619,7 @@ berserk_estarossa_rojo:
     cumpleanos: 1/14
     sangre: AB
     voz: Hiroki Touchi
+  grupo: Estarossa
 berserk_meliodas_azul:
   skill_1:
     nombre: Demonic Assault
@@ -647,6 +663,7 @@ berserk_meliodas_azul:
     cumpleanos: 7/25
     sangre: B
     voz: Yuki Kaji
+  grupo: Meliodas
 berserk_meliodas_verde:
   skill_1:
     nombre: 1,000 Divine Cuts
@@ -678,6 +695,7 @@ berserk_meliodas_verde:
     cumpleanos: 7/25
     sangre: B
     voz: Yuki Kaji
+  grupo: Meliodas
 black_knight_pellegarde_rojo:
   skill_1:
     nombre: Destroyer's Mace
@@ -715,6 +733,7 @@ black_knight_pellegarde_rojo:
     cumpleanos: 3/6
     sangre: B
     voz: Rikiya Koyama
+  grupo: Pellegarde
 blessing_of_the_earth_diane_azul:
   skill_1:
     nombre: Emerald Tree
@@ -745,6 +764,7 @@ blessing_of_the_earth_diane_azul:
     cumpleanos: 12/24
     sangre: O
     voz: Aoi Yuki
+  grupo: Diane
 blessing_of_the_earth_diane_rojo:
   skill_1:
     nombre: Play in the Sand
@@ -775,6 +795,7 @@ blessing_of_the_earth_diane_rojo:
     cumpleanos: 12/24
     sangre: O
     voz: Aoi Yuki
+  grupo: Diane
 blessing_of_the_earth_diane_verde:
   skill_1:
     nombre: Triple Thrust
@@ -805,6 +826,7 @@ blessing_of_the_earth_diane_verde:
     cumpleanos: 12/24
     sangre: O
     voz: Aoi Yuki
+  grupo: Diane
 boy_of_hope_percival_verde:
   skill_1:
     nombre: Lively Combo
@@ -847,6 +869,7 @@ boy_of_hope_percival_verde:
     cumpleanos: April 15th
     sangre: O
     voz: Shou Komura
+  grupo: Percival
 brave_girl_anghalhad_azul:
   skill_1:
     nombre: One Thousand Stabs
@@ -881,6 +904,7 @@ brave_girl_anghalhad_azul:
     cumpleanos: 8/1
     sangre: A
     voz: Kanna Nakamura
+  grupo: Anghalhad
 brave_girl_anghalhad_rojo:
   skill_1:
     nombre: Clumsy Delivery
@@ -915,6 +939,7 @@ brave_girl_anghalhad_rojo:
     cumpleanos: 8/1
     sangre: A
     voz: Kanna Nakamura
+  grupo: Anghalhad
 brawler_ban_azul:
   skill_1:
     nombre: Critical Pierce
@@ -944,6 +969,7 @@ brawler_ban_azul:
     cumpleanos: 2/14
     sangre: B
     voz: Tatsuhisa Suzuki
+  grupo: Ban
 brawler_ban_rojo:
   skill_1:
     nombre: Impact Shower
@@ -975,6 +1001,7 @@ brawler_ban_rojo:
     cumpleanos: 2/14
     sangre: B
     voz: Tatsuhisa Suzuki
+  grupo: Ban
 brawler_ban_verde:
   skill_1:
     nombre: Fearless Shot
@@ -1007,6 +1034,7 @@ brawler_ban_verde:
     cumpleanos: 2/14
     sangre: B
     voz: Tatsuhisa Suzuki
+  grupo: Ban
 captain_bellion_azul:
   skill_1:
     nombre: Flash Lightning
@@ -1032,6 +1060,7 @@ captain_bellion_azul:
     cumpleanos: 9/6
     sangre: A
     voz: Toshiyuki Morigawa
+  grupo: Bellion
 captain_denzel_rojo:
   skill_1:
     nombre: Royal Impact
@@ -1060,6 +1089,7 @@ captain_denzel_rojo:
     peso: 81kg
     cumpleanos: 10/16
     voz: Rintaro Nishi
+  grupo: Denzel
 captain_hawk_rojo:
   skill_1:
     nombre: 'Super Move: "Chorizo Strike'
@@ -1089,6 +1119,7 @@ captain_hawk_rojo:
     cumpleanos: 8/6
     sangre: B
     voz: Misaki Kuno
+  grupo: Hawk
 captain_hawk_verde:
   skill_1:
     nombre: Charging Body
@@ -1124,6 +1155,7 @@ captain_hawk_verde:
     cumpleanos: 8/6
     sangre: B
     voz: Misaki Kuno
+  grupo: Hawk
 captain_meliodas_azul:
   skill_1:
     nombre: Boot Slash
@@ -1151,6 +1183,7 @@ captain_meliodas_azul:
     cumpleanos: 7/25
     sangre: B
     voz: Yuki Kaji
+  grupo: Meliodas
 captain_meliodas_rojo:
   skill_1:
     nombre: Death Bat
@@ -1181,6 +1214,7 @@ captain_meliodas_rojo:
     cumpleanos: 7/25
     sangre: B
     voz: Yuki Kaji
+  grupo: Meliodas
 captain_meliodas_verde:
   skill_1:
     nombre: 'Enchant: "Hell Blaze'
@@ -1208,6 +1242,7 @@ captain_meliodas_verde:
     cumpleanos: 7/25
     sangre: B
     voz: Yuki Kaji
+  grupo: Meliodas
 captain_slater_rojo:
   skill_1:
     nombre: Blade Wave
@@ -1236,6 +1271,7 @@ captain_slater_rojo:
     peso: 89kg
     cumpleanos: 4/4
     voz: Shinichiro Miki
+  grupo: Slater
 cardinal_helbram_azul:
   skill_1:
     nombre: Edge Grind
@@ -1266,6 +1302,7 @@ cardinal_helbram_azul:
     cumpleanos: 5/5
     sangre: B
     voz: Ryotaro Okiayu
+  grupo: Helbram
 celestial_ellatte_azul:
   skill_1:
     nombre: Holy Strike
@@ -1305,6 +1342,7 @@ celestial_ellatte_azul:
     cumpleanos: 5/21
     sangre: A
     voz: Haruka Tomatsu
+  grupo: Ellatte
 celestial_ellatte_rojo:
   skill_1:
     nombre: Angel Blade
@@ -1344,6 +1382,7 @@ celestial_ellatte_rojo:
     cumpleanos: 5/21
     sangre: A
     voz: Haruka Tomatsu
+  grupo: Ellatte
 celestial_ellatte_verde:
   skill_1:
     nombre: Angel Assault
@@ -1417,6 +1456,7 @@ celestial_ellatte_verde:
     cumpleanos: 5/21
     sangre: A
     voz: Haruka Tomatsu
+  grupo: Ellatte
 champion_taizoo_rojo:
   skill_1:
     nombre: Powerful Punch
@@ -1442,6 +1482,7 @@ champion_taizoo_rojo:
     altura: 300cm
     cumpleanos: 6/18
     voz: Kenichiro Matsuda
+  grupo: Taizoo
 chaos_arthur_verde:
   skill_1:
     nombre: Divine Slash
@@ -1483,6 +1524,7 @@ chaos_arthur_verde:
     cumpleanos: 8/17
     sangre: A
     voz: Sachi Kokuryu
+  grupo: Arthur
 cleaner_enjin_claro:
   skill_1:
     nombre: Spinning Slicer
@@ -1540,6 +1582,7 @@ cleaner_enjin_claro:
     altura: 190cm
     cumpleanos: 8/22
     voz: Katsuyuki Konishi
+  grupo: Enjin
 cleaner_riyo_verde:
   skill_1:
     nombre: Dance With the Ripper
@@ -1594,6 +1637,7 @@ cleaner_riyo_verde:
     altura: 155cm + 10cm with shoes
     cumpleanos: 4/9
     voz: Yumiri Hanamori
+  grupo: Riyo
 cleaner_rudo_rojo:
   skill_1:
     nombre: Trash or Treasure
@@ -1652,6 +1696,7 @@ cleaner_rudo_rojo:
     altura: 163cm
     cumpleanos: 7/20
     voz: Aoi Ichikawa
+  grupo: Rudo
 cleaner_zanka_azul:
   skill_1:
     nombre: Lovely Assistaff Barrage
@@ -1687,6 +1732,7 @@ cleaner_zanka_azul:
     altura: 178cm
     cumpleanos: 2/3
     voz: Yoshitsugu Matsuoka
+  grupo: Zanka
 cocytus_verde:
   skill_1:
     nombre: Continuous Cleaving
@@ -1715,6 +1761,7 @@ cocytus_verde:
     texto: In [00D5FF]PVE[-], increases all stats of all allies by [FFAE00]10%[-] for [FFAE00]2 turns[-] when the hero uses a skill.
   perfil:
     voz: Kenta Miyake
+  grupo: Cocytus
 covenant_of_light_ludociel_rojo:
   skill_1:
     nombre: Fruit Shower
@@ -1754,6 +1801,7 @@ covenant_of_light_ludociel_rojo:
     cumpleanos: 7/7
     sangre: O
     voz: Nana Mizuki
+  grupo: Ludociel
 covenant_of_light_sariel_rojo:
   skill_1:
     nombre: Winged Messenger
@@ -1794,6 +1842,7 @@ covenant_of_light_sariel_rojo:
     cumpleanos: 3/19
     sangre: AB
     voz: Shogo Yano
+  grupo: Sariel
 covenant_of_light_sariel_verde:
   skill_1:
     nombre: Wind Explosion
@@ -1834,6 +1883,7 @@ covenant_of_light_sariel_verde:
     cumpleanos: 3/19
     sangre: AB
     voz: Shogo Yano
+  grupo: Sariel
 covenant_of_light_tarmiel_rojo:
   skill_1:
     nombre: Piercing Spout
@@ -1869,6 +1919,7 @@ covenant_of_light_tarmiel_rojo:
   perfil:
     cumpleanos: 7/13
     voz: Ryota Suzuki
+  grupo: Tarmiel
 crimson_demon_girl_megumin_rojo:
   skill_1:
     nombre: Staff Attack
@@ -1908,6 +1959,7 @@ crimson_demon_girl_megumin_rojo:
   perfil:
     cumpleanos: 12/4
     voz: Rie Takahashi
+  grupo: Megumin
 data_zahard_verde:
   skill_1:
     nombre: Golden Needle of Mystery Island
@@ -1940,6 +1992,7 @@ data_zahard_verde:
     texto: '[00D5FF]Removes all Debuffs[-] from the hero whenever a [00D5FF]Mark of Stability[-], [00D5FF]Power of Shinsu[-], or [00D5FF]King''s Decision[-] effect is removed.'
   perfil:
     voz: Hiromu Mineta
+  grupo: Data Zahard
 demiurge_rojo:
   skill_1:
     nombre: Claws of Hellfire
@@ -1976,6 +2029,7 @@ demiurge_rojo:
       [00D5FF]Blazing Inferno[-] on enemies, up to [FFAE00]40%[-].
   perfil:
     voz: Masayuki Kato
+  grupo: Demiurge
 demon_hendrickson_verde:
   skill_1:
     nombre: Dark Nebula
@@ -2005,6 +2059,7 @@ demon_hendrickson_verde:
     edad: 39 years old
     cumpleanos: 10/31
     voz: Yuuya Uchida
+  grupo: Hendrickson
 demon_king_meliodas_azul:
   skill_1:
     nombre: Raging Fist
@@ -2052,6 +2107,7 @@ demon_king_meliodas_azul:
     cumpleanos: 7/25
     sangre: B
     voz: Yuki Kaji
+  grupo: Meliodas
 demon_lord_rimuru_tempest_verde:
   skill_1:
     nombre: Swift Slash
@@ -2083,6 +2139,7 @@ demon_lord_rimuru_tempest_verde:
   perfil:
     altura: 155cm
     voz: Miho Okazaki
+  grupo: Rimuru Tempest
 demon_meliodas_azul:
   skill_1:
     nombre: 'Enchant: "Hell Blaze'
@@ -2109,6 +2166,7 @@ demon_meliodas_azul:
     cumpleanos: 7/25
     sangre: B
     voz: Yuki Kaji
+  grupo: Meliodas
 demon_meliodas_rojo:
   skill_1:
     nombre: Hellfire
@@ -2138,6 +2196,7 @@ demon_meliodas_rojo:
     cumpleanos: 7/25
     sangre: B
     voz: Yuki Kaji
+  grupo: Meliodas
 demon_meliodas_verde:
   skill_1:
     nombre: Chain Blow
@@ -2164,6 +2223,7 @@ demon_meliodas_verde:
     cumpleanos: 7/25
     sangre: B
     voz: Yuki Kaji
+  grupo: Meliodas
 derieri_of_purity_azul:
   skill_1:
     nombre: Heavy Impact
@@ -2200,6 +2260,7 @@ derieri_of_purity_azul:
     cumpleanos: 10/30
     sangre: O
     voz: Ayahi Takagaki
+  grupo: Derieri
 derieri_of_purity_rojo:
   skill_1:
     nombre: Darkness Hand
@@ -2235,6 +2296,7 @@ derieri_of_purity_rojo:
     cumpleanos: 10/30
     sangre: O
     voz: Ayahi Takagaki
+  grupo: Derieri
 derieri_of_purity_verde:
   skill_1:
     nombre: Chain Strike
@@ -2270,6 +2332,7 @@ derieri_of_purity_verde:
     cumpleanos: 10/30
     sangre: O
     voz: Ayahi Takagaki
+  grupo: Derieri
 drole_of_patience_azul:
   skill_1:
     nombre: Heavy Assault
@@ -2305,6 +2368,7 @@ drole_of_patience_azul:
     cumpleanos: 4/6
     sangre: A
     voz: Daisuke Ono
+  grupo: Drole
 drole_of_patience_rojo:
   skill_1:
     nombre: Colossal Toss
@@ -2344,6 +2408,7 @@ drole_of_patience_rojo:
     cumpleanos: 4/6
     sangre: A
     voz: Daisuke Ono
+  grupo: Drole
 drole_of_patience_verde:
   skill_1:
     nombre: Giga Pick
@@ -2380,6 +2445,7 @@ drole_of_patience_verde:
     cumpleanos: 4/6
     sangre: A
     voz: Daisuke Ono
+  grupo: Drole
 druid_hendrickson_verde:
   skill_1:
     nombre: Acid Tower
@@ -2409,6 +2475,7 @@ druid_hendrickson_verde:
     cumpleanos: 10/31
     sangre: O
     voz: Yuuya Uchida
+  grupo: Hendrickson
 druid_jenna_azul:
   skill_1:
     nombre: Flash
@@ -2438,6 +2505,7 @@ druid_jenna_azul:
     cumpleanos: 4/14
     sangre: O
     voz: Himika Akaneya
+  grupo: Jenna
 druid_jenna_rojo:
   skill_1:
     nombre: Trailing Flare
@@ -2468,6 +2536,7 @@ druid_jenna_rojo:
     cumpleanos: 4/14
     sangre: O
     voz: Himika Akaneya
+  grupo: Jenna
 druid_zaneri_azul:
   skill_1:
     nombre: Hello, Mr. Snowman
@@ -2501,6 +2570,7 @@ druid_zaneri_azul:
     cumpleanos: 4/14
     sangre: O
     voz: Haruka Chisuga
+  grupo: Zaneri
 druid_zaneri_verde:
   skill_1:
     nombre: Nimbus
@@ -2531,6 +2601,7 @@ druid_zaneri_verde:
     cumpleanos: 4/14
     sangre: O
     voz: Haruka Chisuga
+  grupo: Zaneri
 dual_swordsman_cusack_azul:
   skill_1:
     nombre: Demonic Blade
@@ -2567,6 +2638,7 @@ dual_swordsman_cusack_azul:
     cumpleanos: 11/1
     sangre: A
     voz: Jouji Nakata
+  grupo: Cusack
 eastin_of_authority_azul:
   skill_1:
     nombre: La Marea
@@ -2603,6 +2675,7 @@ eastin_of_authority_azul:
     cumpleanos: 3/31
     sangre: O
     voz: Shizuka Itou
+  grupo: Eastin
 eastin_of_authority_rojo:
   skill_1:
     nombre: Abyssal Explosion
@@ -2636,6 +2709,7 @@ eastin_of_authority_rojo:
     cumpleanos: 3/31
     sangre: O
     voz: Shizuka Itou
+  grupo: Eastin
 eastin_of_authority_verde:
   skill_1:
     nombre: Cannon Show
@@ -2667,6 +2741,7 @@ eastin_of_authority_verde:
     cumpleanos: 3/31
     sangre: O
     voz: Shizuka Itou
+  grupo: Eastin
 eleven_azul:
   skill_1:
     nombre: Psychokinesis
@@ -2691,6 +2766,7 @@ eleven_azul:
     altura: 161cm
     peso: 40kg
     voz: Rie Kugimiya
+  grupo: Eleven
 elizabeth_meliodas_claro:
   skill_1:
     nombre: Tandem Steps
@@ -2739,6 +2815,7 @@ elizabeth_meliodas_claro:
     cumpleanos: Unknown\n7/25
     sangre: Unknown\nB
     voz: Sora Amamiya\nYuki Kaji
+  grupo: Elizabeth & Meliodas
 elizabeth_of_eternal_rebirth_claro:
   skill_1:
     nombre: Spiral Light
@@ -2772,6 +2849,7 @@ elizabeth_of_eternal_rebirth_claro:
     cumpleanos: 6/12
     sangre: O
     voz: Sora Amamiya
+  grupo: Elizabeth
 eren_jaeger_azul:
   skill_1:
     nombre: Now's the Time!
@@ -2796,6 +2874,7 @@ eren_jaeger_azul:
     texto: Fills the hero's Ultimate Move Gauge by [FFAE00]2 orb(s)[-] at the start of the battle.
   perfil:
     voz: Yuki Kaji
+  grupo: Eren Jaeger
 eren_jaeger_azul_2:
   skill_1:
     nombre: I Hated You
@@ -2829,6 +2908,7 @@ eren_jaeger_azul_2:
     cumpleanos: 3/30
     sangre: B
     voz: Yuki Kaji
+  grupo: Eren Jaeger
 eren_jaeger_verde:
   skill_1:
     nombre: I Will Exterminate Them All!
@@ -2856,6 +2936,7 @@ eren_jaeger_verde:
     texto: Fills the hero's Ultimate Move Gauge by [FFAE00]2 orb(s)[-] at the start of the battle.
   perfil:
     voz: Yuki Kaji
+  grupo: Eren Jaeger
 eris_boreas_greyrat_rojo:
   skill_1:
     nombre: Deft Strike
@@ -2883,6 +2964,7 @@ eris_boreas_greyrat_rojo:
   perfil:
     edad: 15 years old
     voz: Ai Kakuma
+  grupo: Eris Boreas Greyrat
 escanor_the_indomitable_verde:
   skill_1:
     nombre: Bright Rush
@@ -2924,6 +3006,7 @@ escanor_the_indomitable_verde:
     cumpleanos: 7/1
     sangre: AB
     voz: Tomokazu Sugita
+  grupo: Escanor
 estarossa_of_love_rojo:
   skill_1:
     nombre: Reverse Blade
@@ -2960,6 +3043,7 @@ estarossa_of_love_rojo:
     cumpleanos: 1/14
     sangre: AB
     voz: Hiroki Touchi
+  grupo: Estarossa
 estarossa_of_love_verde:
   skill_1:
     nombre: Guillotine
@@ -3006,6 +3090,7 @@ estarossa_of_love_verde:
     cumpleanos: 1/14
     sangre: AB
     voz: Hiroki Touchi
+  grupo: Estarossa
 excalibur_arthur_rojo:
   skill_1:
     nombre: The King's Slash
@@ -3039,6 +3124,7 @@ excalibur_arthur_rojo:
     cumpleanos: 8/17
     sangre: A
     voz: Sachi Kokuryu
+  grupo: Arthur
 excalibur_arthur_verde:
   skill_1:
     nombre: Wrath of the King
@@ -3070,6 +3156,7 @@ excalibur_arthur_verde:
     cumpleanos: 8/17
     sangre: A
     voz: Sachi Kokuryu
+  grupo: Arthur
 executioner_zeldris_verde:
   skill_1:
     nombre: Black Road
@@ -3109,6 +3196,7 @@ executioner_zeldris_verde:
     cumpleanos: 2/5
     sangre: A
     voz: Yuki Kaji
+  grupo: Zeldris
 fairy_helbram_azul:
   skill_1:
     nombre: Blood Suck
@@ -3138,6 +3226,7 @@ fairy_helbram_azul:
     cumpleanos: 5/5
     sangre: B
     voz: Hiroshi Kamiya
+  grupo: Helbram
 fairy_helbram_rojo:
   skill_1:
     nombre: Fog Wave
@@ -3173,6 +3262,7 @@ fairy_helbram_rojo:
     cumpleanos: 5/5
     sangre: B
     voz: Hiroshi Kamiya
+  grupo: Helbram
 fairy_helbram_verde:
   skill_1:
     nombre: Throwing Edge
@@ -3205,6 +3295,7 @@ fairy_helbram_verde:
     cumpleanos: 5/5
     sangre: B
     voz: Hiroshi Kamiya
+  grupo: Helbram
 fairy_king_harlequin_azul:
   skill_1:
     nombre: 'True Spirit Spear Chastiefol, Fifth Form: "Increase'
@@ -3236,6 +3327,7 @@ fairy_king_harlequin_azul:
     cumpleanos: 4/1
     sangre: AB
     voz: Jun Fukuyama
+  grupo: King
 fairy_king_harlequin_rojo:
   skill_1:
     nombre: 'True Spirit Spear Chastiefol, Second Form: "Guardian'
@@ -3274,6 +3366,7 @@ fairy_king_harlequin_rojo:
     cumpleanos: 4/1
     sangre: AB
     voz: Jun Fukuyama
+  grupo: King
 fairy_king_harlequin_verde:
   skill_1:
     nombre: Prayer of Peace
@@ -3306,6 +3399,7 @@ fairy_king_harlequin_verde:
     cumpleanos: 4/1
     sangre: AB
     voz: Jun Fukuyama
+  grupo: King
 fart_king_rojo:
   skill_1:
     nombre: Fight Fire with Fire
@@ -3338,6 +3432,7 @@ fart_king_rojo:
     cumpleanos: 4/1
     sangre: AB
     voz: Jun Fukuyama
+  grupo: King
 fighter_diane_azul:
   skill_1:
     nombre: Break Muscle
@@ -3366,6 +3461,7 @@ fighter_diane_azul:
     cumpleanos: 12/24
     sangre: O
     voz: Aoi Yuki
+  grupo: Diane
 fighter_diane_claro:
   skill_1:
     nombre: Toast Crash
@@ -3403,6 +3499,7 @@ fighter_diane_claro:
     cumpleanos: 12/24
     sangre: O
     voz: Aoi Yuki
+  grupo: Diane
 fighter_diane_rojo:
   skill_1:
     nombre: Ground Strike
@@ -3431,6 +3528,7 @@ fighter_diane_rojo:
     cumpleanos: 12/24
     sangre: O
     voz: Aoi Yuki
+  grupo: Diane
 fighter_diane_verde:
   skill_1:
     nombre: Metal Shock
@@ -3459,6 +3557,7 @@ fighter_diane_verde:
     cumpleanos: 12/24
     sangre: O
     voz: Aoi Yuki
+  grupo: Diane
 filo_verde:
   skill_1:
     nombre: Drifa Tornado
@@ -3485,6 +3584,7 @@ filo_verde:
     texto: Increases the hero's Attack-related stats by [FFAE00]3%[-] for [FFAE00]every[-] Debuff applied on all enemies.\n[00D5FF](Limit 15 time(s))[-]
   perfil:
     voz: Rina Hidaka
+  grupo: Filo
 first_member_alpha_azul:
   skill_1:
     nombre: Lightning Reaver
@@ -3520,6 +3620,7 @@ first_member_alpha_azul:
       [FFAE00]2 times[-])[-]\n[C0C0C0]Applicable Ally: Fairies and Shadow[-]'
   perfil:
     voz: Asami Seto
+  grupo: Alpha
 fitoria_azul:
   skill_1:
     nombre: Piercing Gale
@@ -3554,6 +3655,7 @@ fitoria_azul:
     texto: Increases the hero's [00D5FF]damage dealt[-] with single-target attacks by [FFAE00]15%[-] for [FFAE00]each[-] [00D5FF]Sharp Talons[-] effect on the hero.
   perfil:
     voz: Sakura Tange
+  grupo: Fitoria
 foreign_swordsman_nanashi_azul:
   skill_1:
     nombre: Gale Weasel
@@ -3583,6 +3685,7 @@ foreign_swordsman_nanashi_azul:
   perfil:
     cumpleanos: 11/15
     voz: Daiki Hamano\nKwak Yoon Sang
+  grupo: Nanashi
 fox_sin_verde:
   skill_1:
     nombre: Soft Fox Attack
@@ -3610,6 +3713,7 @@ fox_sin_verde:
     cumpleanos: 4/29
     sangre: B
     voz: Uchiyama Kouki\nJung Ui-taek
+  grupo: Shin
 fraudrin_of_selflessness_azul:
   skill_1:
     nombre: Dark Energy
@@ -3639,6 +3743,7 @@ fraudrin_of_selflessness_azul:
     cumpleanos: 10/15
     sangre: A
     voz: Katsuyuki Konishi
+  grupo: Fraudrin
 fraudrin_of_selflessness_verde:
   skill_1:
     nombre: Cold Gaze
@@ -3671,6 +3776,7 @@ fraudrin_of_selflessness_verde:
     cumpleanos: 10/15
     sangre: A
     voz: Katsuyuki Konishi
+  grupo: Fraudrin
 freezing_witch_emilia_rojo:
   skill_1:
     nombre: Arts of Ice
@@ -3710,6 +3816,7 @@ freezing_witch_emilia_rojo:
     altura: 164cm
     cumpleanos: 9/23
     voz: Rie Takahashi
+  grupo: Emilia
 freyja_roja:
   skill_1:
     nombre: Elegant Leopard
@@ -3753,6 +3860,7 @@ freyja_roja:
     peso: 59kg
     cumpleanos: 3/13
     voz: Megumi Toyoguchi
+  grupo: Freyja
 galland_of_truth_azul:
   skill_1:
     nombre: One Stroke
@@ -3798,6 +3906,7 @@ galland_of_truth_azul:
     cumpleanos: 1/4
     sangre: B
     voz: Hiroshi Iwasaki
+  grupo: Galland
 galland_of_truth_rojo:
   skill_1:
     nombre: Conflagration
@@ -3833,6 +3942,7 @@ galland_of_truth_rojo:
     cumpleanos: 1/4
     sangre: B
     voz: Hiroshi Iwasaki
+  grupo: Galland
 gamer_shin_azul:
   skill_1:
     nombre: Exploding Hornet
@@ -3863,6 +3973,7 @@ gamer_shin_azul:
     cumpleanos: 7/28
     sangre: A
     voz: Takuya Sato
+  grupo: Shin
 gamer_shin_rojo:
   skill_1:
     nombre: Hero Laser
@@ -3892,6 +4003,7 @@ gamer_shin_rojo:
     cumpleanos: 7/28
     sangre: A
     voz: Takuya Sato
+  grupo: Shin
 gamer_shin_verde:
   skill_1:
     nombre: Concentrate Fire
@@ -3932,6 +4044,7 @@ gamer_shin_verde:
     cumpleanos: 7/28
     sangre: A
     voz: Takuya Sato
+  grupo: Shin
 gawain:
   skill_1:
     nombre: Ruthless Violence
@@ -4005,6 +4118,7 @@ gawain:
     cumpleanos: 6/3
     sangre: AB
     voz: Fairouz Ai
+  grupo: Gawain
 ghislaine_dedoldia_verde:
   skill_1:
     nombre: Nimble Slash
@@ -4031,6 +4145,7 @@ ghislaine_dedoldia_verde:
     texto: Increases the hero's damage dealt with single-target attacks by [FFAE00]20%[-] every time the hero uses a single-target attack.\n[00D5FF](Limit [FFAE00]3% time(s)[-])
   perfil:
     voz: Megumi Toyoguchi
+  grupo: Ghislaine Dedoldia
 giant_skadi_azul:
   skill_1:
     nombre: Art of Hunting
@@ -4063,6 +4178,7 @@ giant_skadi_azul:
     cumpleanos: 11/27
     sangre: A
     voz: Hiromi Hirata
+  grupo: Skadi
 giant_skadi_rojo:
   skill_1:
     nombre: Hunting Beast
@@ -4093,6 +4209,7 @@ giant_skadi_rojo:
     cumpleanos: 11/27
     sangre: A
     voz: Hiromi Hirata
+  grupo: Skadi
 giant_skadi_verde:
   skill_1:
     nombre: Winter's Fury
@@ -4124,6 +4241,7 @@ giant_skadi_verde:
     cumpleanos: 11/27
     sangre: A
     voz: Hiromi Hirata
+  grupo: Skadi
 glass_verde:
   skill_1:
     nombre: 'Circle Dance Zero Formation: Reverse Snow Moon Flower'
@@ -4155,6 +4273,7 @@ glass_verde:
     texto: Increases the hero's Crit Chance by [FFAE00]20%[-], up to [FFAE00]60%[-], each time [FFAE00]1[-] [00D5FF]Soul Power[-] effect is removed from the hero.
   perfil:
     voz: Megumi Han
+  grupo: Glass
 gloxinia_of_repose_rojo:
   skill_1:
     nombre: Pierce Stick
@@ -4190,6 +4309,7 @@ gloxinia_of_repose_rojo:
     cumpleanos: 3/18
     sangre: B
     voz: Yusuke Kobayashi
+  grupo: Gloxinia
 gloxinia_of_repose_verde:
   skill_1:
     nombre: Vine Stab
@@ -4230,6 +4350,7 @@ gloxinia_of_repose_verde:
     cumpleanos: 3/18
     sangre: B
     voz: Yusuke Kobayashi
+  grupo: Gloxinia
 god_of_light_baldr_verde:
   skill_1:
     nombre: Gradient Slash
@@ -4260,6 +4381,7 @@ god_of_light_baldr_verde:
     cumpleanos: 7/1
     sangre: O
     voz: Daiki Yamashita
+  grupo: Baldr
 god_of_mischief_loki_verde:
   skill_1:
     nombre: Summon Wolf
@@ -4299,6 +4421,7 @@ god_of_mischief_loki_verde:
     peso: 103kg
     cumpleanos: 2/9
     voz: Yuichi Nakamura
+  grupo: Loki
 god_of_observation_heimdallr_rojo:
   skill_1:
     nombre: Capital Punishment
@@ -4336,6 +4459,7 @@ god_of_observation_heimdallr_rojo:
     peso: 73kg
     cumpleanos: 12/14
     voz: Yumiri Hanamori
+  grupo: Heimdallr
 god_of_war_tyr_rojo:
   skill_1:
     nombre: Afterburner
@@ -4377,6 +4501,7 @@ god_of_war_tyr_rojo:
     peso: 63kg
     cumpleanos: 7/8
     voz: Takaya Kuroda
+  grupo: Tyr
 god_of_war_tyr_verde:
   skill_1:
     nombre: Violent Thrashing
@@ -4423,6 +4548,7 @@ god_of_war_tyr_verde:
     peso: 63kg
     cumpleanos: 7/8
     voz: Takaya Kuroda
+  grupo: Tyr
 goddess_elizabeth_azul:
   skill_1:
     nombre: Let There Be Light
@@ -4454,6 +4580,7 @@ goddess_elizabeth_azul:
     cumpleanos: 6/12
     sangre: O
     voz: Sora Amamiya
+  grupo: Elizabeth
 goddess_elizabeth_rojo:
   skill_1:
     nombre: Coming of Spring
@@ -4485,6 +4612,7 @@ goddess_elizabeth_rojo:
     cumpleanos: 6/12
     sangre: O
     voz: Sora Amamiya
+  grupo: Elizabeth
 goddess_of_beauty_freyja_azul:
   skill_1:
     nombre: Golden Allure
@@ -4533,6 +4661,7 @@ goddess_of_beauty_freyja_azul:
     peso: 59kg
     cumpleanos: 3/13
     voz: Megumi Toyoguchi
+  grupo: Freyja
 goddess_of_beauty_freyja_verde:
   skill_1:
     nombre: Frisbee
@@ -4581,6 +4710,7 @@ goddess_of_beauty_freyja_verde:
     peso: 59kg
     cumpleanos: 3/13
     voz: Megumi Toyoguchi
+  grupo: Freyja
 goddess_of_fate_skuld_verde:
   skill_1:
     nombre: Crescent Grace
@@ -4633,6 +4763,7 @@ goddess_of_fate_skuld_verde:
     peso: 61kg
     cumpleanos: 10/13
     voz: Lynn
+  grupo: Skuld
 golden_wings_elaine_azul:
   skill_1:
     nombre: Flower Blast
@@ -4664,6 +4795,7 @@ golden_wings_elaine_azul:
     cumpleanos: 3/14
     sangre: A
     voz: Kotori Koiwai
+  grupo: Elaine
 golden_wings_elaine_rojo:
   skill_1:
     nombre: Happy Holidays
@@ -4705,6 +4837,7 @@ golden_wings_elaine_rojo:
     cumpleanos: 3/14
     sangre: A
     voz: Kotori Koiwai
+  grupo: Elaine
 golden_wings_elaine_verde:
   skill_1:
     nombre: Lovely Blossom
@@ -4737,6 +4870,7 @@ golden_wings_elaine_verde:
     cumpleanos: 3/14
     sangre: A
     voz: Kotori Koiwai
+  grupo: Elaine
 grandmaster_dreyfus_rojo:
   skill_1:
     nombre: Pierce
@@ -4766,6 +4900,7 @@ grandmaster_dreyfus_rojo:
     cumpleanos: 11/29
     sangre: A
     voz: Katsuyuki Konishi
+  grupo: Dreyfus
 grandmaster_dreyfus_verde:
   skill_1:
     nombre: Imperial Sword Art Type 3
@@ -4795,6 +4930,7 @@ grandmaster_dreyfus_verde:
     cumpleanos: 11/29
     sangre: A
     voz: Katsuyuki Konishi
+  grupo: Dreyfus
 grandmaster_hendrickson_azul:
   skill_1:
     nombre: Ingest
@@ -4824,6 +4960,7 @@ grandmaster_hendrickson_azul:
     cumpleanos: 10/31
     sangre: O
     voz: Yuuya Uchida
+  grupo: Hendrickson
 grandmaster_zaratras_verde:
   skill_1:
     nombre: Purge of the Lightning God
@@ -4852,6 +4989,7 @@ grandmaster_zaratras_verde:
     peso: 74kg
     cumpleanos: 7/14
     voz: Rikiya Koyama
+  grupo: Zaratras
 great_mage_merlin_azul:
   skill_1:
     nombre: Dark Void Buster
@@ -4880,6 +5018,7 @@ great_mage_merlin_azul:
     cumpleanos: 12/3
     sangre: AB
     voz: Maaya Sakamoto
+  grupo: Merlin
 great_mage_merlin_rojo:
   skill_1:
     nombre: Poison Wave
@@ -4910,6 +5049,7 @@ great_mage_merlin_rojo:
     cumpleanos: 12/3
     sangre: AB
     voz: Maaya Sakamoto
+  grupo: Merlin
 great_mage_merlin_verde:
   skill_1:
     nombre: Sphere Explosion
@@ -4938,6 +5078,7 @@ great_mage_merlin_verde:
     cumpleanos: 12/3
     sangre: AB
     voz: Maaya Sakamoto
+  grupo: Merlin
 guardian_deity_camila_azul:
   skill_1:
     nombre: Black Saw
@@ -4970,6 +5111,7 @@ guardian_deity_camila_azul:
     cumpleanos: 8/23
     sangre: A
     voz: Hitomi Nabatame
+  grupo: Camila
 guardian_deity_camila_rojo:
   skill_1:
     nombre: Dark Blade
@@ -5002,6 +5144,7 @@ guardian_deity_camila_rojo:
     cumpleanos: 8/23
     sangre: A
     voz: Hitomi Nabatame
+  grupo: Camila
 guardian_deity_camila_verde:
   skill_1:
     nombre: Feral Stab
@@ -5035,6 +5178,7 @@ guardian_deity_camila_verde:
     cumpleanos: 8/23
     sangre: A
     voz: Hitomi Nabatame
+  grupo: Camila
 guardian_elaine_azul:
   skill_1:
     nombre: Heightening Fear
@@ -5062,6 +5206,7 @@ guardian_elaine_azul:
     cumpleanos: 3/14
     sangre: A
     voz: Kotori Koiwai
+  grupo: Elaine
 guardian_elaine_rojo:
   skill_1:
     nombre: Slicing Winds
@@ -5089,6 +5234,7 @@ guardian_elaine_rojo:
     cumpleanos: 3/14
     sangre: A
     voz: Kotori Koiwai
+  grupo: Elaine
 guardian_elaine_verde:
   skill_1:
     nombre: Wind of the Fairy King's Forest
@@ -5116,6 +5262,7 @@ guardian_elaine_verde:
     cumpleanos: 3/14
     sangre: A
     voz: Kotori Koiwai
+  grupo: Elaine
 guardian_gilthunder_azul:
   skill_1:
     nombre: Embrace of the Lightning God
@@ -5149,6 +5296,7 @@ guardian_gilthunder_azul:
     cumpleanos: 8/26
     sangre: A
     voz: Mamoru Miyano
+  grupo: Gilthunder
 guardian_gilthunder_rojo:
   skill_1:
     nombre: Lightning Beasts Chase
@@ -5183,6 +5331,7 @@ guardian_gilthunder_rojo:
     cumpleanos: 8/26
     sangre: A
     voz: Mamoru Miyano
+  grupo: Gilthunder
 guardian_griamore_azul:
   skill_1:
     nombre: Shell Blast
@@ -5216,6 +5365,7 @@ guardian_griamore_azul:
     cumpleanos: 11/10
     sangre: A
     voz: Takahiro Sakurai
+  grupo: Griamore
 guardian_griamore_verde:
   skill_1:
     nombre: Blockade
@@ -5246,6 +5396,7 @@ guardian_griamore_verde:
     cumpleanos: 11/10
     sangre: A
     voz: Takahiro Sakurai
+  grupo: Griamore
 guardian_guila_rojo:
   skill_1:
     nombre: Killer Mines
@@ -5275,6 +5426,7 @@ guardian_guila_rojo:
     cumpleanos: 12/6
     sangre: A
     voz: Mariya Ise
+  grupo: Guila
 guardian_guila_verde:
   skill_1:
     nombre: Feline Step
@@ -5301,6 +5453,7 @@ guardian_guila_verde:
     cumpleanos: 12/6
     sangre: A
     voz: Mariya Ise
+  grupo: Guila
 guardian_hawk_elizabeth_azul:
   skill_1:
     nombre: Fire Breath
@@ -5333,6 +5486,7 @@ guardian_hawk_elizabeth_azul:
     cumpleanos: 6/12
     sangre: O
     voz: Sora Amamiya
+  grupo: Elizabeth
 guardian_hawk_elizabeth_rojo:
   skill_1:
     nombre: Rolling Ham Spike
@@ -5363,6 +5517,7 @@ guardian_hawk_elizabeth_rojo:
     cumpleanos: 6/12
     sangre: O
     voz: Sora Amamiya
+  grupo: Elizabeth
 guardian_jericho_azul:
   skill_1:
     nombre: Swift Dash
@@ -5396,6 +5551,7 @@ guardian_jericho_azul:
     cumpleanos: 9/6
     sangre: AB
     voz: Marina Inoue
+  grupo: Jericho
 guardian_jericho_rojo:
   skill_1:
     nombre: Ice Blade
@@ -5431,6 +5587,7 @@ guardian_jericho_rojo:
     cumpleanos: 9/6
     sangre: AB
     voz: Marina Inoue
+  grupo: Jericho
 guardian_jericho_verde:
   skill_1:
     nombre: Flash Attack
@@ -5464,6 +5621,7 @@ guardian_jericho_verde:
     cumpleanos: 9/6
     sangre: AB
     voz: Marina Inoue
+  grupo: Jericho
 ha_yuri_zahard_azul:
   skill_1:
     nombre: Scarlet Gatling
@@ -5492,6 +5650,7 @@ ha_yuri_zahard_azul:
     texto: Increases allies' [00D5FF]Crit Resistance[-] and [00D5FF]Crit Defense[-] by [FFAE00]30%[-].
   perfil:
     voz: Mariko Honda
+  grupo: Ha Yuri Zahard
 hawk_elizabeth_rojo:
   skill_1:
     nombre: Rolling Ham Attack
@@ -5521,6 +5680,7 @@ hawk_elizabeth_rojo:
     cumpleanos: 6/12
     sangre: O
     voz: Sora Amamiya
+  grupo: Elizabeth
 hawk_elizabeth_verde:
   skill_1:
     nombre: Super Pork Loin Illusion
@@ -5550,6 +5710,7 @@ hawk_elizabeth_verde:
     cumpleanos: 6/12
     sangre: O
     voz: Sora Amamiya
+  grupo: Elizabeth
 herbalist_nasiens_verde:
   skill_1:
     nombre: Venomous Dance
@@ -5580,6 +5741,7 @@ herbalist_nasiens_verde:
     cumpleanos: 11/11
     sangre: O
     voz: Aino Shimada
+  grupo: Nasiens
 hermit_gowther_rojo:
   skill_1:
     nombre: Converging Arrow
@@ -5611,6 +5773,7 @@ hermit_gowther_rojo:
     peso: 61kg
     cumpleanos: 6/2
     voz: Yuhei Takagi
+  grupo: Gowther
 highest_ranking_demon_chandler_verde:
   skill_1:
     nombre: Exterminate Ray
@@ -5644,6 +5807,7 @@ highest_ranking_demon_chandler_verde:
     cumpleanos: 8/13
     sangre: B
     voz: Shinshuu Fuji
+  grupo: Chandler
 highest_ranking_demon_cusack_azul:
   skill_1:
     nombre: Triple Strike
@@ -5671,6 +5835,7 @@ highest_ranking_demon_cusack_azul:
     cumpleanos: 11/1
     sangre: A
     voz: Jouji Nakata
+  grupo: Cusack
 hijack_gowther_verde:
   skill_1:
     nombre: Armored Breaker
@@ -5709,6 +5874,7 @@ hijack_gowther_verde:
     peso: 61kg
     cumpleanos: 6/2
     voz: Yuhei Takagi
+  grupo: Gowther
 holy_knight_arden_azul:
   skill_1:
     nombre: Cheap Shot
@@ -5737,6 +5903,7 @@ holy_knight_arden_azul:
     peso: 50kg
     cumpleanos: 7/8
     voz: Toshiyuki Toyonaga
+  grupo: Arden
 holy_knight_deathpierce_verde:
   skill_1:
     nombre: Accelerando
@@ -5762,6 +5929,7 @@ holy_knight_deathpierce_verde:
     peso: 75kg
     cumpleanos: 1/8
     voz: Yohei Azakami
+  grupo: Deathpierce
 holy_knight_deldry_rojo:
   skill_1:
     nombre: Unhappy Hit
@@ -5788,6 +5956,7 @@ holy_knight_deldry_rojo:
     peso: 56kg
     cumpleanos: 5/23
     voz: Emiri Kato
+  grupo: Deldry
 holy_knight_diane_azul:
   skill_1:
     nombre: Rush Rock
@@ -5814,6 +5983,7 @@ holy_knight_diane_azul:
     cumpleanos: 12/24
     sangre: O
     voz: Aoi Yuki
+  grupo: Diane
 holy_knight_diane_rojo:
   skill_1:
     nombre: Rising Bouquet
@@ -5840,6 +6010,7 @@ holy_knight_diane_rojo:
     cumpleanos: 12/24
     sangre: O
     voz: Aoi Yuki
+  grupo: Diane
 holy_knight_diane_verde:
   skill_1:
     nombre: Rising Meteor
@@ -5866,6 +6037,7 @@ holy_knight_diane_verde:
     cumpleanos: 12/24
     sangre: O
     voz: Aoi Yuki
+  grupo: Diane
 holy_knight_dogedo_rojo:
   skill_1:
     nombre: Nitro Rush
@@ -5892,6 +6064,7 @@ holy_knight_dogedo_rojo:
     peso: 93kg
     cumpleanos: 4/13
     voz: Hiromichi Tezuka
+  grupo: Dogedo
 holy_knight_escanor_rojo:
   skill_1:
     nombre: Blazing Sun
@@ -5921,6 +6094,7 @@ holy_knight_escanor_rojo:
     cumpleanos: 7/1
     sangre: AB
     voz: Tomokazu Sugita
+  grupo: Escanor
 holy_knight_escanor_verde:
   skill_1:
     nombre: Elegant Blow
@@ -5961,6 +6135,7 @@ holy_knight_escanor_verde:
     cumpleanos: 7/1
     sangre: AB
     voz: Tomokazu Sugita
+  grupo: Escanor
 holy_knight_freesia_azul:
   skill_1:
     nombre: Storm Rondo
@@ -5987,6 +6162,7 @@ holy_knight_freesia_azul:
     altura: 170cm
     cumpleanos: 6/4
     voz: Megumi Han
+  grupo: Freesia
 holy_knight_gilthunder_azul:
   skill_1:
     nombre: Thunder Scream Strike
@@ -6021,6 +6197,7 @@ holy_knight_gilthunder_azul:
     cumpleanos: 8/26
     sangre: A
     voz: Mamoru Miyano
+  grupo: Gilthunder
 holy_knight_gilthunder_verde:
   skill_1:
     nombre: Lightning
@@ -6052,6 +6229,7 @@ holy_knight_gilthunder_verde:
     cumpleanos: 8/26
     sangre: A
     voz: Mamoru Miyano
+  grupo: Gilthunder
 holy_knight_golgius_azul:
   skill_1:
     nombre: Blade Slash
@@ -6076,6 +6254,7 @@ holy_knight_golgius_azul:
     altura: 180cm
     cumpleanos: 2/8
     voz: Cho
+  grupo: Golgius
 holy_knight_gowther_azul:
   skill_1:
     nombre: Pain Edition
@@ -6103,6 +6282,7 @@ holy_knight_gowther_azul:
     peso: 61kg
     cumpleanos: 6/2
     voz: Yuhei Takagi
+  grupo: Gowther
 holy_knight_gowther_rojo:
   skill_1:
     nombre: Arrow Shot
@@ -6130,6 +6310,7 @@ holy_knight_gowther_rojo:
     peso: 61kg
     cumpleanos: 6/2
     voz: Yuhei Takagi
+  grupo: Gowther
 holy_knight_gowther_verde:
   skill_1:
     nombre: Halloween Darkness
@@ -6161,6 +6342,7 @@ holy_knight_gowther_verde:
     peso: 61kg
     cumpleanos: 6/2
     voz: Yuhei Takagi
+  grupo: Gowther
 holy_knight_guila_azul:
   skill_1:
     nombre: Flame Focus
@@ -6191,6 +6373,7 @@ holy_knight_guila_azul:
     cumpleanos: 12/6
     sangre: A
     voz: Mariya Ise
+  grupo: Guila
 holy_knight_gustav_verde:
   skill_1:
     nombre: Blizzard Axel
@@ -6217,6 +6400,7 @@ holy_knight_gustav_verde:
     altura: 175cm
     cumpleanos: 6/6
     voz: Makoto Furukawa
+  grupo: Gustav
 holy_knight_howzer_azul:
   skill_1:
     nombre: Concentrated Wind
@@ -6250,6 +6434,7 @@ holy_knight_howzer_azul:
     cumpleanos: 9/19
     sangre: B
     voz: Ryohei Kimura
+  grupo: Howzer
 holy_knight_howzer_rojo:
   skill_1:
     nombre: Rising Storm
@@ -6280,6 +6465,7 @@ holy_knight_howzer_rojo:
     cumpleanos: 9/19
     sangre: B
     voz: Ryohei Kimura
+  grupo: Howzer
 holy_knight_hugo_verde:
   skill_1:
     nombre: Wind Destroy
@@ -6303,6 +6489,7 @@ holy_knight_hugo_verde:
     altura: 270cm
     cumpleanos: 12/15
     voz: Hiroki Yamada
+  grupo: Hugo
 holy_knight_jericho_azul:
   skill_1:
     nombre: Godspeed Bone Cutter
@@ -6334,6 +6521,7 @@ holy_knight_jericho_azul:
     cumpleanos: 9/6
     sangre: AB
     voz: Marina Inoue
+  grupo: Jericho
 holy_knight_jericho_rojo:
   skill_1:
     nombre: Count Smash
@@ -6368,6 +6556,7 @@ holy_knight_jericho_rojo:
     cumpleanos: 9/6
     sangre: AB
     voz: Marina Inoue
+  grupo: Jericho
 holy_knight_jillian_verde:
   skill_1:
     nombre: Cross Shot
@@ -6395,6 +6584,7 @@ holy_knight_jillian_verde:
     peso: Secret!
     cumpleanos: 8/9
     voz: Erika Sawai
+  grupo: Jillian
 holy_knight_jude_rojo:
   skill_1:
     nombre: Thorn Shot
@@ -6418,6 +6608,7 @@ holy_knight_jude_rojo:
     altura: 180cm
     cumpleanos: 5/11
     voz: Nobuyuki Hiyama
+  grupo: Jude
 holy_knight_marmas_azul:
   skill_1:
     nombre: Maraca Smash
@@ -6444,6 +6635,7 @@ holy_knight_marmas_azul:
     altura: 170cm
     cumpleanos: 3/7
     voz: Kenichiro Matsuda
+  grupo: Marmas
 holy_knight_ruin_verde:
   skill_1:
     nombre: Death Blade
@@ -6468,6 +6660,7 @@ holy_knight_ruin_verde:
     altura: 200cm
     cumpleanos: 9/15
     voz: Atsushi Ono
+  grupo: Ruin
 holy_knight_simon_rojo:
   skill_1:
     nombre: Burning Wind Strike
@@ -6494,6 +6687,7 @@ holy_knight_simon_rojo:
     altura: 150cm
     cumpleanos: 3/5
     voz: Ryosuke Kanemoto
+  grupo: Simon
 holy_knight_waillo_azul:
   skill_1:
     nombre: Marriage! Blood-Stained!
@@ -6522,6 +6716,7 @@ holy_knight_waillo_azul:
     peso: 82kg
     cumpleanos: 8/14
     voz: Ryunosuke Watanuki
+  grupo: Waillo
 holy_knight_weinheidt_azul:
   skill_1:
     nombre: Flash Arrow
@@ -6545,6 +6740,7 @@ holy_knight_weinheidt_azul:
     altura: 180cm
     cumpleanos: 5/20
     voz: Hideki Nakanishi
+  grupo: Weinheidt
 hostess_elizabeth_rojo:
   skill_1:
     nombre: Slide Serve
@@ -6575,6 +6771,7 @@ hostess_elizabeth_rojo:
     cumpleanos: 6/12
     sangre: O
     voz: Sora Amamiya
+  grupo: Elizabeth
 human_weapon_mono_azul:
   skill_1:
     nombre: Blade Dance
@@ -6604,6 +6801,7 @@ human_weapon_mono_azul:
     cumpleanos: 9/24
     sangre: AB
     voz: Ai Kayano
+  grupo: Mono
 human_weapon_mono_rojo:
   skill_1:
     nombre: Fatal Melody
@@ -6636,6 +6834,7 @@ human_weapon_mono_rojo:
     cumpleanos: 9/24
     sangre: AB
     voz: Ai Kayano
+  grupo: Mono
 human_weapon_mono_verde:
   skill_1:
     nombre: Shadow Assassin
@@ -6666,6 +6865,7 @@ human_weapon_mono_verde:
     cumpleanos: 9/24
     sangre: AB
     voz: Ai Kayano
+  grupo: Mono
 hunter_slater_azul:
   skill_1:
     nombre: Iron Slash
@@ -6694,6 +6894,7 @@ hunter_slater_azul:
     peso: 89kg
     cumpleanos: 4/4
     voz: Shinichiro Miki
+  grupo: Slater
 hunter_slater_rojo:
   skill_1:
     nombre: Ghost Chase
@@ -6725,6 +6926,7 @@ hunter_slater_rojo:
     peso: 89kg
     cumpleanos: 4/4
     voz: Shinichiro Miki
+  grupo: Slater
 iori_yagami_verde:
   skill_1:
     nombre: '108 Shiki: Yamibarai'
@@ -6755,6 +6957,7 @@ iori_yagami_verde:
     cumpleanos: 3/25
     sangre: O
     voz: Takanori Hoshino
+  grupo: Iori Yagami
 iwatani_naofumi_azul:
   skill_1:
     nombre: Shooting Star Shield
@@ -6789,6 +6992,7 @@ iwatani_naofumi_azul:
     texto: Heals for [FFAE00]350%[-] of Defense when the hero's HP reaches [FFAE00]0[-].\n[00D5FF](Limit once)[-]
   perfil:
     voz: Kaito Ishikawa
+  grupo: Iwatani Naofumi
 jim_hopper_rojo:
   skill_1:
     nombre: Aimed Shot
@@ -6814,6 +7018,7 @@ jim_hopper_rojo:
     altura: 191cm
     peso: 113kg
     voz: Jin Yamanoi
+  grupo: Jim Hopper
 joker_oscuro:
   skill_1:
     nombre: Thief's Mischief
@@ -6858,6 +7063,7 @@ joker_oscuro:
   perfil:
     edad: Second-Year High School Student
     voz: Jun Fukuyama
+  grupo: Joker
 jue_viole_grace_rojo:
   skill_1:
     nombre: Floral Butterfly Piercing Technique
@@ -6885,6 +7091,7 @@ jue_viole_grace_rojo:
     texto: Increases allies' [00D5FF]stat-related Buffs[-] by [FFAE00]half[-] of their values in [00D5FF]PVE[-].\n[00D5FF](Excluding Extort)[-]
   perfil:
     voz: Taichi Ichikawa
+  grupo: Jue Viole Grace
 kazayama_kizuna_rojo:
   skill_1:
     nombre: Hook Sink
@@ -6909,6 +7116,7 @@ kazayama_kizuna_rojo:
     texto: Increases all allies' Attack-related stats by [FFAE00]30%[-] for [FFAE00]2 turns[-] if the hero's skill ranks up.
   perfil:
     voz: Miyu Tomita
+  grupo: Kazayama Kizuna
 king_diane_azul:
   skill_1:
     nombre: Flawless Unity
@@ -6962,6 +7170,7 @@ king_diane_azul:
     cumpleanos: 4/1\n12/24
     sangre: AB\nO
     voz: Jun Fukuyama\nAoi Yuki
+  grupo: King & Diane
 king_the_fairy_king_azul:
   skill_1:
     nombre: 'Spirit Spear Chastiefol, Third Form: "Fossilization'
@@ -6997,6 +7206,7 @@ king_the_fairy_king_azul:
     cumpleanos: 4/1
     sangre: AB
     voz: Jun Fukuyama
+  grupo: King
 king_the_fairy_king_rojo:
   skill_1:
     nombre: Split Spear
@@ -7029,6 +7239,7 @@ king_the_fairy_king_rojo:
     cumpleanos: 4/1
     sangre: AB
     voz: Jun Fukuyama
+  grupo: King
 king_the_fairy_king_verde:
   skill_1:
     nombre: 'Spirit Spear Chastiefol, First Form: "Chastiefol'
@@ -7058,6 +7269,7 @@ king_the_fairy_king_verde:
     cumpleanos: 4/1
     sangre: AB
     voz: Jun Fukuyama
+  grupo: King
 knight_darkness_verde:
   skill_1:
     nombre: I Challenge You
@@ -7094,6 +7306,7 @@ knight_darkness_verde:
   perfil:
     cumpleanos: 4/6
     voz: Ai Kayano
+  grupo: Darkness
 knight_of_danafor_cain_verde:
   skill_1:
     nombre: Chain Vertical Kick
@@ -7123,6 +7336,7 @@ knight_of_danafor_cain_verde:
     altura: 155cm
     cumpleanos: 3/30
     voz: Takashi Inagaki
+  grupo: Cain
 knight_of_danafor_liz_azul:
   skill_1:
     nombre: Bundle of Gifts
@@ -7149,6 +7363,7 @@ knight_of_danafor_liz_azul:
     altura: 162cm
     cumpleanos: 1/6
     voz: Sora Amamiya
+  grupo: Liz
 knight_of_danafor_liz_rojo:
   skill_1:
     nombre: Blessing Ribbon
@@ -7175,6 +7390,7 @@ knight_of_danafor_liz_rojo:
     altura: 162cm
     cumpleanos: 1/6
     voz: Sora Amamiya
+  grupo: Liz
 knight_of_danafor_liz_verde:
   skill_1:
     nombre: Cross Cut
@@ -7201,6 +7417,7 @@ knight_of_danafor_liz_verde:
     altura: 162cm
     cumpleanos: 1/6
     voz: Sora Amamiya
+  grupo: Liz
 knight_of_the_prophecy_tristan_verde:
   skill_1:
     nombre: Twinkling Star
@@ -7245,6 +7462,7 @@ knight_of_the_prophecy_tristan_verde:
     cumpleanos: 5/2
     sangre: AB
     voz: Ayumu Murase
+  grupo: Tristan
 kyo_kusanagi_rojo:
   skill_1:
     nombre: '115 Shiki: Dokugami'
@@ -7275,6 +7493,7 @@ kyo_kusanagi_rojo:
     cumpleanos: 12/12
     sangre: B(RH-)
     voz: Tomoaki Maeno
+  grupo: Kyo Kusanagi
 lead_vocalist_zena_azul:
   skill_1:
     nombre: Killer Beat
@@ -7300,6 +7519,7 @@ lead_vocalist_zena_azul:
     peso: 50kg
     cumpleanos: 12/25
     voz: Zena
+  grupo: Zena
 leader_shadow_verde:
   skill_1:
     nombre: Demonic Vanquishment
@@ -7339,6 +7559,7 @@ leader_shadow_verde:
       and Fairies[-]'
   perfil:
     voz: Seiichiro Yamashita
+  grupo: Shadow
 levi_rojo:
   skill_1:
     nombre: I Will Exterminate Them
@@ -7364,6 +7585,7 @@ levi_rojo:
     texto: Increases the hero's Crit Damage by [FFAE00]20%[-] for [FFAE00]every orb[-] in the hero's Ultimate Move Gauge.
   perfil:
     voz: Hiroshi Kamiya
+  grupo: Levi
 levi_verde:
   skill_1:
     nombre: I'll Take You Down
@@ -7398,6 +7620,7 @@ levi_verde:
     peso: 65kg
     cumpleanos: 12/25
     voz: Hiroshi Kamiya
+  grupo: Levi
 lillia_of_desire_azul:
   skill_1:
     nombre: Unique Present
@@ -7428,6 +7651,7 @@ lillia_of_desire_azul:
     cumpleanos: 11/13
     sangre: B
     voz: Satomi Akesaka
+  grupo: Lillia
 lillia_of_desire_rojo:
   skill_1:
     nombre: Free Shooter
@@ -7463,6 +7687,7 @@ lillia_of_desire_rojo:
     cumpleanos: 11/13
     sangre: B
     voz: Satomi Akesaka
+  grupo: Lillia
 little_hero_percival_claro:
   skill_1:
     nombre: Tiny Rush
@@ -7498,6 +7723,7 @@ little_hero_percival_claro:
     cumpleanos: April 15th
     sangre: O
     voz: Shou Komura
+  grupo: Percival
 lostvayne_meliodas_azul:
   skill_1:
     nombre: Advance Front
@@ -7528,6 +7754,7 @@ lostvayne_meliodas_azul:
     cumpleanos: 7/25
     sangre: B
     voz: Yuki Kaji
+  grupo: Meliodas
 lostvayne_meliodas_rojo:
   skill_1:
     nombre: Division Impact
@@ -7563,6 +7790,7 @@ lostvayne_meliodas_rojo:
     cumpleanos: 7/25
     sangre: B
     voz: Yuki Kaji
+  grupo: Meliodas
 ludociel_lr:
   skill_1:
     nombre: Holy Blade
@@ -7604,6 +7832,7 @@ ludociel_lr:
     cumpleanos: 7/7
     sangre: O
     voz: Nana Mizuki
+  grupo: Ludociel
 ludociel_of_flash_azul:
   skill_1:
     nombre: Blue Shine Blade
@@ -7638,6 +7867,7 @@ ludociel_of_flash_azul:
     cumpleanos: 2/17
     sangre: A
     voz: Akira Ishida
+  grupo: Ludociel
 ludociel_of_flash_verde:
   skill_1:
     nombre: Light of Judgment
@@ -7672,6 +7902,7 @@ ludociel_of_flash_verde:
     cumpleanos: 2/17
     sangre: A
     voz: Akira Ishida
+  grupo: Ludociel
 mael_of_sunshine_claro:
   skill_1:
     nombre: Sun Cutter
@@ -7713,6 +7944,7 @@ mael_of_sunshine_claro:
     cumpleanos: 1/14
     sangre: O
     voz: Hiroki Touchi
+  grupo: Mael
 mage_chandler_azul:
   skill_1:
     nombre: Dragon Claw
@@ -7749,6 +7981,7 @@ mage_chandler_azul:
     cumpleanos: 8/13
     sangre: B
     voz: Shinshuu Fuji
+  grupo: Chandler
 mage_chandler_rojo:
   skill_1:
     nombre: Death Rain
@@ -7781,6 +8014,7 @@ mage_chandler_rojo:
     cumpleanos: 8/13
     sangre: B
     voz: Shinshuu Fuji
+  grupo: Chandler
 mage_chandler_verde:
   skill_1:
     nombre: Grudge Blade
@@ -7813,6 +8047,7 @@ mage_chandler_verde:
     cumpleanos: 8/13
     sangre: B
     voz: Shinshuu Fuji
+  grupo: Chandler
 mage_lillia_azul:
   skill_1:
     nombre: Pathetique
@@ -7840,6 +8075,7 @@ mage_lillia_azul:
     cumpleanos: 11/13
     sangre: B
     voz: Satomi Akesaka
+  grupo: Lillia
 mage_lillia_verde:
   skill_1:
     nombre: La Sylphide
@@ -7867,6 +8103,7 @@ mage_lillia_verde:
     cumpleanos: 11/13
     sangre: B
     voz: Satomi Akesaka
+  grupo: Lillia
 mage_of_infinity_merlin_azul:
   skill_1:
     nombre: Increasing Drops
@@ -7903,6 +8140,7 @@ mage_of_infinity_merlin_azul:
     cumpleanos: 12/3
     sangre: AB
     voz: Maaya Sakamoto
+  grupo: Merlin
 mage_of_infinity_merlin_verde:
   skill_1:
     nombre: Double Impact
@@ -7943,6 +8181,7 @@ mage_of_infinity_merlin_verde:
     cumpleanos: 12/3
     sangre: AB
     voz: Maaya Sakamoto
+  grupo: Merlin
 mage_vivian_rojo:
   skill_1:
     nombre: Darkness Bolt
@@ -7971,6 +8210,7 @@ mage_vivian_rojo:
     peso: 58kg
     cumpleanos: 6/25
     voz: Minako Kotobuki
+  grupo: Vivian
 mai_shiranui_azul:
   skill_1:
     nombre: Sui Chou no Mai
@@ -7999,6 +8239,7 @@ mai_shiranui_azul:
     cumpleanos: 1/1
     sangre: B
     voz: Ami Koshimizu
+  grupo: Mai Shiranui
 master_meliodas_azul:
   skill_1:
     nombre: Triple Attack
@@ -8025,6 +8266,7 @@ master_meliodas_azul:
     cumpleanos: 7/25
     sangre: B
     voz: Yuki Kaji
+  grupo: Meliodas
 melascula_of_faith_azul:
   skill_1:
     nombre: Darkness Whip
@@ -8063,6 +8305,7 @@ melascula_of_faith_azul:
     cumpleanos: 10/10
     sangre: A
     voz: Ｍ・Ａ・Ｏ
+  grupo: Melascula
 melascula_of_faith_rojo:
   skill_1:
     nombre: Death Stab
@@ -8107,6 +8350,7 @@ melascula_of_faith_rojo:
     cumpleanos: 10/10
     sangre: A
     voz: Ｍ・Ａ・Ｏ
+  grupo: Melascula
 melascula_of_faith_verde:
   skill_1:
     nombre: Take My Chocolate
@@ -8142,6 +8386,7 @@ melascula_of_faith_verde:
     cumpleanos: 10/10
     sangre: A
     voz: Ｍ・Ａ・Ｏ
+  grupo: Melascula
 member_allioni_verde:
   skill_1:
     nombre: Charge Forward!
@@ -8168,6 +8413,7 @@ member_allioni_verde:
     altura: 170cm
     cumpleanos: 2/22
     voz: Hirofumi Nojima
+  grupo: Allioni
 mercenary_diane_rojo:
   skill_1:
     nombre: Metal Fist
@@ -8194,6 +8440,7 @@ mercenary_diane_rojo:
     cumpleanos: 12/24
     sangre: O
     voz: Aoi Yuki
+  grupo: Diane
 mercenary_matrona_azul:
   skill_1:
     nombre: Geokinesis
@@ -8222,6 +8469,7 @@ mercenary_matrona_azul:
     cumpleanos: 12/21
     sangre: A
     voz: Rina Sato
+  grupo: Matrona
 mercenary_matrona_rojo:
   skill_1:
     nombre: Rising Rock Pillar
@@ -8250,6 +8498,7 @@ mercenary_matrona_rojo:
     cumpleanos: 12/21
     sangre: A
     voz: Rina Sato
+  grupo: Matrona
 mercenary_matrona_verde:
   skill_1:
     nombre: Stone Strike
@@ -8279,6 +8528,7 @@ mercenary_matrona_verde:
     cumpleanos: 12/21
     sangre: A
     voz: Rina Sato
+  grupo: Matrona
 merlin_escanor_verde:
   skill_1:
     nombre: Crystalline Javelin
@@ -8325,6 +8575,7 @@ merlin_escanor_verde:
     cumpleanos: 12/3\n7/1
     sangre: AB\nAB
     voz: Maaya Sakamoto\nTomokazu Sugita
+  grupo: Merlin & Escanor
 merlin_the_daughter_of_belialuin_rojo:
   skill_1:
     nombre: Tropical Water Cannon
@@ -8366,6 +8617,7 @@ merlin_the_daughter_of_belialuin_rojo:
     cumpleanos: 12/3
     sangre: AB
     voz: Maaya Sakamoto
+  grupo: Merlin
 merlin_the_daughter_of_belialuin_verde:
   skill_1:
     nombre: Mana Ballista
@@ -8401,6 +8653,7 @@ merlin_the_daughter_of_belialuin_verde:
     cumpleanos: 12/3
     sangre: AB
     voz: Maaya Sakamoto
+  grupo: Merlin
 mikasa_ackermann_azul:
   skill_1:
     nombre: Get Out of My Way or Die
@@ -8429,6 +8682,7 @@ mikasa_ackermann_azul:
       for [FFAE00]each[-] [00D5FF]participating Human ally[-].
   perfil:
     voz: Yui Ishikawa
+  grupo: Mikasa Ackermann
 mike_wheeler_rojo:
   skill_1:
     nombre: Light Slash
@@ -8454,6 +8708,7 @@ mike_wheeler_rojo:
     altura: 173cm
     peso: 45kg
     voz: Shunpei Oba
+  grupo: Mike Wheeler
 milim_nava_azul:
   skill_1:
     nombre: Fire Storm
@@ -8484,6 +8739,7 @@ milim_nava_azul:
   perfil:
     altura: 130cm
     voz: Rina Hidaka
+  grupo: Milim Nava
 milim_nava_rojo:
   skill_1:
     nombre: Heavenly Demon Slash
@@ -8526,6 +8782,7 @@ milim_nava_rojo:
     texto: When using a skill it always deals damage as if it has an [00D5FF]attribute advantage[-], regardless of the target's attribute.
   perfil:
     voz: Rina Hidaka
+  grupo: Milim Nava
 mona_azul:
   skill_1:
     nombre: Gentlemanly Combo
@@ -8571,6 +8828,7 @@ mona_azul:
   perfil:
     altura: 50cm
     voz: Ikue Otani
+  grupo: Mona
 monarch_of_shadows_sung_jinwoo_oscuro:
   skill_1:
     nombre: Mutilate
@@ -8613,6 +8871,7 @@ monarch_of_shadows_sung_jinwoo_oscuro:
     altura: 182cm
     cumpleanos: 3/8
     voz: Taito Ban
+  grupo: Sung Jinwoo
 mono_of_blood_and_iron_azul:
   skill_1:
     nombre: Slashing Master
@@ -8643,6 +8902,7 @@ mono_of_blood_and_iron_azul:
     cumpleanos: 9/24
     sangre: AB
     voz: Ai Kayano
+  grupo: Mono
 mono_of_blood_and_iron_rojo:
   skill_1:
     nombre: Slashing Flurry
@@ -8675,6 +8935,7 @@ mono_of_blood_and_iron_rojo:
     cumpleanos: 9/24
     sangre: AB
     voz: Ai Kayano
+  grupo: Mono
 mono_of_blood_and_iron_verde:
   skill_1:
     nombre: Assassin's Strike
@@ -8705,6 +8966,7 @@ mono_of_blood_and_iron_verde:
     cumpleanos: 9/24
     sangre: AB
     voz: Ai Kayano
+  grupo: Mono
 monspeet_of_reticence_rojo:
   skill_1:
     nombre: Conflagration
@@ -8741,6 +9003,7 @@ monspeet_of_reticence_rojo:
     cumpleanos: 8/8
     sangre: O
     voz: KenjiroTsuda
+  grupo: Monspeet
 monspeet_of_reticence_verde:
   skill_1:
     nombre: Flame Ball
@@ -8779,6 +9042,7 @@ monspeet_of_reticence_verde:
     cumpleanos: 8/8
     sangre: O
     voz: KenjiroTsuda
+  grupo: Monspeet
 narberal_gamma_azul:
   skill_1:
     nombre: Lightning
@@ -8810,6 +9074,7 @@ narberal_gamma_azul:
     texto: Increases allies' basic stats by [FFAE00]3%[-] for [FFAE00]each[-] [00D5FF]Shock[-] or [00D5FF]Shock[-] effect on enemies, up to [FFAE00]12%[-].
   perfil:
     voz: Manami Numakura
+  grupo: Narberal Gamma
 nemesis_meliodas_oscuro:
   skill_1:
     nombre: Abyssal Strike
@@ -8859,6 +9124,7 @@ nemesis_meliodas_oscuro:
     cumpleanos: 7/25
     sangre: B
     voz: Yuki Kaji
+  grupo: Meliodas
 new_king_arthur_azul:
   skill_1:
     nombre: Raise Blade
@@ -8888,6 +9154,7 @@ new_king_arthur_azul:
     cumpleanos: 8/17
     sangre: A
     voz: Sachi Kokuryu
+  grupo: Arthur
 new_king_arthur_rojo:
   skill_1:
     nombre: Light Pillar
@@ -8917,6 +9184,7 @@ new_king_arthur_rojo:
     cumpleanos: 8/17
     sangre: A
     voz: Sachi Kokuryu
+  grupo: Arthur
 new_king_arthur_verde:
   skill_1:
     nombre: Typhoon Slash
@@ -8947,6 +9215,7 @@ new_king_arthur_verde:
     cumpleanos: 8/17
     sangre: A
     voz: Sachi Kokuryu
+  grupo: Arthur
 new_wings_king_azul:
   skill_1:
     nombre: Guardian Punch
@@ -8984,6 +9253,7 @@ new_wings_king_azul:
     cumpleanos: 4/1
     sangre: AB
     voz: Jun Fukuyama
+  grupo: King
 new_wings_king_verde:
   skill_1:
     nombre: Valentine's Gift
@@ -9019,6 +9289,7 @@ new_wings_king_verde:
     cumpleanos: 4/1
     sangre: AB
     voz: Jun Fukuyama
+  grupo: King
 nightmare_sabunak_rojo:
   skill_1:
     nombre: Evil Touch
@@ -9063,6 +9334,7 @@ nightmare_sabunak_rojo:
   perfil:
     altura: 155cm
     voz: Kana Ueda
+  grupo: Sabunak
 nightmare_salos_verde:
   skill_1:
     nombre: Wave of Torment
@@ -9103,6 +9375,7 @@ nightmare_salos_verde:
   perfil:
     altura: 170cm
     voz: Yui Ishikawa
+  grupo: Salos
 noblesse_eastin_azul:
   skill_1:
     nombre: Quebrar
@@ -9132,6 +9405,7 @@ noblesse_eastin_azul:
     cumpleanos: 3/31
     sangre: O
     voz: Shizuka Itou
+  grupo: Eastin
 noblesse_eastin_rojo:
   skill_1:
     nombre: Water Canon
@@ -9161,6 +9435,7 @@ noblesse_eastin_rojo:
     cumpleanos: 3/31
     sangre: O
     voz: Shizuka Itou
+  grupo: Eastin
 noblesse_eastin_verde:
   skill_1:
     nombre: Faisceau d'eau
@@ -9190,6 +9465,7 @@ noblesse_eastin_verde:
     cumpleanos: 3/31
     sangre: O
     voz: Shizuka Itou
+  grupo: Eastin
 odin:
   skill_1:
     nombre: Spear of Wrath
@@ -9231,6 +9507,7 @@ odin:
   perfil:
     altura: 189/900cm
     voz: Fumihiko Tachiki
+  grupo: Odin
 old_fart_king_azul:
   skill_1:
     nombre: 'Spirit Spear Chastiefol, First Form: "Chastiefol'
@@ -9263,6 +9540,7 @@ old_fart_king_azul:
     cumpleanos: 4/1
     sangre: AB
     voz: Jun Fukuyama
+  grupo: King
 old_fart_king_verde:
   skill_1:
     nombre: 'Spirit Spear Chastiefol, Second Form: "Guardian'
@@ -9295,6 +9573,7 @@ old_fart_king_verde:
     cumpleanos: 4/1
     sangre: AB
     voz: Jun Fukuyama
+  grupo: King
 omega_rugal_verde:
   skill_1:
     nombre: Gravity Smash
@@ -9322,6 +9601,7 @@ omega_rugal_verde:
     peso: 103kg
     cumpleanos: 2/10
     voz: Tsuguo Mogami
+  grupo: Omega Rugal
 oppressor_demon_king_oscuro:
   skill_1:
     nombre: Tyrant Smash
@@ -9367,6 +9647,7 @@ oppressor_demon_king_oscuro:
     cumpleanos: 2/5
     sangre: A
     voz: Kazuhiko Inoue
+  grupo: Demon King
 oslo_hawk_azul:
   skill_1:
     nombre: Ping Pong Duo
@@ -9400,6 +9681,7 @@ oslo_hawk_azul:
     cumpleanos: 8/6
     sangre: B
     voz: Misaki Kuno
+  grupo: Hawk
 oslo_hawk_rojo:
   skill_1:
     nombre: Charge!
@@ -9430,6 +9712,7 @@ oslo_hawk_rojo:
     cumpleanos: 8/6
     sangre: B
     voz: Misaki Kuno
+  grupo: Hawk
 oslo_hawk_verde:
   skill_1:
     nombre: A Captain and His Buddy
@@ -9460,6 +9743,7 @@ oslo_hawk_verde:
     cumpleanos: 8/6
     sangre: B
     voz: Misaki Kuno
+  grupo: Hawk
 predator_beru_azul:
   skill_1:
     nombre: Hypersonic Assault
@@ -9497,6 +9781,7 @@ predator_beru_azul:
     edad: 1 year old
     altura: 250cm
     voz: Akira Ishida
+  grupo: Beru
 prince_of_darkness_zeldris_azul:
   skill_1:
     nombre: Absorbing Slash
@@ -9530,6 +9815,7 @@ prince_of_darkness_zeldris_azul:
     cumpleanos: 2/5
     sangre: A
     voz: Yuki Kaji
+  grupo: Zeldris
 prince_sigurd_rojo:
   skill_1:
     nombre: Guardian Slash
@@ -9566,6 +9852,7 @@ prince_sigurd_rojo:
     cumpleanos: 12/29
     sangre: A
     voz: Sondo
+  grupo: Sigurd
 prince_sigurd_verde:
   skill_1:
     nombre: Draconic Slash
@@ -9604,6 +9891,7 @@ prince_sigurd_verde:
     cumpleanos: 12/29
     sangre: A
     voz: Sondo
+  grupo: Sigurd
 prince_tristan_azul:
   skill_1:
     nombre: Quick Movement
@@ -9638,6 +9926,7 @@ prince_tristan_azul:
     cumpleanos: 5/2
     sangre: AB
     voz: Mikako Komatsu
+  grupo: Tristan
 prince_tristan_verde:
   skill_1:
     nombre: Multiple Cuts
@@ -9677,6 +9966,7 @@ prince_tristan_verde:
     cumpleanos: 5/2
     sangre: AB
     voz: Mikako Komatsu
+  grupo: Tristan
 princess_brunhild_rojo:
   skill_1:
     nombre: Aisle of Flowers
@@ -9713,6 +10003,7 @@ princess_brunhild_rojo:
     cumpleanos: 1/7
     sangre: A
     voz: Maiko Nomura
+  grupo: Brunhild
 princess_brunhild_verde:
   skill_1:
     nombre: Nimble Spear
@@ -9746,6 +10037,7 @@ princess_brunhild_verde:
     cumpleanos: 1/7
     sangre: A
     voz: Maiko Nomura
+  grupo: Brunhild
 princess_elizabeth_azul:
   skill_1:
     nombre: Radiant Explosion
@@ -9775,6 +10067,7 @@ princess_elizabeth_azul:
     cumpleanos: 6/12
     sangre: O
     voz: Sora Amamiya
+  grupo: Elizabeth
 princess_elizabeth_rojo:
   skill_1:
     nombre: Royal Dignity
@@ -9810,6 +10103,7 @@ princess_elizabeth_rojo:
     cumpleanos: 6/12
     sangre: O
     voz: Sora Amamiya
+  grupo: Elizabeth
 princess_elizabeth_verde:
   skill_1:
     nombre: Punishing Strike
@@ -9839,6 +10133,7 @@ princess_elizabeth_verde:
     cumpleanos: 6/12
     sangre: O
     voz: Sora Amamiya
+  grupo: Elizabeth
 prisoner_ban_rojo:
   skill_1:
     nombre: Eliminate Spirit
@@ -9869,6 +10164,7 @@ prisoner_ban_rojo:
     cumpleanos: 2/14
     sangre: B
     voz: Tatsuhisa Suzuki
+  grupo: Ban
 promise_keeper_gelda_verde:
   skill_1:
     nombre: Ruptured Vein
@@ -9908,6 +10204,7 @@ promise_keeper_gelda_verde:
     cumpleanos: 4/19
     sangre: O
     voz: Yuko Kaida
+  grupo: Gelda
 protective_heart_diane_verde:
   skill_1:
     nombre: Exorcise
@@ -9935,6 +10232,7 @@ protective_heart_diane_verde:
     cumpleanos: 12/24
     sangre: O
     voz: Aoi Yuki
+  grupo: Diane
 purgatory_ban_rojo:
   skill_1:
     nombre: Heart Crusher
@@ -9968,6 +10266,7 @@ purgatory_ban_rojo:
     cumpleanos: 2/14
     sangre: B
     voz: Tatsuhisa Suzuki
+  grupo: Ban
 purgatory_meliodas_oscuro:
   skill_1:
     nombre: Pierce and Strike
@@ -10004,6 +10303,7 @@ purgatory_meliodas_oscuro:
     cumpleanos: 7/25
     sangre: B
     voz: Yuki Kaji
+  grupo: Meliodas
 queen_azul:
   skill_1:
     nombre: Megaton Raid
@@ -10046,6 +10346,7 @@ queen_azul:
     cumpleanos: 4/23
     sangre: A
     voz: Rina Sato
+  grupo: Queen
 queen_diane_rojo:
   skill_1:
     nombre: Crazy Rush
@@ -10087,6 +10388,7 @@ queen_diane_rojo:
     cumpleanos: 12/24
     sangre: O
     voz: Aoi Yuki
+  grupo: Diane
 queen_diane_verde:
   skill_1:
     nombre: Sweet Impact
@@ -10122,6 +10424,7 @@ queen_diane_verde:
     cumpleanos: 12/24
     sangre: O
     voz: Aoi Yuki
+  grupo: Diane
 queen_elizabeth_azul:
   skill_1:
     nombre: Merry Slide
@@ -10162,6 +10465,7 @@ queen_elizabeth_azul:
     cumpleanos: 6/12
     sangre: O
     voz: Sora Amamiya
+  grupo: Elizabeth
 queen_elizabeth_claro:
   skill_1:
     nombre: Expurgation
@@ -10207,6 +10511,7 @@ queen_elizabeth_claro:
     cumpleanos: 6/12
     sangre: O
     voz: Sora Amamiya
+  grupo: Elizabeth
 queen_hel_oscuro:
   skill_1:
     nombre: Soul Drain
@@ -10249,6 +10554,7 @@ queen_hel_oscuro:
     peso: 37kg
     cumpleanos: 10/27
     voz: Sayumi Suzushiro
+  grupo: Hel
 queen_of_explosions_roxy_azul:
   skill_1:
     nombre: Crazy Surfer
@@ -10279,6 +10585,7 @@ queen_of_explosions_roxy_azul:
     cumpleanos: 1/20
     sangre: O
     voz: Mikako Komatsu
+  grupo: Roxy
 queen_of_explosions_roxy_rojo:
   skill_1:
     nombre: Magma Swing
@@ -10311,6 +10618,7 @@ queen_of_explosions_roxy_rojo:
     cumpleanos: 1/20
     sangre: O
     voz: Mikako Komatsu
+  grupo: Roxy
 queen_of_explosions_roxy_verde:
   skill_1:
     nombre: Chain Smash
@@ -10340,6 +10648,7 @@ queen_of_explosions_roxy_verde:
     cumpleanos: 1/20
     sangre: O
     voz: Mikako Komatsu
+  grupo: Roxy
 ranger_griamore_azul:
   skill_1:
     nombre: Wall Crush
@@ -10366,6 +10675,7 @@ ranger_griamore_azul:
     cumpleanos: 11/10
     sangre: A
     voz: Takahiro Sakurai
+  grupo: Griamore
 ranger_griamore_rojo:
   skill_1:
     nombre: Burning Strike
@@ -10392,6 +10702,7 @@ ranger_griamore_rojo:
     cumpleanos: 11/10
     sangre: A
     voz: Takahiro Sakurai
+  grupo: Griamore
 ranger_howzer_azul:
   skill_1:
     nombre: Wind Break
@@ -10418,6 +10729,7 @@ ranger_howzer_azul:
     cumpleanos: 9/19
     sangre: B
     voz: Ryohei Kimura
+  grupo: Howzer
 ranger_howzer_verde:
   skill_1:
     nombre: Whirl Shock
@@ -10444,6 +10756,7 @@ ranger_howzer_verde:
     cumpleanos: 9/19
     sangre: B
     voz: Ryohei Kimura
+  grupo: Howzer
 raphtalia_azul:
   skill_1:
     nombre: Eight Trigrams Blade of Destiny
@@ -10468,6 +10781,7 @@ raphtalia_azul:
     texto: Increases damage dealt by allies on the battlefield by [FFAE00]40%[-] if an ally is assuming a Stance.
   perfil:
     voz: Asami Seto
+  grupo: Raphtalia
 repose_of_souls_hel_verde:
   skill_1:
     nombre: Strict Overseer
@@ -10510,6 +10824,7 @@ repose_of_souls_hel_verde:
     peso: 37kg
     cumpleanos: 10/27
     voz: Sayumi Suzushiro
+  grupo: Hel
 retired_knight_varghese_rojo:
   skill_1:
     nombre: Palm Strike
@@ -10538,6 +10853,7 @@ retired_knight_varghese_rojo:
     cumpleanos: 2/10
     sangre: B
     voz: Akio Otsuka\nPark Man-yeong
+  grupo: Varghese
 retired_knight_varghese_verde:
   skill_1:
     nombre: Charge Assault
@@ -10568,6 +10884,7 @@ retired_knight_varghese_verde:
     cumpleanos: 2/10
     sangre: B
     voz: Akio Otsuka\nPark Man-yeong
+  grupo: Varghese
 rimuru_tempest_azul:
   skill_1:
     nombre: Indigo Flower
@@ -10594,6 +10911,7 @@ rimuru_tempest_azul:
   perfil:
     altura: 130cm
     voz: Miho Okazaki
+  grupo: Rimuru Tempest
 rimuru_tempest_verde:
   skill_1:
     nombre: Aqua Blade
@@ -10615,6 +10933,7 @@ rimuru_tempest_verde:
     texto: Allies heal for [FFAE00]5%[-] of diminished HP at the start of the allies' turn.
   perfil:
     voz: Miho Okazaki
+  grupo: Rimuru Tempest
 roxy_migurdia_verde:
   skill_1:
     nombre: Water Ball
@@ -10641,6 +10960,7 @@ roxy_migurdia_verde:
   perfil:
     edad: 47 years old
     voz: Konomi Kohara
+  grupo: Roxy Migurdia
 roxy_of_madness_azul:
   skill_1:
     nombre: Crazy Blade
@@ -10685,6 +11005,7 @@ roxy_of_madness_azul:
     cumpleanos: 1/20
     sangre: O
     voz: Mikako Komatsu
+  grupo: Roxy
 roxy_of_madness_rojo:
   skill_1:
     nombre: Snow Dust
@@ -10720,6 +11041,7 @@ roxy_of_madness_rojo:
     cumpleanos: 1/20
     sangre: O
     voz: Mikako Komatsu
+  grupo: Roxy
 royal_candidate_emilia_azul:
   skill_1:
     nombre: Counting on You, Puck!
@@ -10752,6 +11074,7 @@ royal_candidate_emilia_azul:
   perfil:
     altura: 164cm
     voz: Rie Takahashi
+  grupo: Emilia
 rudeus_greyrat_rojo:
   skill_1:
     nombre: Stone Cannon
@@ -10781,6 +11104,7 @@ rudeus_greyrat_rojo:
   perfil:
     edad: 13 years old
     voz: Yumi Uchiyama/Tomokazu Sugita
+  grupo: Rudeus Greyrat
 sariel_of_tornado_rojo:
   skill_1:
     nombre: Sharp Wind
@@ -10809,6 +11133,7 @@ sariel_of_tornado_rojo:
   perfil:
     cumpleanos: 10/4
     voz: Shun Horie
+  grupo: Sariel
 second_member_beta_azul:
   skill_1:
     nombre: Blade Symphony
@@ -10838,6 +11163,7 @@ second_member_beta_azul:
     texto: Decreases all enemies' damage dealt by [FFAE00]40%[-] for [FFAE00]2 turns[-] whenever the hero [00D5FF]uses a Buff Skill[-].
   perfil:
     voz: Inori Minase
+  grupo: Beta
 sh_kusakabe_azul:
   skill_1:
     nombre: Phantom Slash
@@ -10881,6 +11207,7 @@ sh_kusakabe_azul:
     cumpleanos: 12/25
     sangre: O
     voz: Maaya Sakamoto
+  grupo: Shō Kusakabe
 shalltear_bloodfallen_rojo:
   skill_1:
     nombre: Shadow Stalker
@@ -10909,6 +11236,7 @@ shalltear_bloodfallen_rojo:
     texto: Restores allies' HP by [FFAE00]30%[-] of the hero's damage dealt to [00D5FF]Bleeding[-] enemies.
   perfil:
     voz: Sumire Uesaka
+  grupo: Shalltear Bloodfallen
 shinra_kusakabe_rojo:
   skill_1:
     nombre: Dance Break on Fire
@@ -10955,6 +11283,7 @@ shinra_kusakabe_rojo:
     cumpleanos: 10/29
     sangre: AB
     voz: Gakuto Kajiwara
+  grupo: Shinra Kusakabe
 shion_verde:
   skill_1:
     nombre: Ogre Guillotine
@@ -10984,6 +11313,7 @@ shion_verde:
     texto: Removes [FFAE00]2[-] Debuffs from each ally when allies use [FFAE00]3[-] [00D5FF]single-target attacks[-] in [FFAE00]1 turn[-] in [00D5FF]PVE[-].
   perfil:
     voz: Ｍ・Ａ・Ｏ
+  grupo: Shion
 shuna_verde:
   skill_1:
     nombre: Confusion
@@ -11012,6 +11342,7 @@ shuna_verde:
   perfil:
     altura: 155cm
     voz: Sayaka Senbongi
+  grupo: Shuna
 subaru_beatrice_oscuro:
   skill_1:
     nombre: Partners' Attack
@@ -11053,6 +11384,7 @@ subaru_beatrice_oscuro:
     cumpleanos: 4/1\nUnknown
     sangre: Unknown\nUnknown
     voz: Yusuke Kobayashi\nSatomi Arai
+  grupo: Subaru & Beatrice
 sun_god_freyr_azul:
   skill_1:
     nombre: Shattering Light
@@ -11085,6 +11417,7 @@ sun_god_freyr_azul:
     peso: 68kg
     cumpleanos: 3/13
     voz: Kaito Ishikawa
+  grupo: Freyr
 sun_god_freyr_rojo:
   skill_1:
     nombre: Blitz Charge
@@ -11121,6 +11454,7 @@ sun_god_freyr_rojo:
     peso: 68kg
     cumpleanos: 3/13
     voz: Kaito Ishikawa
+  grupo: Freyr
 sun_princess_priscilla_rojo:
   skill_1:
     nombre: Stellar Strike
@@ -11159,6 +11493,7 @@ sun_princess_priscilla_rojo:
     altura: 164cm
     cumpleanos: 9/7
     voz: Yukari Tamura
+  grupo: Priscilla
 tamaki_kotatsu_azul:
   skill_1:
     nombre: Twin Tail Rush
@@ -11195,6 +11530,7 @@ tamaki_kotatsu_azul:
     cumpleanos: 2/22
     sangre: A
     voz: Aoi Yuki
+  grupo: Tamaki Kotatsu
 tarmiel_of_ocean_azul:
   skill_1:
     nombre: Ark Beam
@@ -11226,6 +11562,7 @@ tarmiel_of_ocean_azul:
   perfil:
     cumpleanos: 7/13
     voz: Satoshi Tsuruoka
+  grupo: Tarmiel
 terry_bogard_rojo:
   skill_1:
     nombre: Rising Tackle
@@ -11255,6 +11592,7 @@ terry_bogard_rojo:
     cumpleanos: 3/15
     sangre: O
     voz: Takashi Kondo
+  grupo: Terry Bogard
 the_dancer_cha_hae_ln_azul:
   skill_1:
     nombre: Sword Rain
@@ -11292,6 +11630,7 @@ the_dancer_cha_hae_ln_azul:
     peso: 58kg
     cumpleanos: 12/24
     voz: Reina Ueda
+  grupo: Cha Hae-In
 the_master_swordsman_reinhard_rojo:
   skill_1:
     nombre: Nimble Movement
@@ -11333,6 +11672,7 @@ the_master_swordsman_reinhard_rojo:
     peso: 70-something kg
     cumpleanos: 1/1
     voz: Yuichi Nakamura
+  grupo: Reinhard
 the_one_escanor_azul:
   skill_1:
     nombre: Super Slash
@@ -11364,6 +11704,7 @@ the_one_escanor_azul:
     cumpleanos: 7/1
     sangre: AB
     voz: Tomokazu Sugita
+  grupo: Escanor
 thonar_azul:
   skill_1:
     nombre: Light Barrage
@@ -11396,6 +11737,7 @@ thonar_azul:
     cumpleanos: 8/11
     sangre: B
     voz: Rie Takahashi
+  grupo: Thonar
 thor_the_god_of_thunder_azul:
   skill_1:
     nombre: Lightning Shift
@@ -11437,6 +11779,7 @@ thor_the_god_of_thunder_azul:
     peso: 77kg
     cumpleanos: 9/11
     voz: Rie Takahashi
+  grupo: Thor
 traitor_meliodas_oscuro:
   skill_1:
     nombre: Torso Cut
@@ -11469,6 +11812,7 @@ traitor_meliodas_oscuro:
     cumpleanos: 7/25
     sangre: B
     voz: Yuki Kaji
+  grupo: Meliodas
 transcendent_ban_azul:
   skill_1:
     nombre: Dangerous Blocks
@@ -11509,6 +11853,7 @@ transcendent_ban_azul:
     cumpleanos: 2/14
     sangre: B
     voz: Tatsuhisa Suzuki
+  grupo: Ban
 transcendent_ban_claro:
   skill_1:
     nombre: Blitz
@@ -11551,6 +11896,7 @@ transcendent_ban_claro:
     cumpleanos: 2/14
     sangre: B
     voz: Tatsuhisa Suzuki
+  grupo: Ban
 tree_guardian_king_claro:
   skill_1:
     nombre: The Power of Knowledge
@@ -11585,6 +11931,7 @@ tree_guardian_king_claro:
     cumpleanos: 4/1
     sangre: AB
     voz: Jun Fukuyama
+  grupo: King
 truth_seeker_merlin_azul:
   skill_1:
     nombre: Summer Rocket
@@ -11617,6 +11964,7 @@ truth_seeker_merlin_azul:
     cumpleanos: 12/3
     sangre: AB
     voz: Maaya Sakamoto
+  grupo: Merlin
 truth_seeker_merlin_rojo:
   skill_1:
     nombre: Trick and Treat
@@ -11647,6 +11995,7 @@ truth_seeker_merlin_rojo:
     cumpleanos: 12/3
     sangre: AB
     voz: Maaya Sakamoto
+  grupo: Merlin
 truth_seeker_merlin_verde:
   skill_1:
     nombre: Lightning Field
@@ -11678,6 +12027,7 @@ truth_seeker_merlin_verde:
     cumpleanos: 12/3
     sangre: AB
     voz: Maaya Sakamoto
+  grupo: Merlin
 twin_maid_ram_verde:
   skill_1:
     nombre: Fura
@@ -11706,6 +12056,7 @@ twin_maid_ram_verde:
     edad: 17 years old
     altura: 154cm
     voz: Rie Murakawa
+  grupo: Ram
 twin_maid_rem_rojo:
   skill_1:
     nombre: Crushing Strike
@@ -11737,6 +12088,7 @@ twin_maid_rem_rojo:
     edad: 17 years old
     altura: 154cm
     voz: Inori Minase
+  grupo: Rem
 tyrant_demon_king_oscuro:
   skill_1:
     nombre: Quietus
@@ -11778,6 +12130,7 @@ tyrant_demon_king_oscuro:
     cumpleanos: 2/5
     sangre: A
     voz: Kazuhiko Inoue
+  grupo: Demon King
 ultimate_escanor_claro:
   skill_1:
     nombre: Burning Spear
@@ -11821,6 +12174,7 @@ ultimate_escanor_claro:
     cumpleanos: 7/1
     sangre: AB
     voz: Tomokazu Sugita
+  grupo: Escanor
 urek_mazino_azul:
   skill_1:
     nombre: Violent Rays
@@ -11854,6 +12208,7 @@ urek_mazino_azul:
     texto: Increases the hero's Crit Chance by [FFAE00]50%[-] for [FFAE00]each[-] [00D5FF]hero that dies in battle[-].
   perfil:
     voz: Kosuke Kuwano
+  grupo: Urek Mazino
 valenti_of_obsession_azul:
   skill_1:
     nombre: Kinetic & Potential
@@ -11892,6 +12247,7 @@ valenti_of_obsession_azul:
     cumpleanos: 1/16
     sangre: AB
     voz: Aya Endo
+  grupo: Valenti
 valenti_of_obsession_rojo:
   skill_1:
     nombre: Snowball Impact
@@ -11924,6 +12280,7 @@ valenti_of_obsession_rojo:
     cumpleanos: 1/16
     sangre: AB
     voz: Aya Endo
+  grupo: Valenti
 valenti_of_obsession_verde:
   skill_1:
     nombre: Chain Reaction
@@ -11957,6 +12314,7 @@ valenti_of_obsession_verde:
     cumpleanos: 1/16
     sangre: AB
     voz: Aya Endo
+  grupo: Valenti
 valkyrie_megellda_azul:
   skill_1:
     nombre: Raining Swords of Light
@@ -11990,6 +12348,7 @@ valkyrie_megellda_azul:
     cumpleanos: 7/24
     sangre: AB
     voz: Hikaru Akao
+  grupo: Megellda
 valkyrie_megellda_rojo:
   skill_1:
     nombre: Falling Valkyrie
@@ -12022,6 +12381,7 @@ valkyrie_megellda_rojo:
     cumpleanos: 7/24
     sangre: AB
     voz: Hikaru Akao
+  grupo: Megellda
 vampire_gelda_rojo:
   skill_1:
     nombre: Dust to Dust
@@ -12054,6 +12414,7 @@ vampire_gelda_rojo:
     cumpleanos: 4/19
     sangre: O
     voz: Yuko Kaida
+  grupo: Gelda
 violet_rojo:
   skill_1:
     nombre: Midnight Pirouette
@@ -12097,6 +12458,7 @@ violet_rojo:
     cumpleanos: 3/25
     sangre: Doesn't remember at all
     voz: Sora Amamiya
+  grupo: Violet
 wanderer_thonar_rojo:
   skill_1:
     nombre: Falling Tornado
@@ -12127,6 +12489,7 @@ wanderer_thonar_rojo:
     cumpleanos: 8/11
     sangre: B
     voz: Rie Takahashi
+  grupo: Thonar
 wanderer_thonar_verde:
   skill_1:
     nombre: Conviction of Light
@@ -12160,6 +12523,7 @@ wanderer_thonar_verde:
     cumpleanos: 8/11
     sangre: B
     voz: Rie Takahashi
+  grupo: Thonar
 wandering_knight_gowther_rojo:
   skill_1:
     nombre: Vicious Arrow
@@ -12193,6 +12557,7 @@ wandering_knight_gowther_rojo:
     peso: 61kg
     cumpleanos: 6/2
     voz: Yuhei Takagi
+  grupo: Gowther
 warrior_of_purgatory_wild_verde:
   skill_1:
     nombre: Spinning Wild
@@ -12217,6 +12582,7 @@ warrior_of_purgatory_wild_verde:
     altura: 180cm
     cumpleanos: 2/9
     voz: Mamoru Miyano
+  grupo: Wild
 water_goddess_aqua_claro:
   skill_1:
     nombre: Water Attack
@@ -12255,6 +12621,7 @@ water_goddess_aqua_claro:
   perfil:
     cumpleanos: 8/1
     voz: Sora Amamiya
+  grupo: Aqua
 weapon_researcher_valenti_azul:
   skill_1:
     nombre: Positional Energy
@@ -12287,6 +12654,7 @@ weapon_researcher_valenti_azul:
     cumpleanos: 1/16
     sangre: AB
     voz: Aya Endo
+  grupo: Valenti
 weapon_researcher_valenti_rojo:
   skill_1:
     nombre: Hover Strike
@@ -12323,6 +12691,7 @@ weapon_researcher_valenti_rojo:
     cumpleanos: 1/16
     sangre: AB
     voz: Aya Endo
+  grupo: Valenti
 weapon_researcher_valenti_verde:
   skill_1:
     nombre: 2nd Law of Motion
@@ -12352,6 +12721,7 @@ weapon_researcher_valenti_verde:
     cumpleanos: 1/16
     sangre: AB
     voz: Aya Endo
+  grupo: Valenti
 will_byers_verde:
   skill_1:
     nombre: Fireball
@@ -12380,6 +12750,7 @@ will_byers_verde:
     altura: 170cm
     peso: 43kg
     voz: Eru Yamada
+  grupo: Will Byers
 witch_of_greed_echidna_verde:
   skill_1:
     nombre: It's Simple Magic
@@ -12407,6 +12778,7 @@ witch_of_greed_echidna_verde:
     texto: Increases the hero's damage dealt to Debuffed enemies by [FFAE00]35%[-] and decreases damage taken by [FFAE00]15%[-].
   perfil:
     voz: Maaya Sakamoto
+  grupo: Echidna
 world_serpent_jormungand_rojo:
   skill_1:
     nombre: Sweet Fireworks
@@ -12441,6 +12813,7 @@ world_serpent_jormungand_rojo:
     peso: 65kg
     cumpleanos: 4/8
     voz: Ami Koshimizu
+  grupo: Jormungand
 world_serpent_jormungand_verde:
   skill_1:
     nombre: Swift Rush
@@ -12471,6 +12844,7 @@ world_serpent_jormungand_verde:
     peso: 65kg
     cumpleanos: 4/8
     voz: Ami Koshimizu
+  grupo: Jormungand
 yihwa_yeon_rojo:
   skill_1:
     nombre: Scorching Path
@@ -12508,6 +12882,7 @@ yihwa_yeon_rojo:
       and decreases their damage taken by [FFAE00]3%[-] for [FFAE00]each[-] [00D5FF]Ignite[-] effect on enemies.\n[00D5FF](Stacks up to [FFAE00]30%[-])[-]
   perfil:
     voz: Nene Tabata
+  grupo: Yihwa Yeon
 young_knight_lancelot_azul:
   skill_1:
     nombre: Rough Play
@@ -12555,6 +12930,7 @@ young_knight_lancelot_azul:
     cumpleanos: 4/29
     sangre: B
     voz: Uchiyama Kouki\nJung Ui-taek
+  grupo: Lancelot
 young_knight_lancelot_verde:
   skill_1:
     nombre: Kill Shot
@@ -12598,6 +12974,7 @@ young_knight_lancelot_verde:
     cumpleanos: 4/29
     sangre: B
     voz: Uchiyama Kouki\nJung Ui-taek
+  grupo: Lancelot
 young_villager_gowther_verde:
   skill_1:
     nombre: Overdrive
@@ -12625,6 +13002,7 @@ young_villager_gowther_verde:
     peso: 61kg
     cumpleanos: 6/2
     voz: Yuhei Takagi
+  grupo: Gowther
 youngest_princess_tioreh_azul:
   skill_1:
     nombre: Fire Release
@@ -12660,6 +13038,7 @@ youngest_princess_tioreh_azul:
     cumpleanos: 4/4
     sangre: AB
     voz: Ayana Taketatsu
+  grupo: Tioreh
 zeldris_of_piety_azul:
   skill_1:
     nombre: Slash Hack
@@ -12705,6 +13084,7 @@ zeldris_of_piety_azul:
     cumpleanos: 2/5
     sangre: A
     voz: Yuki Kaji
+  grupo: Zeldris
 zeldris_of_piety_rojo:
   skill_1:
     nombre: Indicate Abyss
@@ -12740,6 +13120,7 @@ zeldris_of_piety_rojo:
     cumpleanos: 2/5
     sangre: A
     voz: Yuki Kaji
+  grupo: Zeldris
 highest_ranking_demon_cusack_verde:
   skill_1:
     nombre: Dark Barrage
@@ -12793,6 +13174,7 @@ highest_ranking_demon_cusack_verde:
     cumpleanos: 11/1
     sangre: A
     voz: Jouji Nakata
+  grupo: Cusack
 bloody_ellie_claro:
   skill_1:
     nombre: Goddess Rush
@@ -12916,3 +13298,4 @@ bloody_ellie_claro:
     altura: 162cm
     peso: Secret!
     voz: Sora Amamiya
+  grupo: Elizabeth

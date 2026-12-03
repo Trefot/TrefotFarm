@@ -8,6 +8,7 @@ juega, que te falta, como se juega y, si el bot ya jugo con el, lo que se midio.
 el primero es el que sale en Inicio.
 """
 
+import html
 import re
 from pathlib import Path
 
@@ -47,6 +48,7 @@ NIVELES = {
     "bueno": ("Bueno", "#4f8fe0"),
     "alternativa": ("Alternativa", tema.AVISO),
     "tuyo": ("Tu equipo", tema.ACENTO),
+    "propuesto": ("Propuesto", "#8a6fd1"),  # lo arma Lumen con tus heroes (lumen/ia/proponer.py), sin probar
 }
 
 
@@ -451,6 +453,25 @@ def equipos_tuyos(clave: str, destino: str | None = None, conocidos=()) -> list[
         datos = {"nombre": "Con el que juegas", "nivel": "tuyo", "personajes": sorted(ids)}
         salida.append((datos, m))
     return salida
+
+
+def tarjetas_propuestas(modo: str) -> list["TarjetaEquipo"]:
+    """Los equipos que propone Lumen con tus heroes para un modo (lumen/ia/proponer.py), sin los que ya salen.
+    Se pasa el raton por encima para ver por que esta cada heroe."""
+    from lumen.ia import proponer
+
+    biblioteca = P.cargar()
+    tarjetas = []
+    for prop in proponer.proponer(modo, biblioteca):
+        datos = {"nombre": prop.titulo, "nivel": "propuesto", "personajes": prop.heroes}
+        tarjeta = TarjetaEquipo(datos, biblioteca, abierto=False, compacto=True)
+        lineas = [f"<b>{html.escape(biblioteca[h].nombre)}</b>: {html.escape(', '.join(m))}"
+                  for h, m in prop.motivos.items() if h in biblioteca]
+        tarjeta.setToolTip("Lo arma Lumen con tus héroes por el daño de sus cartas, su pasiva y reliquias y lo que "
+                           "pide este jefe. Aún sin probar: juega con él y Lumen lo mide."
+                           + ("<br><br>" + "<br>".join(lineas) if lineas else ""))
+        tarjetas.append(tarjeta)
+    return tarjetas
 
 
 def tarjetas_equipos(clave: str, admin: bool = False, al_editar=None, al_borrar=None,
