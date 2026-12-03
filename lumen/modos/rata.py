@@ -134,6 +134,9 @@ def decidir(piso: int, fase: int, rata_en: int | None, vivos: set[int], cartas: 
         # del centro, Poison la devuelve.
         troncos = sorted(vivos & {2, 3})
         fuera = rata_en in (2, 3) or (rata_en is None and 1 in vivos)  # la espiral del 1 se ve: no esta encima
+        # Con un Poison ya puesto este turno, al ejecutarse vuelve al centro y lo que va detras ya la encuentra encima
+        # del 1: el area no lo rompe (en vivo, 2026-12-03, movia cartas en vez de usar el area)
+        fuera = fuera and "poison" not in puestas
         venenos = [c.indice for c in con_desventaja if "poison" in c.desventajas]
         # Solo las que la moverian: con el tronco de destino roto, Bleed (3) o Shock (2) ya no la sacan del centro
         d.bloquear |= {c.indice for c in con_desventaja if c.desventajas & {"bleed", "shock"} and mueve(c)}

@@ -250,6 +250,12 @@ class Piso2EnElJuego(unittest.TestCase):
         self.assertNotIn(0, d.bloquear, "el 3 esta roto: el Bleed ya no la mueve (el usuario, 2026-12-03)")
         self.assertEqual(d.objetivo, "rata")
 
+    def test_tras_el_poison_el_area_ya_no_rompe_el_centro(self):
+        """En vivo (2026-12-03): tras el Poison movia cartas; al ejecutarse ya estara encima del 1."""
+        cartas = [C(3), C(4, area=True)]
+        d = R.decidir(2, 1, 2, {1, 2, 3}, cartas, 3, False, {"poison"})
+        self.assertNotIn(4, d.bloquear)
+
     def test_encima_del_centro_y_troncos_rotos_mucho_dano(self):
         d = R.decidir(2, 2, 1, {1}, mano(), 4, False)
         self.assertEqual(d.objetivo, "rata")
