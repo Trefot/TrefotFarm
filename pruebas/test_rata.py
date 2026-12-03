@@ -119,6 +119,32 @@ class Piso3(unittest.TestCase):
         self.assertFalse({0, 2} & d.bloquear)
         self.assertTrue({3, 4} <= d.bloquear)
 
+    def test_la_desventaja_que_no_la_mueve_se_usa(self):
+        """El usuario (2026-12-03): uso las desventajas cuando no hay tronco donde moverla (guardando una de cada)."""
+        cartas = [C(0, {"bleed"}), C(1, {"bleed"}), C(2, {"poison"}), C(3)]
+        d = R.decidir(3, 2, 1, {1, 2}, cartas, 4, False)  # el 3 roto: Bleed ya no la mueve
+        self.assertNotIn(1, d.bloquear, "el Bleed de sobra")
+        self.assertIn(0, d.bloquear, "uno se guarda para el trio")
+
+    def test_sin_a_donde_moverse_ultis_libres(self):
+        cartas = [C(0, {"bleed"}), C(3), C(5, ulti=True)]
+        d = R.decidir(3, 2, 1, {1}, cartas, 4, False)
+        self.assertNotIn(5, d.bloquear)
+
+    def test_apuesta_con_una_ulti_de_un_objetivo(self):
+        """Sin desventajas y con solo 2 troncos (uno el de destino): una ulti que no sea de area, a la rata."""
+        cartas = [C(3), C(4, ulti=True, area=True), C(5, ulti=True)]
+        d = R.decidir(3, 2, 1, {1, 2}, cartas, 4, False)
+        self.assertEqual(d.forzar, {5})
+        self.assertIn(4, d.bloquear, "solo UNA ulti")
+        self.assertEqual(d.objetivo, "rata")
+
+    def test_con_desventajas_no_apuesta(self):
+        cartas = [C(0, {"shock"}), C(3), C(5, ulti=True)]
+        d = R.decidir(3, 2, 1, {1, 2}, cartas, 4, False)
+        self.assertFalse(d.forzar)
+        self.assertIn(5, d.bloquear)
+
     def test_ulti_de_ultimo_recurso_con_el_tronco_2_roto(self):
         cartas = [c for c in mano() if c.indice != 1]
         d = R.decidir(3, 3, 1, {1, 3}, cartas, 4, False)

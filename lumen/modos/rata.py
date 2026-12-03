@@ -159,6 +159,7 @@ def decidir(piso: int, fase: int, rata_en: int | None, vivos: set[int], cartas: 
         faltan = tuple(x for x in ("bleed", "shock", "poison") if x not in puestas)
         trio = _una_de_cada(cartas, faltan)
         ultis = [c.indice for c in cartas if c.ulti and c.jugable]
+        cartas_por_indice = {c.indice: c for c in cartas}
         if puestas and not faltan:
             d.bloquear |= {c.indice for c in con_desventaja}  # ya tiene las 3: guardarlas para la fase siguiente
             d.bloquear |= set(ultis)
@@ -168,28 +169,40 @@ def decidir(piso: int, fase: int, rata_en: int | None, vivos: set[int], cartas: 
             d.motivo = (f"le faltan {', '.join(faltan)}: las pongo para llevarla al tronco {destino}" if puestas
                         else f"tengo las 3 desventajas: la llevo al tronco {destino}")
         else:
-            d.bloquear |= {c.indice for c in con_desventaja}  # guardarlas hasta tener las 3
+            # Guardarlas hasta tener las 3. Las que ya no pueden moverla (su tronco esta roto) se usan, menos una de
+            # cada tipo para el trio (el usuario, 2026-12-03).
+            guardar = set(_una_de_cada(cartas).values())
+            d.bloquear |= {c.indice for c in con_desventaja if mueve(c) or c.indice in guardar}
             # Solo de un objetivo mientras no este colocada: el area tambien pega al tronco de destino y, roto, ya no
             # puede ir alli y queda inmortal (prueba del 2026-11-09, fase 2).
             d.bloquear |= {c.indice for c in cartas if c.area and not c.ulti}
-            if fase == 3 and 2 not in vivos and ultis and "ulti" not in puestas:
-                d.forzar = {ultis[0]}  # el usuario, solo en la fase 3: una ulti, que la mueve al azar
-                d.motivo = "fase 3 sin las 3 desventajas y el tronco 2 roto: pruebo UNA ulti"
+            sin_salida = rata_en is not None and not (vivos - {rata_en})  # no hay tronco al que moverla
+            de_uno = [i for i in ultis if not cartas_por_indice[i].area]
+            # Apuesta del usuario: con solo 2 troncos (uno el de destino), una ulti la mueve al azar
+            apuesta = (destino in vivos and len(vivos) == 2 and "ulti" not in puestas and ultis
+                       and (not con_desventaja or (fase == 3 and 2 not in vivos)))
+            if sin_salida:
+                d.motivo = "no tiene a donde moverse: las ultis, sin miedo"
+            elif apuesta:
+                d.forzar = {(de_uno or ultis)[0]}
+                d.bloquear |= set(ultis) - d.forzar
+                d.motivo = "sin desventajas y solo 2 troncos: pruebo UNA ulti, que la mueve al azar"
             else:
                 d.bloquear |= set(ultis)  # la moveria al azar
                 d.motivo = "guardo las desventajas hasta tener las 3; solo ataques de un objetivo"
                 if not any(c.jugable and c.indice not in d.bloquear for c in cartas):
                     # Sin nada que jugar perdia turnos enteros moviendo cartas (en vivo, 2026-12-03): primero las
                     # desventajas repetidas (me quedo una de cada) y, si no hay, las demas; asi la mano rota.
-                    guardar = set(_una_de_cada(cartas).values())
                     repetidas = {c.indice for c in con_desventaja if c.indice not in guardar}
                     d.bloquear -= repetidas or {c.indice for c in con_desventaja}
                     d.motivo = ("no tengo las 3 ni ataques: tiro desventajas "
                                 + ("repetidas" if repetidas else "para que rote la mano"))
         otros = sorted(vivos - {destino})
         d.objetivo = 2 if 2 in otros else (otros[0] if otros else "rata")
-        if d.forzar and not (d.forzar & set(ultis)):
-            d.objetivo = "rata"  # las desventajas tienen que caerle a ella (la de un objetivo iba al tronco marcado)
+        if d.forzar:
+            # las desventajas tienen que caerle a ella (la de un objetivo iba al tronco marcado); la ulti de la apuesta,
+            # tambien (el usuario, 2026-12-03)
+            d.objetivo = "rata"
         return d
     # Colocada: romper los otros troncos y despues rematarla
     otros = sorted(vivos - {destino})

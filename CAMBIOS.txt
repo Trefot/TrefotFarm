@@ -38,6 +38,8 @@ CAMBIOS
     en la ultima casilla y solo una por turno (si solo quedan desventajas, se tiran igual en vez de mover cartas).
   - Ratatoskr Floor 3: sin las 3 desventajas ni ataques perdia turnos moviendo cartas; ahora tira las desventajas
     repetidas (o las que tenga) para que la mano rote.
+    Como juega el usuario: usa las desventajas que ya no pueden moverla, las ultis si no tiene a donde ir y, sin
+    desventajas y con solo 2 troncos, prueba UNA ulti de un objetivo a la rata (la mueve al azar).
   - Ratatoskr Floor 2: si el tronco al que la mandaria esta roto, la desventaja ya no la mueve: se usa para limpiar
     la mano.
 
