@@ -834,7 +834,8 @@ class DemonioTiempoReal(Modo):
         self.jugador.equipo = self.equipo_de_la_sesion() or ()
         extra = {"nivel": self.valores.get("nivel"), "jugar": jugar, "memoria_por_equipo": True,
                  "lecciones": f"{self.id}_{str(self.valores.get('nivel', '')).lower()}"}
-        self.jugador.destino, self.jugador.fase = extra["lecciones"], 1  # lo aprendido en este demonio y nivel
+        self.jugador.destino = extra["lecciones"]  # lo aprendido en este demonio y nivel
+        self._poner_fase(1)
         if jugar == "Inteligente":
             from lumen.ia import perfiles
             peleas = perfiles.filtrar(self.peleas_del_nivel(), extra["lecciones"], self.jugador.equipo)
@@ -1013,6 +1014,14 @@ class DemonioTiempoReal(Modo):
         m = re.search(r"phase\s*([1-9])", texto, re.IGNORECASE)
         return int(m.group(1)) if m else None
 
+    def _poner_fase(self, fase: int):
+        """La fase para Inteligente: lo aprendido en ella y lo que pide el jefe (Enemy Info de jefes.yaml, p. ej.
+        en la fase 3 de Indura la ulti quita la inmunidad). Un demonio sin datos en jefes.yaml no tiene mecanicas."""
+        from lumen.ia import decidir
+
+        self.jugador.fase = fase
+        self.jugador.mecanicas = decidir.mecanicas_de(self.jugador.destino, fase) if self.jugador.destino else []
+
     def _mirar_fase(self, p):
         """Al empezar cada turno. Las estrategias pueden tener otra prioridad por fase (en Indura, la 1.a y la 3.a) y
         el juego Inteligente juega y aprende por fase.
@@ -1022,7 +1031,7 @@ class DemonioTiempoReal(Modo):
         if leida is not None and leida > self.fase_pelea and (leida == self.fase_pelea + 1 or leida == self.fase_leida):
             self.fase_pelea = leida
             # Inteligente tambien: lo aprendido y las mecanicas van por fase (antes creia toda la pelea en la 1)
-            self.jugador.fase = leida
+            self._poner_fase(leida)
             self.log(f"Fase {leida} de {self.nombre}.", "info")
         self.fase_leida = leida
 

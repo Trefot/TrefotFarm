@@ -292,6 +292,19 @@ REGLAS_JEFE: list[tuple[re.Pattern, Callable[[re.Match, str], Mecanica]]] = [
                            f"{m.group(1)} % del dano a quien tenga {m.group(2)}", m.group(2).lower())),
     (re.compile(r"crit (chance|damage).*for every orb.*ultimate move gauge", re.I),
      lambda m, t: Mecanica("bonus_por_orbes", ("cargar_ulti",), f"critico ({m.group(1).lower()})")),
+    # Indura fase 3: "gains Ranged and Melee Skill Immunities ... can be removed by using Ultimate Moves"
+    (re.compile(r"skill immunit", re.I),
+     lambda m, t: Mecanica("inmunidad_habilidades", ("ulti",) if re.search(r"removed by using ultimate", t, re.I) else ())),
+    # Indura fase 3: la barra de la ulti se bloquea al empezar y cada vez que el jefe usa la suya (solo se apunta)
+    (re.compile(r"ultimate move gauges? (?:are|is) locked", re.I), lambda m, t: Mecanica("ulti_bloqueada", (), "barra bloqueada")),
+    # Indura fase 1: Karma a todos cada turno; se quita al recibir "Retribution" (no depende de las cartas)
+    (re.compile(r"\bkarma\b", re.I), lambda m, t: Mecanica("karma", (), "se quita al recibir su ataque")),
+    # Indura fase 2: el jefe suma un Tier cada turno y "Vicious Stomp" pega mas: hay que acabar rapido
+    (re.compile(r"applies a tier on itself", re.I), lambda m, t: Mecanica("niveles_jefe", (), "pega mas cada turno")),
+    # Basic Info: "Recommended Skills: Stun / Petrify / Freeze" -> las cartas que aturden valen mas
+    (re.compile(r"recommended skills?\W+.*\b(stun|petrify|freeze)", re.I), lambda m, t: Mecanica("recomienda_aturdir", ("aturdir",))),
+    # Basic Info: "Advantageous Races: Goddess" -> el jefe pega mas a esa raza (lo mira quien arma el equipo)
+    (re.compile(r"advantageous races?\W+(\w+)", re.I), lambda m, t: Mecanica("fuerte_contra_raza", (), m.group(1).lower())),
 ]
 
 

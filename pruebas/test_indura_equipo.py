@@ -116,6 +116,8 @@ class UltimaFaseUnObjetivo(unittest.TestCase):
         m._mirar_fase(None)
         m._mirar_fase(None)
         self.assertEqual(m.jugador.fase, 3)
+        self.assertIn("inmunidad_habilidades", {x.tipo for x in m.jugador.mecanicas},
+                      "Inteligente sabe lo que pide el jefe en la fase 3 (la ulti quita la inmunidad)")
         mano = [cartas.Carta(0, (0, 0, 1, 1), None, cartas.TipoCarta.NORMAL, cartas.Rango.ORO)]
         m._apuntar(mano, 0)
         self.assertEqual(m.decision_pendiente["fase"], 3, "el diario apunta la fase de cada jugada")
