@@ -108,6 +108,24 @@ class UltimaFaseUnObjetivo(unittest.TestCase):
             vistas.append(m.fase_pelea)
         self.assertEqual(vistas, [1, 2, 2, 3, 3], "no vuelve atras ni se pierde con una lectura vacia")
 
+    def test_inteligente_sabe_la_fase(self):
+        # 2026-12-03: Inteligente creia toda la pelea en la fase 1 (no aprendia nada distinto para la 3)
+        m = self._modo([2, 3])
+        m._empezar_pelea()
+        self.assertEqual(m.jugador.fase, 1)
+        m._mirar_fase(None)
+        m._mirar_fase(None)
+        self.assertEqual(m.jugador.fase, 3)
+        mano = [cartas.Carta(0, (0, 0, 1, 1), None, cartas.TipoCarta.NORMAL, cartas.Rango.ORO)]
+        m._apuntar(mano, 0)
+        self.assertEqual(m.decision_pendiente["fase"], 3, "el diario apunta la fase de cada jugada")
+        with mock.patch.object(m.diario, "terminar") as terminar:
+            m._cerrar_diario("victoria")
+        terminar.assert_called_once_with("victoria", 3)
+        m.diario.pelea = None
+        m._empezar_pelea()
+        self.assertEqual(m.jugador.fase, 1, "la pelea siguiente empieza en la 1")
+
     def test_un_salto_necesita_dos_lecturas_iguales(self):
         m = self._modo([3, 1, 3, 3])
         vistas = []

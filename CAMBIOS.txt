@@ -29,6 +29,10 @@ Etapas previstas:
 
 CAMBIOS
 -------
+0.49.3-alpha
+  - Indura con "Inteligente": sabe en que fase va (lee "Phase N" como "Mis cartas") y juega y aprende por fase; antes
+    creia toda la pelea en la fase 1. El diario apunta la fase de cada jugada y en cual se gano o perdio.
+
 0.49.2-alpha
   - Indura (Enviar solicitud): la cuenta que invita pulsa "Preparation Complete" mientras siga el boton en pantalla
     (cada 6 s), no solo una vez. Si el toque no entraba, la sala se quedaba parada con la otra cuenta lista.
