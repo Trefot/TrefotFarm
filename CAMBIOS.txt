@@ -29,6 +29,14 @@ Etapas previstas:
 
 CAMBIOS
 -------
+0.51.1-alpha
+  - Indura con "Inteligente": ya sabe lo que hace el jefe en cada fase (Enemy Info del juego, capturas del usuario;
+    igual en Extreme, Hell y Chaos). En la fase 3 las ultis valen el doble (quitan la inmunidad a las habilidades) y en
+    todas valen un poco mas las cartas que aturden, petrifican o congelan (las que recomienda el juego). El Karma
+    (fase 1), los Tier (fase 2) y que pega mas a las Diosas quedan apuntados.
+  - Al cambiar los datos de los jefes, lo que "aprender solo" llevaba se empieza de nuevo (como con cada cambio de
+    datos).
+
 0.51.0-alpha
   - Ajustes -> Administrador -> "Probar una rama": el PC del administrador puede seguir la rama de un PR para
     probarlo antes de aprobarlo (Buscar, elegir, Probar: se instala como una actualizacion). Los demas siguen en

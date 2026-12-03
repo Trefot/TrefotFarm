@@ -40,6 +40,33 @@ class Jefes(unittest.TestCase):
         self.assertEqual(D.mecanicas_de("no_existe", 1), [])
 
 
+class Indura(unittest.TestCase):
+    """Enemy Info de Indura of Retribution (capturas del usuario, 2026-12-03): igual en Extreme, Hell y Chaos."""
+
+    def test_mecanicas_por_fase(self):
+        for nivel in ("extreme", "hell", "chaos"):
+            tipos = {f: {m.tipo for m in D.mecanicas_de(f"indura_{nivel}", f)} for f in (1, 2, 3)}
+            self.assertIn("karma", tipos[1])
+            self.assertIn("niveles_jefe", tipos[2])
+            self.assertIn("inmunidad_habilidades", tipos[3])
+            for f in (1, 2, 3):
+                self.assertIn("recomienda_aturdir", tipos[f], "Basic Info vale en todas las fases")
+        self.assertEqual(D.mecanicas_de("indura_normal", 1), [], "un nivel sin datos no inventa nada")
+
+    def test_fase_3_la_ulti_quita_la_inmunidad(self):
+        nuevos, razones = ajustar(D.mecanicas_de("indura_chaos", 3))
+        self.assertAlmostEqual(nuevos["a.ulti"], D.PESOS["ulti_contra"])
+        self.assertEqual(nuevos["a.golpe"], 1.0)
+        self.assertIn("la ulti vence una mecánica", razones["a.ulti"])
+
+    def test_aturdir_vale_mas(self):
+        efectos = {"a.aturde": [Efecto("aturdir"), Efecto("dano", 100.0, "uno")], "a.golpe": [Efecto("dano", 200.0, "uno")]}
+        nuevos, _ = D.ajustar({"a.aturde": 1.0, "a.golpe": 1.0}, D.mecanicas_de("indura_chaos", 1),
+                              lambda n: efectos[n], lambda n: "rojo")
+        self.assertAlmostEqual(nuevos["a.aturde"], D.PESOS["aturde"])
+        self.assertEqual(nuevos["a.golpe"], 1.0, "el Karma y la raza no cambian el valor de las cartas")
+
+
 class Ajustes(unittest.TestCase):
     def test_sin_mecanicas_no_cambia_nada(self):
         nuevos, razones = ajustar([])

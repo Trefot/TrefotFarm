@@ -11,6 +11,8 @@ lumen/ia/efectos.py) y por lo que hace cada carta (su texto, de la captura de he
 - "Mismo atributo" (reduccion de dano, proteccion): las del color que ya se esta jugando x1.5, el resto x0.7.
 - Inmortalidad que cae con golpes: las cartas de varios golpes x1.5.
 - Bonus por orbes llenos (critico del ciervo F3): las ultis x0.6 (mejor tener los orbes llenos).
+- Inmunidad a las habilidades que cae con la ulti (Indura fase 3): las ultis x2.
+- "Recommended Skills: Stun / Petrify / Freeze" (Indura): las cartas que aturden, petrifican o congelan x1.3.
 
 Cada ajuste deja su motivo (``razones``) para el diario de peleas (pieza 5). Los pesos son el punto de
 partida: la pieza 6 (aprender solo) los ajustara con los resultados.
@@ -37,6 +39,7 @@ PESOS = {
     "otro_color": 0.7,
     "varios_golpes": 1.5,
     "guardar_orbes": 0.6,
+    "aturde": 1.3,
 }
 
 
@@ -184,6 +187,8 @@ def ajustar(valores: dict[str, float], mecanicas: list[Mecanica], efectos_de: Ca
             aplicar("varios_golpes", "varios golpes contra la inmortalidad")
         if "cargar_ulti" in contras and ulti:
             aplicar("guardar_orbes", "orbes llenos dan crítico")
+        if "aturdir" in contras and "aturdir" in hace:
+            aplicar("aturde", "el jefe recomienda aturdir")
         nuevos[nombre] = valor * factor
         if motivos:
             razones[nombre] = motivos
