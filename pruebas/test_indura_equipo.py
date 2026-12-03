@@ -67,11 +67,20 @@ class UltimaFaseUnObjetivo(unittest.TestCase):
     def test_la_estrategia_trae_la_fase_3(self):
         e = M.estrategias.cargar("indura")[0]
         fase3 = e.prioridad_de(3)
-        self.assertIs(e.prioridad_de(1), e.prioridad)
+        self.assertIs(e.prioridad_de(2), e.prioridad)
         self.assertTrue(all(c.endswith(".ulti") for c in fase3[:4]))
         self.assertEqual(fase3[4:6], ["sh_kusakabe_azul.skill_1", "roxy_of_madness_azul.skill_1"])
         self.assertLess(fase3.index("roxy_of_madness_azul.skill_1"), fase3.index("cleaner_enjin_claro.skill_2"))
         self.assertEqual(sorted(fase3), sorted(e.prioridad), "las mismas cartas, en otro orden")
+
+    def test_la_estrategia_trae_la_fase_1(self):
+        # 2026-12-03: empezar con el area de Enjin, el area de Sho y el de un objetivo de Sho
+        e = M.estrategias.cargar("indura")[0]
+        fase1 = e.prioridad_de(1)
+        self.assertEqual(fase1[:3], ["cleaner_enjin_claro.skill_2", "sh_kusakabe_azul.skill_2",
+                                     "sh_kusakabe_azul.skill_1"])
+        self.assertEqual(sorted(fase1), sorted(e.prioridad), "las mismas cartas, en otro orden")
+        self.assertEqual(e.prioridad_de(2), e.prioridad, "la fase 2 sigue con la de siempre")
 
     def test_elige_el_de_un_objetivo_en_la_fase_3(self):
         from lumen.cartas import Carta, Rango, TipoCarta
