@@ -300,6 +300,10 @@ class VentanaPrincipal(QMainWindow):
         else:
             texto = f"v{version} · al día" if est else f"v{version}"
             ayuda = "Clic para buscar actualizaciones."
+        rama = actualizador._rama_aplicada()
+        if rama != actualizador.RAMA:  # el administrador esta probando un PR (Ajustes)
+            texto, aviso = f"{texto} · probando {rama.removeprefix(actualizador.PREFIJO_PRUEBAS)}", True
+            ayuda += f"\nEstás probando la rama {rama}. Para volver: Ajustes → Administrador → Volver a master."
         self.barra_update.setText(texto)
         self.barra_update.setToolTip(ayuda)
         self.barra_update.setStyleSheet(f"color: {tema.AVISO if aviso else tema.TENUE}; border: none;"
@@ -455,6 +459,8 @@ class VentanaPrincipal(QMainWindow):
     def _resultado_revision(self, estado):
         self.revisando = False
         self.estado_update = estado
+        if estado.aviso:  # p. ej. el PR que se probaba ya esta aprobado: vuelta a master
+            self.farmear.escribir(estado.aviso, "aviso")
         self._refrescar_actualizaciones()
         self.refrescar_insignias()
         self._barra()

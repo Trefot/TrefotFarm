@@ -21,7 +21,8 @@ from pathlib import Path
 from lumen.archivos import escribir_texto
 from lumen.rutas import LOGS, RAIZ
 
-RAMA = "master"
+RAMA = "master"  # la de todos (y a la que publica el administrador, lumen/publicar.py)
+PREFIJO_PRUEBAS = "claude/"  # las ramas de los PR, que el administrador puede probar antes de aprobarlos
 _SIN_VENTANA = getattr(subprocess, "CREATE_NO_WINDOW", 0)
 
 
@@ -38,6 +39,8 @@ class Estado:
     cambios: list[str] = field(default_factory=list)  # mensajes de los commits nuevos
     error: str = ""  # sin internet, sin permiso...
     revisado: float = 0.0
+    rama: str = RAMA  # la que sigue este PC
+    aviso: str = ""  # p. ej. "la rama de pruebas ya esta en master: vuelvo a master"
 
 
 def _git(*args: str, timeout: float = 60, exacto: bool = False) -> str:
@@ -81,6 +84,74 @@ def configurar_remoto(url: str) -> None:
         _git("remote", "add", "origin", url)
 
 
+# ------------------------------------------------------------------ probar una rama (solo administrador)
+def _valida(rama: str) -> bool:
+    return bool(re.fullmatch(r"[A-Za-z0-9._][A-Za-z0-9._/-]*", rama or "")) and ".." not in rama
+
+
+def rama() -> str:
+    """La rama que sigue este PC: la de pruebas que eligio el administrador en Ajustes, o master."""
+    from lumen import config
+
+    elegida = str(config.obtener("rama_pruebas") or "").strip()
+    return elegida if elegida.startswith(PREFIJO_PRUEBAS) and _valida(elegida) else RAMA
+
+
+def _rama_aplicada() -> str:
+    from lumen import config
+
+    return str(config.obtener("rama_aplicada") or RAMA)
+
+
+def probar_rama(nombre: str) -> None:
+    """Desde la proxima revision, este PC sigue esa rama (la actualizacion la instala como cualquier otra)."""
+    from lumen import config
+
+    if not (nombre.startswith(PREFIJO_PRUEBAS) and _valida(nombre)):
+        raise ErrorActualizacion(f"No es una rama de pruebas: {nombre}")
+    config.guardar({"rama_pruebas": nombre})
+
+
+def volver_a_master() -> None:
+    from lumen import config
+
+    config.guardar({"rama_pruebas": ""})
+
+
+def ramas_de_prueba() -> list[str]:
+    """Las ramas de los PR (claude/...) que hay en GitHub."""
+    salida = _git("ls-remote", "--heads", "origin", f"refs/heads/{PREFIJO_PRUEBAS}*", timeout=30)
+    ramas = [linea.split("refs/heads/", 1)[1] for linea in salida.splitlines() if "refs/heads/" in linea]
+    return sorted(r for r in ramas if _valida(r))
+
+
+def _bajar(nombre: str, timeout: float = 45) -> None:
+    """Baja una rama a origin/<rama> (con su refspec: algunas copias solo siguen master)."""
+    _git("fetch", "--quiet", "origin", f"+refs/heads/{nombre}:refs/remotes/origin/{nombre}", timeout=timeout)
+
+
+def _elegir_rama(estado: Estado) -> str:
+    """La rama a seguir. Si la de pruebas ya no existe (PR aprobado y rama borrada) o ya esta dentro de master
+    (PR aprobado), se vuelve a master sola: si no, este PC se quedaria fuera de las actualizaciones de todos."""
+    elegida = rama()
+    if elegida == RAMA:
+        return RAMA
+    try:
+        _bajar(elegida)
+    except ErrorActualizacion:
+        volver_a_master()
+        estado.aviso = f"La rama de pruebas {elegida} ya no está en GitHub: vuelvo a master."
+        return RAMA
+    _bajar(RAMA)
+    try:
+        _git("merge-base", "--is-ancestor", f"origin/{elegida}", f"origin/{RAMA}")
+    except ErrorActualizacion:
+        return elegida  # aun no esta en master: se sigue probando
+    volver_a_master()
+    estado.aviso = f"La rama de pruebas {elegida} ya está aprobada en master: vuelvo a master."
+    return RAMA
+
+
 def revisar() -> Estado:
     estado = Estado(version_local=version_local(), revisado=time.time())
     if not (RAIZ / ".git").exists() or not url_remota():
@@ -88,12 +159,16 @@ def revisar() -> Estado:
         return estado
     estado.configurado = True
     try:
-        _git("fetch", "--quiet", "origin", RAMA, timeout=45)
-        nuevos = _git("rev-list", "--count", f"HEAD..origin/{RAMA}")
-        estado.hay_update = int(nuevos or 0) > 0
+        estado.rama = seguida = _elegir_rama(estado)
+        _bajar(seguida)
+        nuevos = _git("rev-list", "--count", f"HEAD..origin/{seguida}")
+        # Al cambiar de rama (probar una o volver a master) tambien hay que instalar aunque no haya commits nuevos:
+        # volver de una rama de pruebas a master es ir "hacia atras".
+        cambio = seguida != _rama_aplicada() and _git("rev-parse", "HEAD") != _git("rev-parse", f"origin/{seguida}")
+        estado.hay_update = int(nuevos or 0) > 0 or cambio
         if estado.hay_update:
-            estado.version_remota = _version_de(_git("show", f"origin/{RAMA}:lumen/__init__.py"))
-            estado.cambios = _git("log", "--format=%s", f"HEAD..origin/{RAMA}").splitlines()
+            estado.version_remota = _version_de(_git("show", f"origin/{seguida}:lumen/__init__.py"))
+            estado.cambios = _git("log", "--format=%s", f"HEAD..origin/{seguida}").splitlines()
         else:
             estado.version_remota = estado.version_local
     except ErrorActualizacion as e:
@@ -148,9 +223,10 @@ def actualizar(al_progreso=lambda texto: None) -> str:
 
 def _actualizar(al_progreso) -> str:
     al_progreso("Descargando...")
-    _git("fetch", "--quiet", "origin", RAMA, timeout=120)
+    seguida = rama()
+    _bajar(seguida, timeout=120)
     anterior = _git("rev-parse", "HEAD")
-    destino = _git("rev-parse", f"origin/{RAMA}")  # una sola revision durante toda la operacion
+    destino = _git("rev-parse", f"origin/{seguida}")  # una sola revision durante toda la operacion
     version = _git("show", f"{destino}:lumen/__init__.py")
     if _version_de(version) == "?":
         raise ErrorActualizacion("La version descargada no tiene una version valida.")
@@ -188,6 +264,11 @@ def _actualizar(al_progreso) -> str:
                 al_progreso("Instalando dependencias nuevas...")
                 _pip("install", "--no-index", "--find-links", str(paquetes), "-r", "requirements.txt")
             resumen = f"Actualizado a la version {version_local()}."
+            if seguida != _rama_aplicada():
+                from lumen import config
+
+                config.guardar({"rama_aplicada": seguida})
+                resumen += f" Rama: {seguida}."
         except Exception as error:
             problemas = []
             try:

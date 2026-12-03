@@ -173,6 +173,24 @@ class PaginaAjustes(Pagina):
         # Imagenes propias en vez de las ajenas (lumen/propias.py): se recortan solas al farmear
         self.nota_propias = nota("")
         f.addRow("Imágenes propias", self.nota_propias)
+        # Probar un PR antes de aprobarlo: este PC sigue su rama; los demas siguen en master
+        fila_rama = QHBoxLayout()
+        self.combo_ramas = QComboBox()
+        self.combo_ramas.setMinimumWidth(220)
+        fila_rama.addWidget(self.combo_ramas, 1)
+        self.b_buscar_ramas = QPushButton(" Buscar", objectName="chico")
+        self.b_buscar_ramas.setIcon(iconos.icono("actualizar", tema.TEXTO))
+        self.b_buscar_ramas.clicked.connect(self._buscar_ramas)
+        fila_rama.addWidget(self.b_buscar_ramas)
+        self.b_probar_rama = QPushButton(" Probar", objectName="chico")
+        self.b_probar_rama.clicked.connect(self._probar_rama)
+        fila_rama.addWidget(self.b_probar_rama)
+        self.b_volver_master = QPushButton(" Volver a master", objectName="chico")
+        self.b_volver_master.clicked.connect(self._volver_master)
+        fila_rama.addWidget(self.b_volver_master)
+        f.addRow("Probar una rama", fila_rama)
+        self.nota_rama = nota("")
+        f.addRow("", self.nota_rama)
         c.addWidget(self.caja_repo)
         self.modo_admin.toggled.connect(lambda _: self._pintar_admin())
         self._pintar_admin()
@@ -196,6 +214,69 @@ class PaginaAjustes(Pagina):
         self.actualizaciones.refrescar()
         self.pintar_heroes()
         self.pintar_propias()
+        self.pintar_rama()
+
+    # ------------------------------------------------------------------ probar una rama
+    def pintar_rama(self):
+        seguida, aplicada = actualizador.rama(), actualizador._rama_aplicada()
+        if seguida != actualizador.RAMA and seguida != aplicada:
+            texto = f"Elegida {seguida}: instala la actualización para probarla."
+        elif aplicada != actualizador.RAMA and seguida == actualizador.RAMA:
+            texto = "Volviendo a master: instala la actualización."
+        elif aplicada != actualizador.RAMA:
+            texto = (f"Estás probando {aplicada}. Cuando apruebes el PR, Lumen vuelve solo a master; tus amigos "
+                     "siguen en master todo el tiempo.")
+        else:
+            texto = ("Para probar un PR antes de aprobarlo: Buscar, elige su rama y Probar. Solo cambia este PC; "
+                     "los demás siguen en master.")
+        self.nota_rama.setText(texto)
+        self.b_volver_master.setEnabled(aplicada != actualizador.RAMA or seguida != actualizador.RAMA)
+        self.b_probar_rama.setEnabled(self.combo_ramas.count() > 0)
+
+    def _buscar_ramas(self):
+        from PyQt5.QtCore import Qt
+        from PyQt5.QtWidgets import QApplication
+
+        QApplication.setOverrideCursor(Qt.WaitCursor)
+        try:
+            ramas = actualizador.ramas_de_prueba()
+        except actualizador.ErrorActualizacion as e:
+            QMessageBox.warning(self, "Probar una rama", f"No pude ver las ramas de GitHub: {e}")
+            return
+        finally:
+            QApplication.restoreOverrideCursor()
+        self.combo_ramas.clear()
+        for r in ramas:
+            self.combo_ramas.addItem(r.removeprefix(actualizador.PREFIJO_PRUEBAS), r)
+        actual = self.combo_ramas.findData(actualizador._rama_aplicada())
+        if actual >= 0:
+            self.combo_ramas.setCurrentIndex(actual)
+        self.pintar_rama()
+        if not ramas:
+            self.nota_rama.setText("No hay ramas de PR abiertas en GitHub.")
+
+    def _probar_rama(self):
+        nombre = self.combo_ramas.currentData()
+        if not nombre:
+            return
+        if self.app.puente.corriendo:
+            QMessageBox.information(self, "Probar una rama", "Detén el bot antes de cambiar de rama.")
+            return
+        try:
+            actualizador.probar_rama(nombre)
+        except actualizador.ErrorActualizacion as e:
+            QMessageBox.warning(self, "Probar una rama", str(e))
+            return
+        self.pintar_rama()
+        self.app.buscar_updates(manual=True)  # sale como una actualizacion: se instala y se reinicia
+
+    def _volver_master(self):
+        if self.app.puente.corriendo:
+            QMessageBox.information(self, "Probar una rama", "Detén el bot antes de cambiar de rama.")
+            return
+        actualizador.volver_a_master()
+        self.pintar_rama()
+        self.app.buscar_updates(manual=True)
 
     def pintar_propias(self):
         from lumen import propias
