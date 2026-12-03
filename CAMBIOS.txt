@@ -29,6 +29,14 @@ Etapas previstas:
 
 CAMBIOS
 -------
+0.52.0-alpha
+  - Nuevo modo: Surtr, Floor 1-3 ("Surtr and the Primordial Flame"). El bot llega solo a su sala: lo encuentra al
+    final del carrusel de bestias (por su imagen y por su nombre), reconoce su lista de pisos ("Hall of Genesis
+    Floor N") y entra en cada piso. Pelea como las demas bestias; con "Inteligente" usa lo que hace Surtr en cada
+    fase.
+  - Surtr no tiene pantalla de carga: tras pulsar Start, ver la pelea (el boton de pausa) ya cuenta como pelea. Antes
+    el bot se quedaba "Revisando el equipo" con la pelea en marcha (primera prueba en vivo).
+
 0.51.2-alpha
   - Botin: las cartas ya tienen nombre y cuentan. En la victoria el juego no ensena la carta sino su reverso, que solo
     dice la rareza (gris R, morado SSR, rojo UR): eran los "Sin nombre (46/47/48)". Ahora se mira que carta de esa

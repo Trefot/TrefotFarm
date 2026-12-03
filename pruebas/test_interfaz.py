@@ -373,7 +373,7 @@ class Interfaz(unittest.TestCase):
             f._terminado()
 
         tareas = farmear.tareas_de_prueba()
-        self.assertEqual(len(tareas), 15)  # 4 bestias F1-3 (Ratatoskr cerrado), perros, pajaro y ciervo F4, 6 demonios y 2 de Fuerte Solgres
+        self.assertEqual(len(tareas), 16)  # 5 bestias F1-3 (Ratatoskr cerrado; Surtr desde la 0.52.0), perros, pajaro y ciervo F4, 6 demonios y 2 de Fuerte Solgres
         self.assertTrue(all(t["victorias"] == 1 for t in tareas))
         ids = [t["modo"] for t in tareas]
         guion.update({ids[1]: "error", ids[2]: "no_arranca", ids[3]: "sin_victoria"})
@@ -391,10 +391,10 @@ class Interfaz(unittest.TestCase):
         self.assertIsNone(f.plan_paso)
         self.assertFalse(f.plan_prueba)
         resultados = [r["resultado"] for r in f.plan_resultados]
-        self.assertEqual(resultados, ["ok", "fallo", "no_empezo", "sin_victoria"] + ["ok"] * 11)
+        self.assertEqual(resultados, ["ok", "fallo", "no_empezo", "sin_victoria"] + ["ok"] * (len(ids) - 4))
         self.assertIn("no empezó: Juego cerrado", f.plan_resultados[2]["motivo"])
         texto = informes[0]
-        self.assertIn("Resultado: 12 de 15 bien", texto)
+        self.assertIn(f"Resultado: {len(ids) - 3} de {len(ids)} bien", texto)
         self.assertIn("✗", texto)
         self.assertIn("KeyError", texto)
         self.assertIn(texto, enviados, "el informe tambien va al movil")

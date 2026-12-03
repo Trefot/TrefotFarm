@@ -463,7 +463,10 @@ class PerrosPiso4(Modo):
                 self._aceptar_aviso(p, o)
         elif getattr(self, "toques_start", 0) >= 3:
             self._aceptar_aviso(p, o)
-        if juego.carga_bestias.esta(p) or juego.carga_taberna.esta(p):
+        # Surtr no tiene pantalla de carga: de Start pasa directo a la pelea y el bot se quedaba "revisando el equipo"
+        # con la pelea en marcha (prueba del usuario, 2026-12-03). Tras pulsar Start, el boton de pausa = ya pelea.
+        ya_pelea = getattr(self, "toques_start", 0) > 0 and juego.pausa.esta(p, 0.8) and not juego.empezar.esta(p)
+        if juego.carga_bestias.esta(p) or juego.carga_taberna.esta(p) or ya_pelea:
             self.toques_start = 0
             self._nueva_pelea()
             self.diario.terminar("abandonada")  # la anterior acabo sin verse el final

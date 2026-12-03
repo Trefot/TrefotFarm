@@ -47,7 +47,7 @@ class EstrategiaSimple(unittest.TestCase):
 class Catalogo(unittest.TestCase):
     def test_modos_listos(self):
         listos = {d.id for c in CATALOGO for d in c.destinos if d.id in MODOS}
-        self.assertEqual(listos, {"perros_pisos1a3", "pajaro_pisos1a3", "ciervo_pisos1a3", "serpiente_pisos1a3",
+        self.assertEqual(listos, {"perros_pisos1a3", "pajaro_pisos1a3", "ciervo_pisos1a3", "serpiente_pisos1a3", "surtr_pisos1a3",
                                   "perros_piso4", "pajaro_piso4", "ciervo_piso4", "demonio_rojo", "demonio_gris", "howlex",
                                   "bellmoth", "demonio_original", "indura", "oro", "monedas_sa"})
 
@@ -670,6 +670,7 @@ class AvisoTrasStart(unittest.TestCase):
                 mock.patch.object(juego, "pocion_stamina", PlantillaFalsa("pocion")), \
                 mock.patch.object(juego, "carga_bestias", PlantillaFalsa("carga")), \
                 mock.patch.object(juego, "carga_taberna", PlantillaFalsa("carga_t")), \
+                mock.patch.object(juego, "pausa", PlantillaFalsa("pausa")), \
                 mock.patch.object(juego, "ok", PlantillaFalsa("ok")), \
                 mock.patch.object(m, "clic_si", lambda pl, p, o, **k: pl.esta(p)), \
                 mock.patch.object(m, "_aceptar_aviso", lambda p, o: aceptados.append(1)):
