@@ -69,7 +69,7 @@ NOMBRES_PERFIL = {"edad": "Edad", "altura": "Altura", "peso": "Peso", "cumpleano
 
 class DialogoFicha(QDialog):
     """Todo lo que se sabe de un heroe, para leerlo: sus cartas con lo que hacen en cada rango, la ulti, la pasiva
-    unica, el talento, la reliquia y su perfil (datos de 7dshub.com). Lo pidio el usuario (2026-11-09)."""
+    unica, el talento, la gracia, el mandamiento, la unidad, sus reliquias y su perfil (datos de 7dshub.com). Lo pidio el usuario (2026-11-09)."""
 
     def __init__(self, pj: P.Personaje, padre=None):
         super().__init__(padre)
@@ -118,7 +118,9 @@ class DialogoFicha(QDialog):
                 cuerpo = f"<p>{texto_juego(info.get('texto', ''))}</p>"
             fila.addWidget(self._texto(f"<b>{titulo}: {html.escape(info['nombre'])}</b>{cuerpo}"), 1)
             capa.addLayout(fila)
-        for clave_, titulo in (("pasiva", "Pasiva única"), ("talento", "Talento"), ("reliquia", "Reliquia sagrada")):
+        for clave_, titulo in (("pasiva", "Pasiva única"), ("talento", "Talento"), ("gracia", "Gracia"),
+                               ("mandamiento", "Mandamiento"), ("unidad", "Unidad"), ("reliquia", "Reliquia sagrada"),
+                               ("reliquia_2", "Segunda reliquia sagrada")):
             info = datos.get(clave_)
             if info and (info.get("nombre") or info.get("texto")):
                 capa.addWidget(self._texto(f"<b>{titulo}: {html.escape(info.get('nombre', ''))}</b>"
@@ -187,7 +189,7 @@ class TarjetaPersonaje(QFrame):
         # retrato). El clic en el resto de la tarjeta sigue siendo "lo tengo / no lo tengo".
         self.info = QPushButton(" Ver ficha", objectName="chip")
         self.info.setIcon(iconos.icono("mdi6.card-account-details-outline", tema.ACENTO))
-        self.info.setToolTip("Sus cartas, pasiva, talento, reliquia...")
+        self.info.setToolTip("Sus cartas, pasiva, talento, gracia, reliquias...")
         self.info.setCursor(Qt.PointingHandCursor)
         self.info.clicked.connect(self.abrir_ficha)
         capa.addWidget(self.info, 0, Qt.AlignHCenter)

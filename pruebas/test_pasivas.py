@@ -43,3 +43,43 @@ class Reliquias(unittest.TestCase):
 
     def test_se_suma_a_la_pasiva(self):
         self.assertEqual(PA.factor("king_the_fairy_king_azul.skill_1", "rata_f1", lambda n: False), 1.8)
+
+
+class FichaCompleta(unittest.TestCase):
+    """2026-12-03: de 7dshub tambien la 2.a reliquia (Freyja y Ellatte), la gracia, el mandamiento y la unidad."""
+
+    def test_heroes_nuevos_los_lee(self):
+        from lumen import heroes_nuevos as HN
+        reliquia = lambda n: {"name": n, "passive": {"explain": f"Texto de {n}"}}  # noqa: E731
+        f = HN.ficha({"crafts": [reliquia("Hati's Afterimage"), reliquia("Avatar of Skoll")],
+                      "grace": {"name": "Grace of [b]Sunshine[/b]", "explain": "Gracia"},
+                      "taboo": {"name": "Commandment of [b]Truth[/b]", "explain": "Mandamiento"},
+                      "solidarity": {"name": "Unity of Madness", "explain": "Unidad"}})
+        self.assertEqual(f["reliquia"]["nombre"], "Hati's Afterimage")
+        self.assertEqual(f["reliquia_2"]["nombre"], "Avatar of Skoll")
+        self.assertEqual(f["gracia"], {"nombre": "Grace of Sunshine", "texto": "Gracia"})
+        self.assertEqual(f["mandamiento"]["nombre"], "Commandment of Truth")
+        self.assertEqual(f["unidad"]["texto"], "Unidad")
+        self.assertNotIn("reliquia_2", HN.ficha({"crafts": [reliquia("Una")]}))
+
+    def test_estan_en_las_fichas(self):
+        from lumen import personajes as P
+        self.assertEqual(P.ficha("goddess_of_beauty_freyja_azul")["reliquia_2"]["nombre"], "Avatar of Skoll")
+        self.assertIn("unidad", P.ficha("roxy_of_madness_azul"))
+
+    def test_la_gracia_y_la_segunda_reliquia_cuentan(self):
+        from unittest import mock
+        from lumen import personajes as P
+        ficha = {"pasiva": {"texto": ""}, "reliquia": {"texto": "Increases the hero's damage dealt by 20%."},
+                 "reliquia_2": {"texto": "Increases the hero's damage dealt by 50%."},
+                 "gracia": {"texto": "The hero's damage dealt with single-target attacks increases by 100%."},
+                 "mandamiento": {"texto": "Increases the hero's damage dealt by 300%."}}  # este no cuenta
+        for f in (PA.pasiva_de, PA.reliquia_de, PA.otros_de):
+            f.cache_clear()
+        try:
+            with mock.patch.object(P, "ficha", return_value=ficha):
+                self.assertAlmostEqual(PA.factor("heroe_prueba.skill_1", "pajaro_f1", lambda n: False), 1.2 * 1.5 * 2)
+                self.assertAlmostEqual(PA.factor("heroe_prueba.skill_2", "pajaro_f1", lambda n: True), 1.2 * 1.5)
+        finally:
+            for f in (PA.pasiva_de, PA.reliquia_de, PA.otros_de):
+                f.cache_clear()
