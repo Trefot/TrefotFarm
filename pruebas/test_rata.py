@@ -27,7 +27,7 @@ class Desventajas(unittest.TestCase):
             set(), "la definicion de Release las nombra pero no las pone")
 
     def test_la_que_la_mandaria_donde_ya_esta_no_se_usa(self):
-        d = R.decidir(1, 1, 1, {1, 2, 3}, mano(), 4, False)
+        d = R.decidir(1, 1, 1, {1, 2, 3}, mano(), 1, True)
         self.assertIn(2, d.bloquear, "Poison la manda al 1, donde ya esta")
         self.assertNotIn(0, d.bloquear)
 
@@ -37,6 +37,50 @@ class Piso1(unittest.TestCase):
         d = R.decidir(1, 1, 1, {1, 2, 3}, mano(), 1, True)
         self.assertEqual(d.objetivo, "rata")
         self.assertEqual(d.forzar, {0, 1}, "Bleed o Shock: que no quede en el 1")
+
+    def test_la_desventaja_va_la_ultima(self):
+        """2026-12-03: las cartas se ejecutan al final del turno; tras la desventaja la rata salta y lo que iba detras
+        caia en el tronco. Mientras haya ataques, las desventajas esperan a la ultima casilla."""
+        d = R.decidir(1, 1, 1, {1, 2, 3}, mano(), 4, False)
+        self.assertTrue({0, 1, 2} <= d.bloquear)
+        self.assertFalse(d.forzar)
+
+    def test_sin_ataques_puede_usar_la_desventaja_antes(self):
+        solo = [C(0, {"bleed"}), C(1, {"shock"})]
+        d = R.decidir(1, 1, 1, {1, 2, 3}, solo, 3, False)
+        self.assertNotIn(0, d.bloquear)
+
+    def test_una_sola_desventaja_por_turno(self):
+        d = R.decidir(1, 1, 1, {1, 2, 3}, mano(), 1, True, {"bleed"})
+        self.assertTrue({0, 1, 2} <= d.bloquear)
+        self.assertFalse(d.forzar, "ya salto: no forzar otra")
+
+    def test_si_solo_quedan_desventajas_las_tira_igual(self):
+        """En vivo (2026-12-03) gasto 3 acciones moviendo cartas: el usuario prefiere tirarlas aunque peguen al tronco."""
+        cartas = [C(0, {"bleed"}), C(1, {"shock"}), C(2, {"poison"})]
+        d = R.decidir(1, 1, 1, {1, 2, 3}, cartas, 3, False, {"bleed"})
+        self.assertFalse({0, 1} & d.bloquear)
+        self.assertNotIn(2, d.bloquear, "aunque la mande donde ya esta: el juego la mostraba jugable (2026-12-03)")
+
+
+class TroncoRoto(unittest.TestCase):
+    """El usuario (2026-12-03): si el tronco de destino esta roto no hay donde ir, y la desventaja ya no la mueve."""
+
+    def test_floor2_sin_troncos_a_los_lados_las_desventajas_limpian_la_mano(self):
+        d = R.decidir(2, 2, 1, {1}, mano(), 4, False)
+        self.assertNotIn(0, d.bloquear, "Bleed manda al 3, roto")
+        self.assertNotIn(1, d.bloquear, "Shock manda al 2, roto")
+        self.assertEqual(d.objetivo, "rata")
+
+    def test_floor2_con_un_lado_vivo_solo_guarda_la_que_va_alli(self):
+        d = R.decidir(2, 1, 1, {1, 2}, mano(), 4, False)
+        self.assertIn(1, d.bloquear, "Shock la mandaria al 2, que sigue en pie")
+        self.assertNotIn(0, d.bloquear, "Bleed va al 3, roto")
+
+    def test_floor1_la_que_no_la_mueve_no_espera_a_la_ultima(self):
+        d = R.decidir(1, 1, 1, {1, 2}, mano(), 4, False)
+        self.assertNotIn(0, d.bloquear, "Bleed al 3 roto: es como un ataque")
+        self.assertIn(1, d.bloquear, "Shock al 2: la moveria, a la ultima casilla")
 
 
 class Piso2(unittest.TestCase):
@@ -61,6 +105,70 @@ class Piso3(unittest.TestCase):
         d = R.decidir(3, 1, 1, {1, 2, 3}, cartas, 4, False)
         self.assertTrue({0, 2, 5} <= d.bloquear, "guardar desventajas; la ulti la moveria al azar")
         self.assertEqual(d.objetivo, 2)
+
+    def test_sin_nada_que_jugar_tira_las_desventajas_repetidas(self):
+        """En vivo (2026-12-03): sin Shock, con ultis y area, perdio turnos enteros moviendo cartas."""
+        cartas = [C(0, {"bleed"}), C(1, {"bleed"}), C(2, {"poison"}), C(3, area=True), C(4, ulti=True)]
+        d = R.decidir(3, 1, 1, {1, 2, 3}, cartas, 4, False, golpes_area=2)  # el destino ya no aguanta mas area
+        self.assertNotIn(1, d.bloquear, "el Bleed repetido")
+        self.assertTrue({0, 2, 3, 4} <= d.bloquear, "una de cada se guarda; area y ulti, no")
+
+    def test_sin_repetidas_tira_las_que_tiene(self):
+        cartas = [C(0, {"bleed"}), C(2, {"poison"}), C(3, area=True), C(4, ulti=True)]
+        d = R.decidir(3, 1, 1, {1, 2, 3}, cartas, 4, False, golpes_area=2)
+        self.assertFalse({0, 2} & d.bloquear)
+        self.assertTrue({3, 4} <= d.bloquear)
+
+    def test_tras_el_trio_nada_de_area(self):
+        """En vivo (2026-12-03): tras el trio, un area rompio el tronco de destino."""
+        cartas = [C(3), C(4, area=True)]
+        d = R.decidir(3, 2, 1, {1, 2, 3}, cartas, 1, True, {"bleed", "shock", "poison"})
+        self.assertIn(4, d.bloquear)
+        self.assertNotIn(3, d.bloquear)
+
+    def test_area_mientras_el_tronco_de_destino_aguante(self):
+        """El usuario (2026-12-03): un tronco aguanta unas 3 cartas de area; se lanzan si se pueden lanzar."""
+        cartas = [C(3), C(4, area=True), R.CartaRata(6, area=True, peso=2)]
+        d = R.decidir(3, 1, 1, {1, 2, 3}, cartas, 4, False, golpes_area=0)
+        self.assertFalse({4, 6} & d.bloquear)
+        d = R.decidir(3, 1, 1, {1, 2, 3}, cartas, 4, False, golpes_area=1)
+        self.assertNotIn(4, d.bloquear, "1 + 1 = 2: aun aguanta")
+        self.assertIn(6, d.bloquear, "1 + 2 = 3 (oro): lo romperia")
+        d = R.decidir(3, 1, 1, {1, 2, 3}, cartas, 4, False, golpes_area=2)
+        self.assertTrue({4, 6} <= d.bloquear)
+
+    def test_si_solo_quedan_de_area_las_tira(self):
+        """En vivo (2026-12-03): con solo cartas de area y una ulti, movia cartas."""
+        cartas = [C(2, area=True), C(6, area=True), C(5, ulti=True, area=True)]
+        d = R.decidir(3, 1, 1, {1, 2, 3}, cartas, 3, False)
+        self.assertFalse({2, 6} & d.bloquear)
+        self.assertIn(5, d.bloquear, "la ulti la moveria al azar")
+
+    def test_la_desventaja_que_no_la_mueve_se_usa(self):
+        """El usuario (2026-12-03): uso las desventajas cuando no hay tronco donde moverla (guardando una de cada)."""
+        cartas = [C(0, {"bleed"}), C(1, {"bleed"}), C(2, {"poison"}), C(3)]
+        d = R.decidir(3, 2, 1, {1, 2}, cartas, 4, False)  # el 3 roto: Bleed ya no la mueve
+        self.assertNotIn(1, d.bloquear, "el Bleed de sobra")
+        self.assertIn(0, d.bloquear, "uno se guarda para el trio")
+
+    def test_sin_a_donde_moverse_ultis_libres(self):
+        cartas = [C(0, {"bleed"}), C(3), C(5, ulti=True)]
+        d = R.decidir(3, 2, 1, {1}, cartas, 4, False)
+        self.assertNotIn(5, d.bloquear)
+
+    def test_apuesta_con_una_ulti_de_un_objetivo(self):
+        """Sin desventajas y con solo 2 troncos (uno el de destino): una ulti que no sea de area, a la rata."""
+        cartas = [C(3), C(4, ulti=True, area=True), C(5, ulti=True)]
+        d = R.decidir(3, 2, 1, {1, 2}, cartas, 4, False)
+        self.assertEqual(d.forzar, {5})
+        self.assertIn(4, d.bloquear, "solo UNA ulti")
+        self.assertEqual(d.objetivo, "rata")
+
+    def test_con_desventajas_no_apuesta(self):
+        cartas = [C(0, {"shock"}), C(3), C(5, ulti=True)]
+        d = R.decidir(3, 2, 1, {1, 2}, cartas, 4, False)
+        self.assertFalse(d.forzar)
+        self.assertIn(5, d.bloquear)
 
     def test_ulti_de_ultimo_recurso_con_el_tronco_2_roto(self):
         cartas = [c for c in mano() if c.indice != 1]
@@ -162,9 +270,29 @@ class Piso2EnElJuego(unittest.TestCase):
         """Run del 2026-11-09: con la rata bajada, el area rompio el tronco 1 y quedo inmortal."""
         cartas = [C(0, {"bleed"}), C(3), C(4, area=True), C(5, ulti=True)]
         d = R.decidir(2, 2, None, {1}, cartas, 4, False)  # se ve la espiral del 1: no esta encima
-        self.assertTrue({0, 4, 5} <= d.bloquear)
+        self.assertTrue({4, 5} <= d.bloquear)
         self.assertNotIn(3, d.bloquear, "un ataque a un objetivo, a la rata, si")
+        self.assertNotIn(0, d.bloquear, "el 3 esta roto: el Bleed ya no la mueve (el usuario, 2026-12-03)")
         self.assertEqual(d.objetivo, "rata")
+
+    def test_fuera_y_sin_poison_bleed_y_shock_se_usan(self):
+        """En vivo (2026-12-03): fuera del centro y sin Poison perdia turnos enteros moviendo cartas."""
+        cartas = [C(0, {"bleed"}), C(1, {"shock"}), C(4, area=True), C(5, ulti=True)]
+        d = R.decidir(2, 2, 3, {1, 2, 3}, cartas, 4, False)
+        self.assertNotIn(1, d.bloquear, "Shock: del 3 al 2, sigue fuera")
+        self.assertTrue({4, 5} <= d.bloquear)
+
+    def test_fuera_sin_nada_mas_una_ulti_de_un_objetivo(self):
+        cartas = [C(4, area=True), C(5, ulti=True), C(6, ulti=True, area=True)]
+        d = R.decidir(2, 2, 3, {1, 2, 3}, cartas, 4, False)
+        self.assertNotIn(5, d.bloquear)
+        self.assertTrue({4, 6} <= d.bloquear)
+
+    def test_tras_el_poison_el_area_ya_no_rompe_el_centro(self):
+        """En vivo (2026-12-03): tras el Poison movia cartas; al ejecutarse ya estara encima del 1."""
+        cartas = [C(3), C(4, area=True)]
+        d = R.decidir(2, 1, 2, {1, 2, 3}, cartas, 3, False, {"poison"})
+        self.assertNotIn(4, d.bloquear)
 
     def test_encima_del_centro_y_troncos_rotos_mucho_dano(self):
         d = R.decidir(2, 2, 1, {1}, mano(), 4, False)

@@ -95,6 +95,7 @@ class BestiaPisos1a3(PerrosPiso4):
 
     bestia = None  # Plantilla de la bestia en el carrusel
     ciclo_pisos = (1, 2, 3)  # los pisos que recorre (la pagina Farmear los dibuja con el actual marcado)
+    ULTIMO_PISO = 3  # hasta donde llega; tras el ultimo, Reset y otra vuelta
     enemigos = 1  # enemigos en la pelea (las cartas de area valen mas con varios)
     piso3_superado = None  # Plantilla de "Floor 3 Cleared" de esta bestia, si la hay
     objetivos: dict[int, str] = {}  # fase -> enemigo al que atacar ("izq"/"der"); vacio = el que marque el juego
@@ -189,7 +190,7 @@ class BestiaPisos1a3(PerrosPiso4):
 
     def _meta_cumplida(self) -> bool:
         """Lo pidio el usuario (2026-11-09): en Floor 1-3 la meta son VUELTAS (Floor 1, 2 y 3), no peleas."""
-        if self.piso != 3:
+        if self.piso != self.ULTIMO_PISO:
             return False
         self.vueltas_hechas += 1
         self.log(f"¡Vuelta {self.vueltas_hechas} completa (Floor 1, 2 y 3)!", "ok")
@@ -350,6 +351,10 @@ class BestiaPisos1a3(PerrosPiso4):
             self.piso, self.pedir_reset, self._toques_piso = 1, False, 0
             self._recordar_piso()
             return None
+        if self.piso > self.ULTIMO_PISO:
+            self.log(f"El Floor {self.piso} de esta bestia aun no lo hago: te toca a ti. Despues vuelvo a empezar por el "
+                     f"Floor 1.", "aviso")
+            raise TerminarModo()
         if self._ir_al_piso_abierto(p, o):
             return None
         rect = self._buscar_piso(p)
@@ -646,6 +651,10 @@ class RataPisos1a3(_bestia("rata", "Ratatoskr", juego.rata, "rat/ratatoskr.png")
     piso y fase) estan en lumen/modos/rata.py, tal como las explico el usuario jugando una partida (2026-11-09).
     Aqui se mira la pantalla: en que tronco esta la rata y que troncos siguen en pie."""
 
+    # El usuario (2026-12-03): Floor 1 y 2 abiertos; el 3 (llevarla a su tronco en cada fase) queda para despues
+    ULTIMO_PISO = 2
+    ciclo_pisos = (1, 2)
+    nombre = "Ratatoskr · Floor 1-2"
     MINUTOS_PELEA = 15  # sus pisos son largos: en la prueba del 2026-11-09 se rindio a los 8 min en pleno Floor 2
     LADOS = {"centro": 1, "izq": 2, "der": 3}
     # Encima de cada tronco hay una espiral cian; la rata siempre esta subida a uno y tapa la suya (la tapada da
@@ -774,11 +783,15 @@ class RataPisos1a3(_bestia("rata", "Ratatoskr", juego.rata, "rat/ratatoskr.png")
             texto = self._texto_de(nombre)
             area = R.es_de_area(texto) or bool(tasador and nombre and "." in nombre and tasador.es_area(nombre)
                                                 and c.tipo != TipoCarta.ULTI)
+            # Sin texto, el nombre: "gawain.area" pego a todos los troncos tomada por de un objetivo (2026-12-03)
+            area = area or (not texto and nombre.partition(".")[2] == "area")
             desventajas = R.desventajas_del_texto(texto)
             # Y las que anade la pasiva del heroe (Valenti azul: sus ataques de area envenenan)
             pasiva = R.desventajas_de_pasiva(((P.ficha(nombre.partition(".")[0]) or {}).get("pasiva") or {}).get("texto", ""))
             de_pasiva = (pasiva["area"] if area else pasiva["uno"]) - desventajas
-            cartas.append(R.CartaRata(i, desventajas | de_pasiva, c.tipo == TipoCarta.ULTI, area, c.jugable, de_pasiva))
+            peso = {Rango.PLATA: 1.5, Rango.ORO: 2, Rango.ULTI: 2}.get(c.rango, 1)
+            cartas.append(R.CartaRata(i, desventajas | de_pasiva, c.tipo == TipoCarta.ULTI, area, c.jugable, de_pasiva,
+                                      peso))
         return cartas
 
     def plan_rata(self, p, fase: int, mano=None, accion: int = 0, total: int = 4):
@@ -787,7 +800,7 @@ class RataPisos1a3(_bestia("rata", "Ratatoskr", juego.rata, "rat/ratatoskr.png")
         cartas = self._cartas_rata(mano) if mano is not None else []
         restantes = max(1, total - accion)
         return R.decidir(self.piso, fase or 1, self.rata_tronco(p), self.troncos_vivos(p), cartas, restantes,
-                         restantes == 1, getattr(self, "_puestas_turno", set()))
+                         restantes == 1, getattr(self, "_puestas_turno", set()), getattr(self, "_golpes_area", 0))
 
     def _decidir_rata(self, original, fase, turno, accion, mano, total):
         jugador = self.estrategia.jugador
@@ -840,6 +853,8 @@ class RataPisos1a3(_bestia("rata", "Ratatoskr", juego.rata, "rat/ratatoskr.png")
         except (StopIteration, Exception):
             return
         self._puestas_turno |= carta.desventajas | ({"ulti"} if carta.ulti else set())
+        if carta.area:  # Floor 3: el area tambien le pega al tronco de destino (aguanta unas 3)
+            self._golpes_area = getattr(self, "_golpes_area", 0) + carta.peso
 
     def objetivo_rata(self, p, fase: int) -> tuple[str, tuple[int, int]]:
         """(a quien, donde tocar) segun el piso, la fase y lo que se ve."""
@@ -857,6 +872,8 @@ class RataPisos1a3(_bestia("rata", "Ratatoskr", juego.rata, "rat/ratatoskr.png")
     def _empezar_turno(self, p, huecos: int):
         self._puestas_turno = set()
         fase = self._detectar_fase(p, huecos) or self.fase or 1
+        if fase != getattr(self, "_fase_golpes", None):  # troncos nuevos en cada fase
+            self._fase_golpes, self._golpes_area = fase, 0
         quien, punto = self.objetivo_rata(p, fase)
         # En CADA turno, no solo al cambiar: la rata salta de un tronco a otro y el juego deja la marca en el tronco
         # donde estaba (prueba del usuario, 2026-11-09).

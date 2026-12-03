@@ -47,17 +47,16 @@ class EstrategiaSimple(unittest.TestCase):
 class Catalogo(unittest.TestCase):
     def test_modos_listos(self):
         listos = {d.id for c in CATALOGO for d in c.destinos if d.id in MODOS}
-        self.assertEqual(listos, {"perros_pisos1a3", "pajaro_pisos1a3", "ciervo_pisos1a3", "serpiente_pisos1a3",
+        self.assertEqual(listos, {"perros_pisos1a3", "pajaro_pisos1a3", "ciervo_pisos1a3", "serpiente_pisos1a3", "rata_pisos1a3",
                                   "perros_piso4", "pajaro_piso4", "ciervo_piso4", "demonio_rojo", "demonio_gris", "howlex",
                                   "bellmoth", "demonio_original", "indura", "oro", "monedas_sa"})
 
-    def test_ratatoskr_cerrado_hasta_que_funcione(self):
-        """El usuario lo cerro el 2026-11-09: sale en gris, pero el codigo sigue (y su botin viejo tiene nombre)."""
-        from lumen.modos import CERRADOS, TODOS_LOS_MODOS
+    def test_ratatoskr_reabierto(self):
+        """Cerrado el 2026-11-09 y reabierto el 2026-12-03 para probarlo en vivo."""
+        from lumen.modos import CERRADOS
 
-        self.assertIn("rata_pisos1a3", CERRADOS)
-        self.assertNotIn("rata_pisos1a3", MODOS)
-        self.assertIn("rata_pisos1a3", TODOS_LOS_MODOS)
+        self.assertNotIn("rata_pisos1a3", CERRADOS)
+        self.assertIn("rata_pisos1a3", MODOS)
 
     def test_bestias_y_pisos(self):
         destinos = {c.id: [d.nombre for d in c.destinos] for c in CATALOGO if c.grupo == "Bestias demoníacas"}
@@ -380,7 +379,7 @@ class Navegacion(ConPantallaSimulada):
         self.assertEqual(m._desplazamientos, 0)
 
     def test_piso_que_no_aparece_se_salta(self):
-        m = self.modo(B.RataPisos1a3)
+        m = self.modo(B.SerpientePisos1a3)
         m.piso = 3
         m.elegir_piso(set(), (0, 0))
         m.buscando_piso_desde -= B.SALTAR_PISO_S + 1
@@ -389,6 +388,19 @@ class Navegacion(ConPantallaSimulada):
         self.texto[:] = ["Floor 1"]
         m.elegir_piso(set(), (0, 0))
         self.assertTrue(self.clics, "abre el Floor 1")
+
+    def test_ratatoskr_para_tras_el_floor_2(self):
+        """El usuario (2026-12-03): Ratatoskr con Floor 1 y 2; el 3 queda para despues."""
+        m = self.modo(B.RataPisos1a3)
+        self.assertIn("Floor 1-2", m.nombre)
+        with mock.patch.object(m, "log", lambda *a, **k: None):
+            m.piso = 2
+            m._meta_cumplida()
+            self.assertEqual(m.vueltas_hechas, 1, "Floor 1 y 2 = una vuelta")
+            m.piso, m.piso_abierto_seguro = 3, True
+            with self.assertRaises(B.TerminarModo):
+                m.elegir_piso(set(), (0, 0))
+        self.assertFalse(self.clics, "no entra en el Floor 3")
 
     def test_perros_reconoce_floor3_cleared(self):
         p = self.modo(B.PerrosPisos1a3)
@@ -604,7 +616,7 @@ class ArreglosDelPlan(unittest.TestCase):
             self.addCleanup(p.stop)
 
     def test_la_meta_son_vueltas_de_tres_pisos(self):
-        m = B.RataPisos1a3({"victorias": 2})
+        m = B.SerpientePisos1a3({"victorias": 2})
         with mock.patch.object(m, "log", lambda *a, **k: None):
             m.piso = 1
             self.assertFalse(m._meta_cumplida())

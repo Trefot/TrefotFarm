@@ -203,13 +203,16 @@ class Validacion(unittest.TestCase):
         self.assertFalse(r[1]["compatible"])
 
     def test_modulo_cerrado_no_se_declara_compatible(self):
+        from lumen import modos
         biblioteca = {h: SimpleNamespace(tengo=True) for h in EQUIPO}
-        r = T.recomendar(
-            "rata_f1",
-            biblioteca,
-            {"rata": [{"nombre": "A", "bot": True, "personajes": EQUIPO}]},
-            [],
-        )
+        with mock.patch.dict(modos.MODOS):
+            modos.MODOS.pop("rata_pisos1a3", None)  # como si siguiera cerrado (se reabrio en la 0.52.0)
+            r = T.recomendar(
+                "rata_f1",
+                biblioteca,
+                {"rata": [{"nombre": "A", "bot": True, "personajes": EQUIPO}]},
+                [],
+            )
         self.assertFalse(r[0]["compatible"])
 
 

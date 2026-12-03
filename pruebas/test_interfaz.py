@@ -196,12 +196,17 @@ class Interfaz(unittest.TestCase):
             catalogo.buscar.clear()
 
     def test_proximamente_se_muestra_en_gris_y_permite_consultar(self):
-        from lumen.modos.catalogo import CATALOGO
+        from lumen.modos import MODOS
+        from lumen.modos.catalogo import BESTIAS, CATALOGO
         catalogo = self.v.paginas["contenidos"].catalogo
         catalogo.grupo.setCurrentIndex(0)
-        rata = next(c for c in CATALOGO if c.id == "rata")
+        # Cualquier bestia aun sin modo (antes Ratatoskr, cerrado; reabierto en la 0.52.0)
+        rata = next((c for c in CATALOGO if c.grupo == BESTIAS
+                     and not any(d.id in MODOS for d in c.destinos)), None)
+        if rata is None:
+            self.skipTest("todas las bestias tienen ya su modo")
         catalogo.seleccionar(rata)
-        for pix in (catalogo.escena.imagen, next(b.imagen for c, b in catalogo.tarjetas if c.id == "rata")):
+        for pix in (catalogo.escena.imagen, next(b.imagen for c, b in catalogo.tarjetas if c.id == rata.id)):
             imagen = pix.toImage()
             for x in range(0, imagen.width(), 11):
                 for y in range(0, imagen.height(), 11):
@@ -373,7 +378,7 @@ class Interfaz(unittest.TestCase):
             f._terminado()
 
         tareas = farmear.tareas_de_prueba()
-        self.assertEqual(len(tareas), 15)  # 4 bestias F1-3 (Ratatoskr cerrado), perros, pajaro y ciervo F4, 6 demonios y 2 de Fuerte Solgres
+        self.assertEqual(len(tareas), 16)  # 5 bestias F1-3 (Ratatoskr reabierto en la 0.52.0), perros, pajaro y ciervo F4, 6 demonios y 2 de Fuerte Solgres
         self.assertTrue(all(t["victorias"] == 1 for t in tareas))
         ids = [t["modo"] for t in tareas]
         guion.update({ids[1]: "error", ids[2]: "no_arranca", ids[3]: "sin_victoria"})
@@ -391,10 +396,10 @@ class Interfaz(unittest.TestCase):
         self.assertIsNone(f.plan_paso)
         self.assertFalse(f.plan_prueba)
         resultados = [r["resultado"] for r in f.plan_resultados]
-        self.assertEqual(resultados, ["ok", "fallo", "no_empezo", "sin_victoria"] + ["ok"] * 11)
+        self.assertEqual(resultados, ["ok", "fallo", "no_empezo", "sin_victoria"] + ["ok"] * (len(ids) - 4))
         self.assertIn("no empezó: Juego cerrado", f.plan_resultados[2]["motivo"])
         texto = informes[0]
-        self.assertIn("Resultado: 12 de 15 bien", texto)
+        self.assertIn(f"Resultado: {len(ids) - 3} de {len(ids)} bien", texto)
         self.assertIn("✗", texto)
         self.assertIn("KeyError", texto)
         self.assertIn(texto, enviados, "el informe tambien va al movil")
