@@ -66,6 +66,15 @@ class Surtr(unittest.TestCase):
     def test_pantalla_del_equipo(self):
         self.assertTrue(juego.empezar.esta(leer_imagen(AQUI / "surtr_preparar.jpg")))
 
+    def test_de_start_pasa_directo_a_la_pelea(self):
+        """Surtr no tiene pantalla de carga: tras pulsar Start, ver la pelea (boton de pausa) ya es pelear."""
+        pelea = leer_imagen(AQUI / "surtr_pelea.jpg")
+        self.modo.diario = mock.MagicMock()
+        self.modo.toques_start = 0
+        self.assertIsNone(self.modo.preparar(pelea, (0, 0)))  # sin haber pulsado Start no se da por empezada
+        self.modo.toques_start = 1
+        self.assertEqual(self.modo.preparar(pelea, (0, 0)), "pelea")
+
     def test_la_ocr_lee_la_captura_real(self):
         if not ocr.disponible():
             self.skipTest("sin la OCR de Windows")
