@@ -36,6 +36,8 @@ CAMBIOS
   - Ratatoskr Floor 1 (primera prueba en vivo): las cartas se ejecutan al final del turno y, tras una desventaja, la
     rata salta de tronco y lo que iba detras caia en el tronco donde estaba. Ahora primero los ataques, la desventaja
     en la ultima casilla y solo una por turno.
+  - Ratatoskr Floor 2: si el tronco al que la mandaria esta roto, la desventaja ya no la mueve: se usa para limpiar
+    la mano.
 
 0.51.2-alpha
   - Botin: las cartas ya tienen nombre y cuentan. En la victoria el juego no ensena la carta sino su reverso, que solo

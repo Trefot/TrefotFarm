@@ -56,6 +56,26 @@ class Piso1(unittest.TestCase):
         self.assertFalse(d.forzar, "ya salto: no forzar otra")
 
 
+class TroncoRoto(unittest.TestCase):
+    """El usuario (2026-12-03): si el tronco de destino esta roto no hay donde ir, y la desventaja ya no la mueve."""
+
+    def test_floor2_sin_troncos_a_los_lados_las_desventajas_limpian_la_mano(self):
+        d = R.decidir(2, 2, 1, {1}, mano(), 4, False)
+        self.assertNotIn(0, d.bloquear, "Bleed manda al 3, roto")
+        self.assertNotIn(1, d.bloquear, "Shock manda al 2, roto")
+        self.assertEqual(d.objetivo, "rata")
+
+    def test_floor2_con_un_lado_vivo_solo_guarda_la_que_va_alli(self):
+        d = R.decidir(2, 1, 1, {1, 2}, mano(), 4, False)
+        self.assertIn(1, d.bloquear, "Shock la mandaria al 2, que sigue en pie")
+        self.assertNotIn(0, d.bloquear, "Bleed va al 3, roto")
+
+    def test_floor1_la_que_no_la_mueve_no_espera_a_la_ultima(self):
+        d = R.decidir(1, 1, 1, {1, 2}, mano(), 4, False)
+        self.assertNotIn(0, d.bloquear, "Bleed al 3 roto: es como un ataque")
+        self.assertIn(1, d.bloquear, "Shock al 2: la moveria, a la ultima casilla")
+
+
 class Piso2(unittest.TestCase):
     def test_romper_troncos_sin_moverla(self):
         d = R.decidir(2, 1, 1, {1, 2, 3}, mano(), 4, False)
@@ -179,8 +199,9 @@ class Piso2EnElJuego(unittest.TestCase):
         """Run del 2026-11-09: con la rata bajada, el area rompio el tronco 1 y quedo inmortal."""
         cartas = [C(0, {"bleed"}), C(3), C(4, area=True), C(5, ulti=True)]
         d = R.decidir(2, 2, None, {1}, cartas, 4, False)  # se ve la espiral del 1: no esta encima
-        self.assertTrue({0, 4, 5} <= d.bloquear)
+        self.assertTrue({4, 5} <= d.bloquear)
         self.assertNotIn(3, d.bloquear, "un ataque a un objetivo, a la rata, si")
+        self.assertNotIn(0, d.bloquear, "el 3 esta roto: el Bleed ya no la mueve (el usuario, 2026-12-03)")
         self.assertEqual(d.objetivo, "rata")
 
     def test_encima_del_centro_y_troncos_rotos_mucho_dano(self):

@@ -93,6 +93,12 @@ def decidir(piso: int, fase: int, rata_en: int | None, vivos: set[int], cartas: 
     ``puestas``: desventajas que ya se le pusieron este turno (para acabar el trio empezado)."""
     puestas = set(puestas or ())
     d = Decision()
+
+    def mueve(c: CartaRata) -> bool:
+        """La desventaja la cambiaria de tronco. Si el tronco de destino esta roto, no hay donde ir y no la mueve
+        (el usuario, 2026-12-03): esa carta ya solo sirve para limpiar la mano."""
+        return any(DESTINO[x] in vivos and DESTINO[x] != rata_en for x in c.desventajas)
+
     con_desventaja = [c for c in cartas if c.desventajas and c.jugable]
     for c in con_desventaja:  # las que la mandarian donde ya esta: el juego no las deja
         propias = c.desventajas - c.pasiva
@@ -103,17 +109,18 @@ def decidir(piso: int, fase: int, rata_en: int | None, vivos: set[int], cartas: 
         # Las cartas se ejecutan al final del turno, en orden: tras una desventaja la rata salta y lo que va detras
         # cae en el tronco donde estaba (el usuario, 2026-12-03). La desventaja va la ULTIMA y solo una por turno.
         ya_movida = bool(puestas & set(DESTINO))
-        ataques = [c for c in cartas if c.jugable and not c.desventajas and c.indice not in d.bloquear]
+        movedoras = [c for c in con_desventaja if mueve(c)]
+        ataques = [c for c in cartas if c.jugable and not mueve(c) and c.indice not in d.bloquear]
         if ya_movida:
-            d.bloquear |= {c.indice for c in con_desventaja}
+            d.bloquear |= {c.indice for c in movedoras}
             d.motivo = "ya lleva una desventaja este turno: el resto, ataques"
         elif ultima_del_turno and rata_en is not None:
-            mover = [c.indice for c in con_desventaja if c.indice not in d.bloquear]
+            mover = [c.indice for c in movedoras if c.indice not in d.bloquear]
             if mover:
                 d.forzar = set(mover)
                 d.motivo = "acaba el turno: la muevo de tronco para no quedar bloqueado"
-        elif ataques:
-            d.bloquear |= {c.indice for c in con_desventaja}
+        elif ataques and movedoras:
+            d.bloquear |= {c.indice for c in movedoras}
             d.motivo = "primero los ataques: la desventaja, en la ultima casilla"
         return d
 
@@ -124,7 +131,8 @@ def decidir(piso: int, fase: int, rata_en: int | None, vivos: set[int], cartas: 
         troncos = sorted(vivos & {2, 3})
         fuera = rata_en in (2, 3) or (rata_en is None and 1 in vivos)  # la espiral del 1 se ve: no esta encima
         venenos = [c.indice for c in con_desventaja if "poison" in c.desventajas]
-        d.bloquear |= {c.indice for c in con_desventaja if c.desventajas & {"bleed", "shock"}}
+        # Solo las que la moverian: con el tronco de destino roto, Bleed (3) o Shock (2) ya no la sacan del centro
+        d.bloquear |= {c.indice for c in con_desventaja if c.desventajas & {"bleed", "shock"} and mueve(c)}
         d.objetivo = troncos[0] if troncos else "rata"
         if fuera and venenos:
             d.forzar = set(venenos)
@@ -136,7 +144,7 @@ def decidir(piso: int, fase: int, rata_en: int | None, vivos: set[int], cartas: 
         elif troncos:
             d.motivo = "rompo los troncos 2 y 3"
         else:
-            d.motivo = "troncos 2 y 3 rotos: mucho dano a la rata"
+            d.motivo = "troncos 2 y 3 rotos: mucho dano a la rata (las desventajas ya no la mueven: limpian la mano)"
         return d
 
     # Floor 3
