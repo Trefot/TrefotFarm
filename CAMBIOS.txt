@@ -42,6 +42,7 @@ CAMBIOS
     desventajas y con solo 2 troncos, prueba UNA ulti de un objetivo a la rata (la mueve al azar).
   - Ratatoskr Floor 2: si el tronco al que la mandaria esta roto, la desventaja ya no la mueve: se usa para limpiar
     la mano. Tras el Poison (la devuelve al centro al ejecutarse) ya puede usar cartas de area.
+    Fuera del centro y sin Poison ya no pierde turnos: usa Bleed y Shock (solo la cambian de lado) o una ulti.
 
 0.51.2-alpha
   - Botin: las cartas ya tienen nombre y cuentan. En la victoria el juego no ensena la carta sino su reverso, que solo

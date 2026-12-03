@@ -146,7 +146,14 @@ def decidir(piso: int, fase: int, rata_en: int | None, vivos: set[int], cartas: 
             d.bloquear -= d.forzar
             d.motivo = "no esta encima del tronco 1: la devuelvo al centro con Poison"
         elif fuera:
-            d.bloquear |= {c.indice for c in cartas if c.area or c.ulti}  # que el area no rompa el tronco 1
+            # Ya esta fuera del centro: Bleed y Shock solo la cambian de lado. Bloquearlas dejaba la mano sin nada y
+            # perdia turnos enteros moviendo cartas (en vivo, 2026-12-03).
+            d.bloquear -= {c.indice for c in con_desventaja if not c.area and not c.ulti}
+            d.bloquear |= {c.indice for c in cartas if c.area}  # que el area no rompa el tronco 1
+            ultis_uno = [c.indice for c in cartas if c.ulti and not c.area and c.jugable]
+            d.bloquear |= {c.indice for c in cartas if c.ulti}
+            if ultis_uno and not any(c.jugable and c.indice not in d.bloquear for c in cartas):
+                d.bloquear.discard(ultis_uno[0])  # la mueve al azar: puede volver al centro
             d.motivo = "no esta encima del tronco 1 y no tengo Poison: nada de area para no romperlo"
         elif troncos:
             d.motivo = "rompo los troncos 2 y 3"
