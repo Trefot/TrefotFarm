@@ -178,6 +178,14 @@ def decidir(piso: int, fase: int, rata_en: int | None, vivos: set[int], cartas: 
             else:
                 d.bloquear |= set(ultis)  # la moveria al azar
                 d.motivo = "guardo las desventajas hasta tener las 3; solo ataques de un objetivo"
+                if not any(c.jugable and c.indice not in d.bloquear for c in cartas):
+                    # Sin nada que jugar perdia turnos enteros moviendo cartas (en vivo, 2026-12-03): primero las
+                    # desventajas repetidas (me quedo una de cada) y, si no hay, las demas; asi la mano rota.
+                    guardar = set(_una_de_cada(cartas).values())
+                    repetidas = {c.indice for c in con_desventaja if c.indice not in guardar}
+                    d.bloquear -= repetidas or {c.indice for c in con_desventaja}
+                    d.motivo = ("no tengo las 3 ni ataques: tiro desventajas "
+                                + ("repetidas" if repetidas else "para que rote la mano"))
         otros = sorted(vivos - {destino})
         d.objetivo = 2 if 2 in otros else (otros[0] if otros else "rata")
         if d.forzar and not (d.forzar & set(ultis)):

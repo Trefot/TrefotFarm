@@ -106,6 +106,19 @@ class Piso3(unittest.TestCase):
         self.assertTrue({0, 2, 5} <= d.bloquear, "guardar desventajas; la ulti la moveria al azar")
         self.assertEqual(d.objetivo, 2)
 
+    def test_sin_nada_que_jugar_tira_las_desventajas_repetidas(self):
+        """En vivo (2026-12-03): sin Shock, con ultis y area, perdio turnos enteros moviendo cartas."""
+        cartas = [C(0, {"bleed"}), C(1, {"bleed"}), C(2, {"poison"}), C(3, area=True), C(4, ulti=True)]
+        d = R.decidir(3, 1, 1, {1, 2, 3}, cartas, 4, False)
+        self.assertNotIn(1, d.bloquear, "el Bleed repetido")
+        self.assertTrue({0, 2, 3, 4} <= d.bloquear, "una de cada se guarda; area y ulti, no")
+
+    def test_sin_repetidas_tira_las_que_tiene(self):
+        cartas = [C(0, {"bleed"}), C(2, {"poison"}), C(3, area=True), C(4, ulti=True)]
+        d = R.decidir(3, 1, 1, {1, 2, 3}, cartas, 4, False)
+        self.assertFalse({0, 2} & d.bloquear)
+        self.assertTrue({3, 4} <= d.bloquear)
+
     def test_ulti_de_ultimo_recurso_con_el_tronco_2_roto(self):
         cartas = [c for c in mano() if c.indice != 1]
         d = R.decidir(3, 3, 1, {1, 3}, cartas, 4, False)
