@@ -40,6 +40,8 @@ CAMBIOS
     repetidas (o las que tenga, o las de area si no le queda otra) para que la mano rote.
     Como juega el usuario: usa las desventajas que ya no pueden moverla, las ultis si no tiene a donde ir y, sin
     desventajas y con solo 2 troncos, prueba UNA ulti de un objetivo a la rata (la mueve al azar).
+    Tras el trio ya no tira cartas de area (rompian el tronco de destino); una carta sin texto llamada "area"
+    (la de Gawain) cuenta como de area.
   - Ratatoskr Floor 2: si el tronco al que la mandaria esta roto, la desventaja ya no la mueve: se usa para limpiar
     la mano. Tras el Poison (la devuelve al centro al ejecutarse) ya puede usar cartas de area.
     Fuera del centro y sin Poison ya no pierde turnos: usa Bleed y Shock (solo la cambian de lado) o una ulti.

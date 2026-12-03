@@ -119,6 +119,13 @@ class Piso3(unittest.TestCase):
         self.assertFalse({0, 2} & d.bloquear)
         self.assertTrue({3, 4} <= d.bloquear)
 
+    def test_tras_el_trio_nada_de_area(self):
+        """En vivo (2026-12-03): tras el trio, un area rompio el tronco de destino."""
+        cartas = [C(3), C(4, area=True)]
+        d = R.decidir(3, 2, 1, {1, 2, 3}, cartas, 1, True, {"bleed", "shock", "poison"})
+        self.assertIn(4, d.bloquear)
+        self.assertNotIn(3, d.bloquear)
+
     def test_si_solo_quedan_de_area_las_tira(self):
         """En vivo (2026-12-03): con solo cartas de area y una ulti, movia cartas."""
         cartas = [C(2, area=True), C(6, area=True), C(5, ulti=True, area=True)]

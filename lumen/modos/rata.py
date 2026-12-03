@@ -173,6 +173,8 @@ def decidir(piso: int, fase: int, rata_en: int | None, vivos: set[int], cartas: 
         if puestas and not faltan:
             d.bloquear |= {c.indice for c in con_desventaja}  # ya tiene las 3: guardarlas para la fase siguiente
             d.bloquear |= set(ultis)
+            # Y nada de area: tambien pega al tronco de destino y, roto, no puede ir alli (en vivo, 2026-12-03)
+            d.bloquear |= {c.indice for c in cartas if c.area}
             d.motivo = f"ya tiene las 3 desventajas: va al tronco {destino}"
         elif faltan and len(trio) == len(faltan) and restantes >= len(faltan):
             d.forzar = set(trio.values())
