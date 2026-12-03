@@ -204,9 +204,14 @@ def decidir(piso: int, fase: int, rata_en: int | None, vivos: set[int], cartas: 
                     # Sin nada que jugar perdia turnos enteros moviendo cartas (en vivo, 2026-12-03): primero las
                     # desventajas repetidas (me quedo una de cada) y, si no hay, las demas; asi la mano rota.
                     repetidas = {c.indice for c in con_desventaja if c.indice not in guardar}
-                    d.bloquear -= repetidas or {c.indice for c in con_desventaja}
-                    d.motivo = ("no tengo las 3 ni ataques: tiro desventajas "
-                                + ("repetidas" if repetidas else "para que rote la mano"))
+                    if repetidas or con_desventaja:
+                        d.bloquear -= repetidas or {c.indice for c in con_desventaja}
+                        d.motivo = ("no tengo las 3 ni ataques: tiro desventajas "
+                                    + ("repetidas" if repetidas else "para que rote la mano"))
+                    else:
+                        # Solo quedan de area: mejor tirarlas que mover cartas (el usuario, 2026-12-03)
+                        d.bloquear -= {c.indice for c in cartas if c.area and not c.ulti}
+                        d.motivo = "solo me quedan cartas de area: las tiro antes que mover cartas"
         otros = sorted(vivos - {destino})
         d.objetivo = 2 if 2 in otros else (otros[0] if otros else "rata")
         if d.forzar:

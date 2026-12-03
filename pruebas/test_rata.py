@@ -119,6 +119,13 @@ class Piso3(unittest.TestCase):
         self.assertFalse({0, 2} & d.bloquear)
         self.assertTrue({3, 4} <= d.bloquear)
 
+    def test_si_solo_quedan_de_area_las_tira(self):
+        """En vivo (2026-12-03): con solo cartas de area y una ulti, movia cartas."""
+        cartas = [C(2, area=True), C(6, area=True), C(5, ulti=True, area=True)]
+        d = R.decidir(3, 1, 1, {1, 2, 3}, cartas, 3, False)
+        self.assertFalse({2, 6} & d.bloquear)
+        self.assertIn(5, d.bloquear, "la ulti la moveria al azar")
+
     def test_la_desventaja_que_no_la_mueve_se_usa(self):
         """El usuario (2026-12-03): uso las desventajas cuando no hay tronco donde moverla (guardando una de cada)."""
         cartas = [C(0, {"bleed"}), C(1, {"bleed"}), C(2, {"poison"}), C(3)]
