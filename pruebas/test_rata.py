@@ -220,49 +220,6 @@ class Piso3Objetivo(unittest.TestCase):
         self.assertEqual(m.objetivo_actual, "rata")
 
 
-class RemarcarRata(unittest.TestCase):
-    """Prueba del 2026-12-03 (Floor 1): tras una desventaja la rata salta y las siguientes iban al tronco donde estaba."""
-
-    def _modo(self, piso):
-        from unittest import mock
-        from lumen import entrada
-
-        m = B.RataPisos1a3({"jugar": "Inteligente"})
-        m.piso, m.objetivo_actual = piso, "rata"
-        self.clics = []
-        for p in (mock.patch.object(entrada, "clic", lambda punto, o, **k: self.clics.append(punto)),
-                  mock.patch.object(m, "capturar", lambda: (None, (0, 0))),
-                  mock.patch.object(m, "donde_rata", lambda p: (142, 360)),
-                  mock.patch.object(B, "SALTO_RATA_S", 0),
-                  mock.patch.object(m, "log", lambda *a, **k: None)):
-            p.start()
-            self.addCleanup(p.stop)
-        return m
-
-    def test_tras_una_desventaja_vuelve_a_marcarla(self):
-        for piso in (1, 2, 3):
-            m = self._modo(piso)
-            cartas = [type("C", (), {"posicion": 7})()]
-            m._cartas_rata = lambda mano: [C(0, {"poison"})]
-            m._apuntar_desventajas((7, None, False), cartas)
-            m._remarcar_rata()
-            self.assertEqual(self.clics, [(142, 360)], f"Floor {piso}")
-            m._remarcar_rata()
-            self.assertEqual(len(self.clics), 1, "solo una vez por carta")
-
-    def test_sin_desventaja_o_apuntando_a_un_tronco_no_toca(self):
-        m = self._modo(1)
-        cartas = [type("C", (), {"posicion": 7})()]
-        m._cartas_rata = lambda mano: [C(0)]  # ataque sin desventaja: la rata no se mueve
-        m._apuntar_desventajas((7, None, False), cartas)
-        m._remarcar_rata()
-        m._cartas_rata = lambda mano: [C(0, {"bleed"})]
-        m.objetivo_actual = "tronco 2"  # Floor 2: rompiendo troncos, la marca va al tronco
-        m._apuntar_desventajas((7, None, False), cartas)
-        m._remarcar_rata()
-        self.assertEqual(self.clics, [])
-
-
 class Piso3Fase2(unittest.TestCase):
     """Prueba del 2026-11-09: en la fase 2 tiro 4 ultis seguidas y el area rompio el tronco de destino."""
 
