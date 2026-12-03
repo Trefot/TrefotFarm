@@ -565,10 +565,57 @@ def identificar(img_icono, catalogo: dict) -> str | None:
     return oid
 
 
+# Cartas: en la pantalla de victoria el juego no ensena la carta sino su reverso, del color de su rareza (gris R,
+# morado SSR, rojo UR). Recortados de fotos reales del 2026-11-09/10: eran los "Sin nombre (46/47/48)".
+CARPETA_REVERSOS = ASSETS / "reversos"
+
+
+def reverso_carta(img_icono) -> str | None:
+    """'R', 'SSR', 'UR'... si el icono es el reverso de una carta; None si no lo es."""
+    mejor, mejor_valor = None, UMBRAL_OBJETO
+    for ruta in sorted(CARPETA_REVERSOS.glob("*.png")):
+        ref = leer_imagen(ruta)
+        if ref is None or ref.shape != img_icono.shape:
+            continue
+        valor = float(cv2.matchTemplate(img_icono, ref, cv2.TM_CCOEFF_NORMED).max())
+        dif_color = float(np.abs(img_icono.reshape(-1, 3).mean(0) - ref.reshape(-1, 3).mean(0)).max())
+        if valor >= mejor_valor and dif_color <= DIF_COLOR_MAX:
+            mejor, mejor_valor = ruta.stem.upper(), valor
+    return mejor
+
+
+def carta_por_reverso(rareza: str, catalogo: dict, modo: str) -> str | None:
+    """La carta de esa rareza que da el modo (lumen/datos/premios.yaml). Si hay varias (UR de los perros F4:
+    Skoll, Hati o el Mural antiguo) cuenta como una sola "Carta UR". None si el modo no da cartas de esa rareza."""
+    from lumen import premios
+    cartas = sorted(o for o in premios.objetos_de(modo) if premios.info(o).get("rareza") == rareza)
+    if not cartas:
+        return None
+    if len(cartas) == 1:
+        info = premios.info(cartas[0])
+        oid = f"premio_{cartas[0]}"
+        datos = {"nombre": info.get("nombre") or cartas[0], "descripcion": info.get("descripcion", ""),
+                 "premio": cartas[0]}
+    else:
+        oid = f"carta_{rareza.lower()}_{modo}"
+        nombres = [premios.info(o).get("nombre") or o for o in cartas]
+        datos = {"nombre": f"Carta {rareza} ({', '.join(nombres[:-1])} o {nombres[-1]})",
+                 "descripcion": "En el botin solo se ve el reverso de la carta: no se sabe cual de ellas es."}
+    catalogo.setdefault(oid, {}).update({k: v for k, v in datos.items() if k not in catalogo.get(oid, {})})
+    ruta = CARPETA / f"{oid}.png"
+    if not ruta.exists():
+        guardar_imagen(ruta, leer_imagen(CARPETA_REVERSOS / f"{rareza.lower()}.png"))
+    return destino(oid, catalogo)
+
+
 def identificar_verificado(img_icono, catalogo, modo=""):
     """SOLO la galeria de objetos del usuario (2026-11-13: "que use solo nuestra propia galeria"). Un objeto que no
     esta en la galeria no se cuenta (queda pendiente) y nunca se crea un objeto a partir de una foto: su imagen es
-    la de la galeria. Si el catalogo ya tiene ese objeto organizado (nombre, union), se usa ese."""
+    la de la galeria. Si el catalogo ya tiene ese objeto organizado (nombre, union), se usa ese.
+    Las cartas (su reverso) se sacan de la tabla de premios del modo."""
+    rareza = reverso_carta(img_icono)
+    if rareza:
+        return carta_por_reverso(rareza, catalogo, modo) if modo else None
     galeria = cargar_galeria()
     gid = en_galeria(img_icono, galeria)
     if not gid:
