@@ -373,7 +373,7 @@ class Interfaz(unittest.TestCase):
             f._terminado()
 
         tareas = farmear.tareas_de_prueba()
-        self.assertEqual(len(tareas), 15)  # 4 bestias F1-3 (Ratatoskr cerrado), perros, pajaro y ciervo F4, 6 demonios y 2 de Fuerte Solgres
+        self.assertEqual(len(tareas), 16)  # 5 bestias F1-3 (Ratatoskr cerrado; Surtr desde la 0.52.0), perros, pajaro y ciervo F4, 6 demonios y 2 de Fuerte Solgres
         self.assertTrue(all(t["victorias"] == 1 for t in tareas))
         ids = [t["modo"] for t in tareas]
         guion.update({ids[1]: "error", ids[2]: "no_arranca", ids[3]: "sin_victoria"})

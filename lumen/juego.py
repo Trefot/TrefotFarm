@@ -76,7 +76,8 @@ ciervo = P("deer/Eikthyrnir.png")
 perros = P("demonic_beasts/skollandhati.png")
 serpiente = P("snake/nidhoggr.png")
 rata = P("rat/ratatoskr.png")
-ORDEN_BESTIAS = (pajaro, ciervo, perros, serpiente, rata)  # orden en el carrusel
+surtr = P("surtr/surtr.png")  # "Surtr and the Primordial Flame" en el centro del carrusel (captura propia, 2026-12-03)
+ORDEN_BESTIAS = (pajaro, ciervo, perros, serpiente, rata, surtr)  # orden en el carrusel
 piso3_superado = P(
     "demonic_beasts/floor_3_cleared_skollandhati_cleaned.png",
     "demonic_beasts/floor_3_cleared_2_skollandhati.png",

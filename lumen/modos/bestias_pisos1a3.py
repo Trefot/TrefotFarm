@@ -869,4 +869,8 @@ class RataPisos1a3(_bestia("rata", "Ratatoskr", juego.rata, "rat/ratatoskr.png")
         return super()._empezar_turno(p, huecos)
 
 
-TODAS = (PerrosPisos1a3, PajaroPisos1a3, CiervoPisos1a3, SerpientePisos1a3, RataPisos1a3)
+# Surtr ("Surtr and the Primordial Flame", pisos "Hall of Genesis Floor N"): sin reglas propias por ahora; lo que hace
+# en cada fase esta en lumen/datos/jefes.yaml (surtr_f1..f3) y lo usa "Inteligente". Capturas del 2026-12-03.
+SurtrPisos1a3 = _bestia("surtr", "Surtr", juego.surtr, "surtr/surtr.png")
+
+TODAS = (PerrosPisos1a3, PajaroPisos1a3, CiervoPisos1a3, SerpientePisos1a3, RataPisos1a3, SurtrPisos1a3)
