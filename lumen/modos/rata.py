@@ -111,9 +111,13 @@ def decidir(piso: int, fase: int, rata_en: int | None, vivos: set[int], cartas: 
         ya_movida = bool(puestas & set(DESTINO))
         movedoras = [c for c in con_desventaja if mueve(c)]
         ataques = [c for c in cartas if c.jugable and not mueve(c) and c.indice not in d.bloquear]
-        if ya_movida:
+        if ya_movida and ataques:
             d.bloquear |= {c.indice for c in movedoras}
             d.motivo = "ya lleva una desventaja este turno: el resto, ataques"
+        elif ya_movida:
+            # Sin ataques, mejor tirarlas aunque peguen a un tronco que gastar las acciones moviendo cartas
+            # (el usuario, 2026-12-03)
+            d.motivo = "solo quedan desventajas: las tiro igual"
         elif ultima_del_turno and rata_en is not None:
             mover = [c.indice for c in movedoras if c.indice not in d.bloquear]
             if mover:

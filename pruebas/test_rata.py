@@ -55,6 +55,13 @@ class Piso1(unittest.TestCase):
         self.assertTrue({0, 1, 2} <= d.bloquear)
         self.assertFalse(d.forzar, "ya salto: no forzar otra")
 
+    def test_si_solo_quedan_desventajas_las_tira_igual(self):
+        """En vivo (2026-12-03) gasto 3 acciones moviendo cartas: el usuario prefiere tirarlas aunque peguen al tronco."""
+        cartas = [C(0, {"bleed"}), C(1, {"shock"}), C(2, {"poison"})]
+        d = R.decidir(1, 1, 1, {1, 2, 3}, cartas, 3, False, {"bleed"})
+        self.assertFalse({0, 1} & d.bloquear)
+        self.assertIn(2, d.bloquear, "Poison la mandaria al 1, donde ya esta: el juego no la deja")
+
 
 class TroncoRoto(unittest.TestCase):
     """El usuario (2026-12-03): si el tronco de destino esta roto no hay donde ir, y la desventaja ya no la mueve."""
