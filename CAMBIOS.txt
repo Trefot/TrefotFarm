@@ -35,6 +35,7 @@ CAMBIOS
     rareza da el modo: la R de los perros F4 es el Campamento de las fuerzas aliadas, la del pajaro F4 su Campo de
     batalla, y la SSR de Indura el "Eliminador oscuro". Si hay varias (UR de los perros: Skoll, Hati o el Mural
     antiguo) sale como una sola "Carta UR". Las fotos de antes se vuelven a leer solas.
+  - Pruebas: la del menu normal ya no falla en el PC del administrador.
 
 0.51.1-alpha
   - Indura con "Inteligente": ya sabe lo que hace el jefe en cada fase (Enemy Info del juego, capturas del usuario;
