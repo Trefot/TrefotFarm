@@ -22,13 +22,15 @@ def informe() -> str:
     jefes = leer("jefes.yaml")
     campos = Counter()
     for ficha in fichas.values():
-        for campo in ("pasiva", "reliquia", "talento"):
+        for campo in ("pasiva", "reliquia", "reliquia_2", "talento", "gracia", "mandamiento", "unidad"):
             if (ficha.get(campo) or {}).get("texto"):
                 campos[campo] += 1
     lineas = [
         "Conocimiento local de 7DS",
         f"Personajes: {len(personajes)} · fichas: {len(fichas)} · habilidades: {len(habilidades)}",
-        f"Textos de pasivas: {campos['pasiva']} · reliquias: {campos['reliquia']} · talentos: {campos['talento']}",
+        f"Textos de pasivas: {campos['pasiva']} · reliquias: {campos['reliquia'] + campos['reliquia_2']} · "
+        f"talentos: {campos['talento']} · gracias: {campos['gracia']} · mandamientos: {campos['mandamiento']} · "
+        f"unidades: {campos['unidad']}",
         "Textos disponibles no equivalen a efectos completamente entendidos ni a condiciones observadas en pantalla.",
         "",
         "Destinos y fases con textos de jefe:",

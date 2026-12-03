@@ -164,6 +164,10 @@ def registro(h: dict, d: dict) -> dict:
     return reg
 
 
+# Campos de 7dshub que solo tienen algunos heroes: gracia (los Sins), mandamiento (los Diez Mandamientos) y unidad
+EXTRAS = {"gracia": "grace", "mandamiento": "taboo", "unidad": "solidarity"}
+
+
 def ficha(d: dict) -> dict:
     f = {}
     for carta, lista in (("skill_1", "skillsA"), ("skill_2", "skillsB")):
@@ -176,9 +180,12 @@ def ficha(d: dict) -> dict:
     for clave, campo in (("pasiva", "passive"), ("talento", "ability")):
         if d.get(campo) and d[campo].get("indexes"):
             f[clave] = {"nombre": nombre(d[campo]["name"]), "texto": _sin_negrita(d[campo]["indexes"][-1]["explain"])}
-    if d.get("crafts"):
-        c = d["crafts"][0]
-        f["reliquia"] = {"nombre": nombre(c.get("name", "")), "texto": _sin_negrita((c.get("passive") or {}).get("explain", ""))}
+    for i, c in enumerate((d.get("crafts") or [])[:2]):  # Freyja y Ellatte tienen 2 reliquias
+        f["reliquia" if i == 0 else "reliquia_2"] = {"nombre": nombre(c.get("name", "")),
+                                                     "texto": _sin_negrita((c.get("passive") or {}).get("explain", ""))}
+    for clave, campo in EXTRAS.items():
+        if (d.get(campo) or {}).get("explain"):
+            f[clave] = {"nombre": nombre(d[campo].get("name", "")), "texto": _sin_negrita(d[campo]["explain"])}
     perfil = {k: v for k, v in (("edad", d.get("age")), ("altura", d.get("height")), ("peso", d.get("weight")),
                                 ("cumpleanos", d.get("birth")), ("sangre", d.get("blood")), ("voz", d.get("voice")))
               if v and v != "Unknown"}

@@ -84,6 +84,19 @@ def reliquia_de(pid: str) -> dict:
     return leer(((P.ficha(pid) or {}).get("reliquia") or {}).get("texto", ""))
 
 
+# Lo demas de la ficha que tambien cambia cuanto pega el heroe: la 2.a reliquia (Freyja y Ellatte, ambas forjadas) y la
+# gracia de los Sins. Los mandamientos y la unidad tocan a todos (aliados y enemigos) y no cambian que carta elegir.
+OTROS = ("reliquia_2", "gracia")
+
+
+@lru_cache(maxsize=512)
+def otros_de(pid: str) -> tuple[dict, ...]:
+    from lumen import personajes as P
+
+    ficha = P.ficha(pid) or {}
+    return tuple(leer(ficha[c].get("texto", "")) for c in OTROS if (ficha.get(c) or {}).get("texto"))
+
+
 def factor(nombre: str, destino: str, es_area=None) -> float:
     """Cuanto mas vale esta carta ("heroe.carta") por la pasiva de su heroe en este destino."""
     base = (nombre or "").split("@")[0]
@@ -97,7 +110,7 @@ def factor(nombre: str, destino: str, es_area=None) -> float:
         except Exception:
             area = False
     f = 1.0
-    for datos in (pasiva_de(pid), reliquia_de(pid)):  # la pasiva unica y la reliquia (siempre puesta)
+    for datos in (pasiva_de(pid), reliquia_de(pid), *otros_de(pid)):  # pasiva, reliquias (siempre puestas) y gracia
         if not aplica(datos, destino):
             continue
         f *= datos["todas"] * (datos["ulti"] if cid == "ulti" else datos["area"] if area else datos["uno"])
