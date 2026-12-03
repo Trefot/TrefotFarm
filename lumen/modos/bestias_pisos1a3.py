@@ -780,7 +780,9 @@ class RataPisos1a3(_bestia("rata", "Ratatoskr", juego.rata, "rat/ratatoskr.png")
             # Y las que anade la pasiva del heroe (Valenti azul: sus ataques de area envenenan)
             pasiva = R.desventajas_de_pasiva(((P.ficha(nombre.partition(".")[0]) or {}).get("pasiva") or {}).get("texto", ""))
             de_pasiva = (pasiva["area"] if area else pasiva["uno"]) - desventajas
-            cartas.append(R.CartaRata(i, desventajas | de_pasiva, c.tipo == TipoCarta.ULTI, area, c.jugable, de_pasiva))
+            peso = {Rango.PLATA: 1.5, Rango.ORO: 2, Rango.ULTI: 2}.get(c.rango, 1)
+            cartas.append(R.CartaRata(i, desventajas | de_pasiva, c.tipo == TipoCarta.ULTI, area, c.jugable, de_pasiva,
+                                      peso))
         return cartas
 
     def plan_rata(self, p, fase: int, mano=None, accion: int = 0, total: int = 4):
@@ -789,7 +791,7 @@ class RataPisos1a3(_bestia("rata", "Ratatoskr", juego.rata, "rat/ratatoskr.png")
         cartas = self._cartas_rata(mano) if mano is not None else []
         restantes = max(1, total - accion)
         return R.decidir(self.piso, fase or 1, self.rata_tronco(p), self.troncos_vivos(p), cartas, restantes,
-                         restantes == 1, getattr(self, "_puestas_turno", set()))
+                         restantes == 1, getattr(self, "_puestas_turno", set()), getattr(self, "_golpes_area", 0))
 
     def _decidir_rata(self, original, fase, turno, accion, mano, total):
         jugador = self.estrategia.jugador
@@ -842,6 +844,8 @@ class RataPisos1a3(_bestia("rata", "Ratatoskr", juego.rata, "rat/ratatoskr.png")
         except (StopIteration, Exception):
             return
         self._puestas_turno |= carta.desventajas | ({"ulti"} if carta.ulti else set())
+        if carta.area:  # Floor 3: el area tambien le pega al tronco de destino (aguanta unas 3)
+            self._golpes_area = getattr(self, "_golpes_area", 0) + carta.peso
 
     def objetivo_rata(self, p, fase: int) -> tuple[str, tuple[int, int]]:
         """(a quien, donde tocar) segun el piso, la fase y lo que se ve."""
@@ -859,6 +863,8 @@ class RataPisos1a3(_bestia("rata", "Ratatoskr", juego.rata, "rat/ratatoskr.png")
     def _empezar_turno(self, p, huecos: int):
         self._puestas_turno = set()
         fase = self._detectar_fase(p, huecos) or self.fase or 1
+        if fase != getattr(self, "_fase_golpes", None):  # troncos nuevos en cada fase
+            self._fase_golpes, self._golpes_area = fase, 0
         quien, punto = self.objetivo_rata(p, fase)
         # En CADA turno, no solo al cambiar: la rata salta de un tronco a otro y el juego deja la marca en el tronco
         # donde estaba (prueba del usuario, 2026-11-09).

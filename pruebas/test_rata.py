@@ -109,13 +109,13 @@ class Piso3(unittest.TestCase):
     def test_sin_nada_que_jugar_tira_las_desventajas_repetidas(self):
         """En vivo (2026-12-03): sin Shock, con ultis y area, perdio turnos enteros moviendo cartas."""
         cartas = [C(0, {"bleed"}), C(1, {"bleed"}), C(2, {"poison"}), C(3, area=True), C(4, ulti=True)]
-        d = R.decidir(3, 1, 1, {1, 2, 3}, cartas, 4, False)
+        d = R.decidir(3, 1, 1, {1, 2, 3}, cartas, 4, False, golpes_area=2)  # el destino ya no aguanta mas area
         self.assertNotIn(1, d.bloquear, "el Bleed repetido")
         self.assertTrue({0, 2, 3, 4} <= d.bloquear, "una de cada se guarda; area y ulti, no")
 
     def test_sin_repetidas_tira_las_que_tiene(self):
         cartas = [C(0, {"bleed"}), C(2, {"poison"}), C(3, area=True), C(4, ulti=True)]
-        d = R.decidir(3, 1, 1, {1, 2, 3}, cartas, 4, False)
+        d = R.decidir(3, 1, 1, {1, 2, 3}, cartas, 4, False, golpes_area=2)
         self.assertFalse({0, 2} & d.bloquear)
         self.assertTrue({3, 4} <= d.bloquear)
 
@@ -125,6 +125,17 @@ class Piso3(unittest.TestCase):
         d = R.decidir(3, 2, 1, {1, 2, 3}, cartas, 1, True, {"bleed", "shock", "poison"})
         self.assertIn(4, d.bloquear)
         self.assertNotIn(3, d.bloquear)
+
+    def test_area_mientras_el_tronco_de_destino_aguante(self):
+        """El usuario (2026-12-03): un tronco aguanta unas 3 cartas de area; se lanzan si se pueden lanzar."""
+        cartas = [C(3), C(4, area=True), R.CartaRata(6, area=True, peso=2)]
+        d = R.decidir(3, 1, 1, {1, 2, 3}, cartas, 4, False, golpes_area=0)
+        self.assertFalse({4, 6} & d.bloquear)
+        d = R.decidir(3, 1, 1, {1, 2, 3}, cartas, 4, False, golpes_area=1)
+        self.assertNotIn(4, d.bloquear, "1 + 1 = 2: aun aguanta")
+        self.assertIn(6, d.bloquear, "1 + 2 = 3 (oro): lo romperia")
+        d = R.decidir(3, 1, 1, {1, 2, 3}, cartas, 4, False, golpes_area=2)
+        self.assertTrue({4, 6} <= d.bloquear)
 
     def test_si_solo_quedan_de_area_las_tira(self):
         """En vivo (2026-12-03): con solo cartas de area y una ulti, movia cartas."""

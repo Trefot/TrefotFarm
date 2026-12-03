@@ -37,7 +37,8 @@ CAMBIOS
     rata salta de tronco y lo que iba detras caia en el tronco donde estaba. Ahora primero los ataques, la desventaja
     en la ultima casilla y solo una por turno (si solo quedan desventajas, se tiran igual en vez de mover cartas).
   - Ratatoskr Floor 3: sin las 3 desventajas ni ataques perdia turnos moviendo cartas; ahora tira las desventajas
-    repetidas (o las que tenga, o las de area si no le queda otra) para que la mano rote.
+    repetidas (o las que tenga) para que la mano rote. El area se tira mientras el tronco de destino aguante (unas 3
+    cartas de area por fase; plata y oro cuentan mas).
     Como juega el usuario: usa las desventajas que ya no pueden moverla, las ultis si no tiene a donde ir y, sin
     desventajas y con solo 2 troncos, prueba UNA ulti de un objetivo a la rata (la mueve al azar).
     Tras el trio ya no tira cartas de area (rompian el tronco de destino); una carta sin texto llamada "area"

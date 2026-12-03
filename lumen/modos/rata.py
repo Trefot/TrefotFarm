@@ -67,6 +67,12 @@ class CartaRata:
     area: bool = False
     jugable: bool = True
     pasiva: set[str] = field(default_factory=set)  # las que pone solo la pasiva (el juego no mira esas para dejarla)
+    peso: float = 1  # cuanto pega al tronco: bronce 1, plata 1,5, oro 2
+
+
+# Un tronco lleno aguanta unas 3 cartas de area (el usuario, 2026-12-03): en el Floor 3, mientras la rata no esta en el
+# suyo, el area se tira solo si el tronco de destino no llega a ese total.
+AGUANTE_TRONCO = 3
 
 
 @dataclass
@@ -88,9 +94,11 @@ def _una_de_cada(cartas: list[CartaRata], tipos=("bleed", "shock", "poison")) ->
 
 
 def decidir(piso: int, fase: int, rata_en: int | None, vivos: set[int], cartas: list[CartaRata],
-            restantes: int, ultima_del_turno: bool, puestas: set[str] | None = None) -> Decision:
+            restantes: int, ultima_del_turno: bool, puestas: set[str] | None = None,
+            golpes_area: float = 0) -> Decision:
     """``vivos``: troncos que siguen en pie. ``restantes``: acciones que quedan en el turno (esta incluida).
-    ``puestas``: desventajas que ya se le pusieron este turno (para acabar el trio empezado)."""
+    ``puestas``: desventajas que ya se le pusieron este turno (para acabar el trio empezado).
+    ``golpes_area``: Floor 3, cuanto area le ha caido ya al tronco de destino en esta fase (ver AGUANTE_TRONCO)."""
     puestas = set(puestas or ())
     d = Decision()
 
@@ -185,9 +193,10 @@ def decidir(piso: int, fase: int, rata_en: int | None, vivos: set[int], cartas: 
             # cada tipo para el trio (el usuario, 2026-12-03).
             guardar = set(_una_de_cada(cartas).values())
             d.bloquear |= {c.indice for c in con_desventaja if mueve(c) or c.indice in guardar}
-            # Solo de un objetivo mientras no este colocada: el area tambien pega al tronco de destino y, roto, ya no
-            # puede ir alli y queda inmortal (prueba del 2026-11-09, fase 2).
-            d.bloquear |= {c.indice for c in cartas if c.area and not c.ulti}
+            # El area tambien pega al tronco de destino y, roto, ya no puede ir alli y queda inmortal (prueba del
+            # 2026-11-09, fase 2). Se tira mientras el tronco aguante (el usuario: "se lanzan si se pueden lanzar").
+            d.bloquear |= {c.indice for c in cartas if c.area and not c.ulti
+                           and (destino not in vivos or golpes_area + c.peso >= AGUANTE_TRONCO)}
             sin_salida = rata_en is not None and not (vivos - {rata_en})  # no hay tronco al que moverla
             de_uno = [i for i in ultis if not cartas_por_indice[i].area]
             # Apuesta del usuario: con solo 2 troncos (uno el de destino), una ulti la mueve al azar
@@ -206,14 +215,9 @@ def decidir(piso: int, fase: int, rata_en: int | None, vivos: set[int], cartas: 
                     # Sin nada que jugar perdia turnos enteros moviendo cartas (en vivo, 2026-12-03): primero las
                     # desventajas repetidas (me quedo una de cada) y, si no hay, las demas; asi la mano rota.
                     repetidas = {c.indice for c in con_desventaja if c.indice not in guardar}
-                    if repetidas or con_desventaja:
-                        d.bloquear -= repetidas or {c.indice for c in con_desventaja}
-                        d.motivo = ("no tengo las 3 ni ataques: tiro desventajas "
-                                    + ("repetidas" if repetidas else "para que rote la mano"))
-                    else:
-                        # Solo quedan de area: mejor tirarlas que mover cartas (el usuario, 2026-12-03)
-                        d.bloquear -= {c.indice for c in cartas if c.area and not c.ulti}
-                        d.motivo = "solo me quedan cartas de area: las tiro antes que mover cartas"
+                    d.bloquear -= repetidas or {c.indice for c in con_desventaja}
+                    d.motivo = ("no tengo las 3 ni ataques: tiro desventajas "
+                                + ("repetidas" if repetidas else "para que rote la mano"))
         otros = sorted(vivos - {destino})
         d.objetivo = 2 if 2 in otros else (otros[0] if otros else "rata")
         if d.forzar:
