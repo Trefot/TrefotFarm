@@ -125,6 +125,8 @@ def decidir(piso: int, fase: int, rata_en: int | None, vivos: set[int], cartas: 
         elif ya_movida:
             # Sin ataques, mejor tirarlas aunque peguen a un tronco que gastar las acciones moviendo cartas
             # (el usuario, 2026-12-03)
+            # Tambien las que la mandarian donde ya esta: el juego la mostraba jugable y el bot movia cartas (2026-12-03)
+            d.bloquear -= {c.indice for c in con_desventaja}
             d.motivo = "solo quedan desventajas: las tiro igual"
         elif ultima_del_turno and rata_en is not None:
             mover = [c.indice for c in movedoras if c.indice not in d.bloquear]

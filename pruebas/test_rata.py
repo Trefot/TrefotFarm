@@ -60,7 +60,7 @@ class Piso1(unittest.TestCase):
         cartas = [C(0, {"bleed"}), C(1, {"shock"}), C(2, {"poison"})]
         d = R.decidir(1, 1, 1, {1, 2, 3}, cartas, 3, False, {"bleed"})
         self.assertFalse({0, 1} & d.bloquear)
-        self.assertIn(2, d.bloquear, "Poison la mandaria al 1, donde ya esta: el juego no la deja")
+        self.assertNotIn(2, d.bloquear, "aunque la mande donde ya esta: el juego la mostraba jugable (2026-12-03)")
 
 
 class TroncoRoto(unittest.TestCase):
