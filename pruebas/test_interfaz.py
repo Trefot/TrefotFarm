@@ -196,12 +196,17 @@ class Interfaz(unittest.TestCase):
             catalogo.buscar.clear()
 
     def test_proximamente_se_muestra_en_gris_y_permite_consultar(self):
-        from lumen.modos.catalogo import CATALOGO
+        from lumen.modos import MODOS
+        from lumen.modos.catalogo import BESTIAS, CATALOGO
         catalogo = self.v.paginas["contenidos"].catalogo
         catalogo.grupo.setCurrentIndex(0)
-        rata = next(c for c in CATALOGO if c.id == "rata")
+        # Cualquier bestia aun sin modo (antes Ratatoskr, cerrado; reabierto en la 0.52.0)
+        rata = next((c for c in CATALOGO if c.grupo == BESTIAS
+                     and not any(d.id in MODOS for d in c.destinos)), None)
+        if rata is None:
+            self.skipTest("todas las bestias tienen ya su modo")
         catalogo.seleccionar(rata)
-        for pix in (catalogo.escena.imagen, next(b.imagen for c, b in catalogo.tarjetas if c.id == "rata")):
+        for pix in (catalogo.escena.imagen, next(b.imagen for c, b in catalogo.tarjetas if c.id == rata.id)):
             imagen = pix.toImage()
             for x in range(0, imagen.width(), 11):
                 for y in range(0, imagen.height(), 11):
