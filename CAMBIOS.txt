@@ -29,6 +29,12 @@ Etapas previstas:
 
 CAMBIOS
 -------
+0.49.4-alpha
+  - Fichas de los heroes (7dshub): gracia (11 heroes), mandamiento (23), unidad (8) y la segunda reliquia de Freyja y
+    Ellatte. Se ven en Personajes y el juego Inteligente suma la gracia y las dos reliquias como la pasiva.
+  - 12 textos actualizados con los de 7dshub (parches del juego): Mael, Bloody Ellie, Ellatte, Enjin, Riyo, Rudo,
+    Gawain, Cusack y Mona. Mael ya tiene reliquia.
+
 0.49.2-alpha
   - Indura (Enviar solicitud): la cuenta que invita pulsa "Preparation Complete" mientras siga el boton en pantalla
     (cada 6 s), no solo una vez. Si el toque no entraba, la sala se quedaba parada con la otra cuenta lista.

@@ -223,36 +223,113 @@ angel_of_despair_mael_oscuro:
   skill_1:
     nombre: Scythe of Silence
     rangos:
-    - 'Inflicts [00D5FF]Smite[-] damage equal to [FFAE00]200%[-] of Attack on [FFFFFF]one enemy[-].\n\n[00D5FF]Smite: [FFAE00]2x[-] Crit Chance Increase.\n[FFAE00]2x[-] Crit Damage Increase.\nDamage dealt
-      [FFAE00]+150%[-] to enemies affected by Mark of Retribution.[-]'
-    - 'Inflicts [00D5FF]Smite[-] damage equal to [FFAE00]300%[-] of Attack on [FFFFFF]one enemy[-].\n\n[00D5FF]Smite: [FFAE00]2x[-] Crit Chance Increase.\n[FFAE00]2x[-] Crit Damage Increase.\nDamage dealt
-      [FFAE00]+150%[-] to enemies affected by Mark of Retribution.[-]'
-    - 'Inflicts [00D5FF]Smite[-] damage equal to [FFAE00]500%[-] of Attack on [FFFFFF]one enemy[-].\n\n[00D5FF]Smite: [FFAE00]2x[-] Crit Chance Increase.\n[FFAE00]2x[-] Crit Damage Increase.\nDamage dealt
-      [FFAE00]+150%[-] to enemies affected by Mark of Retribution.[-]'
+    - 'Inflicts [00D5FF]Smite[-] damage equal to [FFAE00]200%[-] of Attack on [FFFFFF]one enemy[-].
+
+
+      [00D5FF]Smite: [FFAE00]2x[-] Crit Chance Increase. [FFAE00]3x[-] Crit Damage Increase.
+
+      Damage dealt [FFAE00]+150%[-] to enemies affected by Mark of Retribution.[-]'
+    - 'Inflicts [00D5FF]Smite[-] damage equal to [FFAE00]300%[-] of Attack on [FFFFFF]one enemy[-].
+
+
+      [00D5FF]Smite: [FFAE00]2x[-] Crit Chance Increase. [FFAE00]3x[-] Crit Damage Increase.
+
+      Damage dealt [FFAE00]+150%[-] to enemies affected by Mark of Retribution.[-]'
+    - 'Inflicts [00D5FF]Smite[-] damage equal to [FFAE00]500%[-] of Attack on [FFFFFF]one enemy[-].
+
+
+      [00D5FF]Smite: [FFAE00]2x[-] Crit Chance Increase. [FFAE00]3x[-] Crit Damage Increase.
+
+      Damage dealt [FFAE00]+150%[-] to enemies affected by Mark of Retribution.[-]'
   skill_2:
     nombre: Bell of Truth
     rangos:
-    - 'Inflicts [00D5FF]Ripple[-] damage equal to [FFAE00]180%[-] of Attack on [FFFFFF]all enemies[-].\n\n[00D5FF]Ripple: [FFAE00]3x[-] Pierce Rate Increase.\nIgnores enemy Defense.\nAttack [FFAE00]+50%[-]
-      when using skills.\nDamage dealt [FFAE00]+[-][FFAE00]30%[-] for [FFAE00]each[-] Punishing Wave on the target.[-]'
-    - 'Inflicts [00D5FF]Ripple[-] damage equal to [FFAE00]250%[-] of Attack on [FFFFFF]all enemies[-].\n\n[00D5FF]Ripple: [FFAE00]3x[-] Pierce Rate Increase.\nIgnores enemy Defense.\nAttack [FFAE00]+50%[-]
-      when using skills.\nDamage dealt [FFAE00]+[-][FFAE00]30%[-] for [FFAE00]each[-] Punishing Wave on the target.[-]'
-    - 'Inflicts [00D5FF]Ripple[-] damage equal to [FFAE00]390%[-] of Attack on [FFFFFF]all enemies[-].\n\n[00D5FF]Ripple: [FFAE00]3x[-] Pierce Rate Increase.\nIgnores enemy Defense.\nAttack [FFAE00]+50%[-]
-      when using skills.\nDamage dealt [FFAE00]+[-][FFAE00]30%[-] for [FFAE00]each[-] Punishing Wave on the target.[-]'
+    - 'Deals [00D5FF]Ripple[-] damage equal to [FFAE00]180%[-] of Attack to [FFFFFF]all enemies[-].
+
+
+      [00D5FF]Ripple: [FFAE00]5x[-] Pierce Rate Increase.
+
+      Ignores enemy Defense. Attack [FFAE00]+50%[-] when using skills.
+
+      Damage dealt [FFAE00]+[-][FFAE00]80%[-] for [FFAE00]each[-] Punishing Wave on the target.[-]'
+    - 'Deals [00D5FF]Ripple[-] damage equal to [FFAE00]250%[-] of Attack to [FFFFFF]all enemies[-].
+
+
+      [00D5FF]Ripple: [FFAE00]5x[-] Pierce Rate Increase.
+
+      Ignores enemy Defense. Attack [FFAE00]+50%[-] when using skills.
+
+      Damage dealt [FFAE00]+[-][FFAE00]80%[-] for [FFAE00]each[-] Punishing Wave on the target.[-]'
+    - 'Deals [00D5FF]Ripple[-] damage equal to [FFAE00]390%[-] of Attack to [FFFFFF]all enemies[-].
+
+
+      [00D5FF]Ripple: [FFAE00]5x[-] Pierce Rate Increase.
+
+      Ignores enemy Defense. Attack [FFAE00]+50%[-] when using skills.
+
+      Damage dealt [FFAE00]+[-][FFAE00]80%[-] for [FFAE00]each[-] Punishing Wave on the target.[-]'
   ulti:
     nombre: Incense of Purity & Light Jade of Love
-    texto: 'Applies [00D5FF]Mark of Retribution[-] on all enemies for [FFAE00]3 turns[-], inflicts [00D5FF]Smite[-] damage equal to [FFAE00]750%[-] of Attack, then applies [00D5FF]Ripple of Light[-] for
-      [FFAE00]1 turn(s)[-].\n\n[00D5FF]Mark of Retribution: Attack-related stats [FFAE00]-20%[-], Defense-related stats [FFAE00]-20%[-].\nSmite: [FFAE00]2x[-] Crit Chance Increase.\n[FFAE00]2x[-] Crit Damage
-      Increase.\nDamage dealt [FFAE00]+150%[-] against enemies affected by Mark of Retribution.\nRipple of Light: Fixes skill damage dealt, including those of Ultimate Moves, to [FFAE00]1[-]. (Limit [FFAE00]once[-])[-]'
+    texto: 'Inflicts [00D5FF]Mark of Retribution[-] on all enemies for [FFAE00]3 turns[-], deals [00D5FF]Smite[-] damage equal to [FFAE00]750%[-] of Attack, then inflicts [00D5FF]Ripple of Light[-] for
+      [FFAE00]1 turn(s)[-].
+
+
+      [00D5FF]Mark of Retribution: Attack-related stats [FFAE00]-20%[-], Defense-related stats [FFAE00]-20%[-].
+
+      Smite: [FFAE00]2x[-] Crit Chance Increase. [FFAE00]3x[-] Crit Damage Increase.
+
+      Damage dealt [FFAE00]+150%[-] against enemies affected by Mark of Retribution.
+
+      Ripple of Light: Fixes skill damage dealt, including those of Ultimate Moves, to [FFAE00]1[-]. (Limit [FFAE00]once[-])[-]'
   pasiva:
     nombre: Fallen Angel
-    texto: 'Increases all stats of [00D5FF]Goddess allies[-] by [FFAE00]4%[-] for [FFAE00]each[-] one participating in battle.\n\nThe hero''s basic stats increase by [FFAE00]2%[-] for [FFAE00]each[-] [00D5FF]Buff
-      and Debuff[-] effect active on the battlefield, up to a maximum of [FFAE00]20%[-].\n\nApplies [00D5FF]Mark of Good and Evil[-] on [00D5FF]Goddess allies[-] at the start of the battle for [FFAE00]3
-      turns[-].\n[C0C0C0]Mark of Good and Evil: Decreases damage taken by [FFAE00]30%[-] of the final damage when an enemy''s attack results in Crit Damage.\nBecomes immune to Stat Decrease.[-]\n\nApplies
-      [00D5FF]Punishing Wave[-] on all enemies at the start of the battle. When the hero [00D5FF]uses a skill[-] to deal damage to an enemy, an additional effect is applied.\n[C0C0C0]Punishing Wave: Damage
-      dealt [FFAE00]-20%[-]. (Stacks [FFAE00]3 times[-])[-]\n\nWhen [00D5FF]Punishing Wave[-] reaches max stacks, they are removed and replaced with [00D5FF]Ripple of Light[-] for [FFAE00]1 turn[-].\n[C0C0C0]Ripple
-      of Light: Fixes skill damage dealt, including those of Ultimate Moves, to [FFAE00]1[-]. (Limit [FFAE00]once[-])[-]\n\nIf the hero deals damage to an enemy with a [00D5FF]single-target attack[-], that
-      enemy will be inflicted with [00D5FF]Mark of Retribution[-] for [FFAE00]3 turns[-].\n[C0C0C0]Mark of Retribution: Attack-related stats [FFAE00]-20%[-], Defense-related stats [FFAE00]-20%[-][-]\n\nIf
-      an enemy with [00D5FF]Mark of Retribution[-] is [00D5FF]defeated[-] by the hero''s [00D5FF]single-target attack[-], [FFAE00]100%[-] of the final damage will be dealt to [FFAE00]1[-] random enemy.'
+    texto: 'For [FFAE00]each[-] [00D5FF]Goddess ally[-] participating in battle, increases all their stats by [FFAE00]4%[-].
+
+
+      The hero''s basic stats increase by [FFAE00]2%[-] for [FFAE00]each[-] [00D5FF]Buff and Debuff[-] effect active on the battlefield, up to a maximum of [FFAE00]20%[-].
+
+
+      Applies [00D5FF]Mark of Good and Evil[-] on [00D5FF]Goddess allies[-] at the start of the battle for [FFAE00]3 turns[-].
+
+      [C0C0C0]Mark of Good and Evil: Decreases damage taken equal to [FF8000]50%[-] of the final damage when an enemy''s skill results in Crit Damage.
+
+      Becomes immune to Stat Decrease.[-]
+
+
+      Inflicts [00D5FF]Punishing Wave[-] on all enemies at the start of the battle. When the hero [00D5FF]uses a skill[-] to deal damage to an enemy, an additional effect is applied.
+
+      [C0C0C0]Punishing Wave: Damage dealt [FFAE00]-20%[-]. (Stacks [FFAE00]3 times[-])[-]
+
+
+      When [00D5FF]Punishing Wave[-] reaches max stacks, they are removed and replaced with [00D5FF]Ripple of Light[-] for [FFAE00]1 turn[-].
+
+      [C0C0C0]Ripple of Light: Fixes skill damage dealt, including those of Ultimate Moves, to [FFAE00]1[-]. (Limit [FFAE00]once[-])[-]
+
+
+      [00D5FF]Restricts Recovery-related stats[-] for enemies affected by the [00D5FF]Ripple of Light[-] effect.
+
+
+      Inflicts [00D5FF]Mark of Retribution[-] for [FFAE00]3 turns[-] on enemies when the hero [00D5FF]uses a single-target attack[-] to deal damage to the enemy.
+
+      [C0C0C0]Mark of Retribution: Attack-related stats [FFAE00]-20%[-], Defense-related stats [FFAE00]-20%[-][-]
+
+
+      If an enemy with [00D5FF]Mark of Retribution[-] is [00D5FF]defeated[-] by the hero''s [00D5FF]single-target attack[-], [FFAE00]100%[-] of the final damage will be additionally dealt to [FFAE00]1[-]
+      random enemy.'
+  mandamiento:
+    nombre: Commandments of Love, Truth, Reticence, and Purity
+    texto: 'When using an [00D5FF]all-target attack[-] other than the Ultimate Move, all heroes on the battlefield have their HP-related stats decreased by [FFAE00]7%[-] for [FFAE00]2 turns[-] before the
+      skill activates.
+
+      [00D5FF](Applies to both allies and enemies. Stacks [FFAE00]2 times[-].)[-]'
+  reliquia:
+    nombre: Ymir's Engraved Gauntlets
+    texto: 'Inflicts [FFAE00]1[-] [00D5FF]Punishing Wave[-] on the [00D5FF]enemy with the highest Attack[-] at the start of the battle.
+
+      For [FFAE00]every[-] [00D5FF]Punishing Wave[-] on the enemy, the hero''s [00D5FF]damage dealt[-] increases by [FFAE00]30%[-].
+
+
+      If there are enemies affected by [00D5FF]Ripple of Light[-], increases [00D5FF]Goddess allies''[-] basic stats by [FFAE00]10%[-].'
   perfil:
     edad: 3,500 years old
     altura: 187cm
@@ -472,6 +549,11 @@ berserk_estarossa_azul:
   reliquia:
     nombre: Garmr's Claw
     texto: Depletes [FFAE00]1 orb[-] from the Ultimate Move Gauges of all enemies at the end of the turn when an enemy dies from the [00D5FF]hero's skill use[-].
+  mandamiento:
+    nombre: Commandments of Love, Truth, and Reticence
+    texto: 'Removes [FFAE00]1[-] Buff applied to the hero when the hero uses a skill in [00D5FF]PVP[-].
+
+      [00D5FF](Applies to both allies and enemies, applies when entering battle)[-]'
   perfil:
     edad: 380 years old
     altura: 200cm
@@ -510,6 +592,11 @@ berserk_estarossa_rojo:
   reliquia:
     nombre: Garmr's Claw
     texto: Depletes [FFAE00]1 orb[-] from the Ultimate Move Gauges of all enemies at the end of the turn when an enemy dies from the [00D5FF]hero's skill use[-].
+  mandamiento:
+    nombre: Commandments of Love, Truth, and Reticence
+    texto: 'Removes [FFAE00]1[-] Buff applied to the hero when the hero uses a skill in [00D5FF]PVP[-].
+
+      [00D5FF](Applies to both allies and enemies, applies when entering battle)[-]'
   perfil:
     edad: 380 years old
     altura: 200cm
@@ -1204,6 +1291,15 @@ celestial_ellatte_azul:
   reliquia:
     nombre: Aurora Sword of the Far North
     texto: Increases allies' basic stats by [FFAE00]3%[-] every time the hero uses a skill in [00D5FF]Knighthood Boss Battle[-].\n[00D5FF](Limit [FFAE00]5% time(s)[-])[-]
+  reliquia_2:
+    nombre: Blessed Sword of the Ljosalfar
+    texto: 'For [FFAE00]each[-] [00D5FF]Goddess ally[-] participating in battle, the hero''s basic stats increase by [FFAE00]5%[-].
+
+
+      When the hero [00D5FF]participates in battle while being in the Secondary Slot[-], grants [00D5FF]Goddess allies[-] an effect that increases all their stats by [FFAE00]10%[-] for [FFAE00]2 turn(s)[-]
+
+
+      When the hero [00D5FF]uses their Recovery Skill[-], grants [00D5FF]Goddess allies[-] an effect that increases their Attack by [FFAE00]40%[-] for [FFAE00]2 turn(s)[-]. (Limit: [FFAE00]once[-])'
   perfil:
     altura: 162cm
     cumpleanos: 5/21
@@ -1234,6 +1330,15 @@ celestial_ellatte_rojo:
   reliquia:
     nombre: Aurora Sword of the Far North
     texto: Increases allies' basic stats by [FFAE00]3%[-] every time the hero uses a skill in [00D5FF]Knighthood Boss Battle[-].\n[00D5FF](Limit [FFAE00]5% time(s)[-])[-]
+  reliquia_2:
+    nombre: Blessed Sword of the Ljosalfar
+    texto: 'For [FFAE00]each[-] [00D5FF]Goddess ally[-] participating in battle, the hero''s basic stats increase by [FFAE00]5%[-].
+
+
+      When the hero [00D5FF]participates in battle while being in the Secondary Slot[-], grants [00D5FF]Goddess allies[-] an effect that increases all their stats by [FFAE00]10%[-] for [FFAE00]2 turn(s)[-]
+
+
+      When the hero [00D5FF]uses their Recovery Skill[-], grants [00D5FF]Goddess allies[-] an effect that increases their Attack by [FFAE00]40%[-] for [FFAE00]2 turn(s)[-]. (Limit: [FFAE00]once[-])'
   perfil:
     altura: 162cm
     cumpleanos: 5/21
@@ -1243,25 +1348,70 @@ celestial_ellatte_verde:
   skill_1:
     nombre: Angel Assault
     rangos:
-    - Inflicts damage equal to [FFAE00]120%[-] of Attack on [FFFFFF]one enemy[-] and [00D5FF]depletes[-] [FFAE00]1[-] Ultimate Move Gauge [FFAE00]orb(s)[-].
-    - Inflicts damage equal to [FFAE00]300%[-] of Attack on [FFFFFF]one enemy[-] and [00D5FF]depletes[-] [FFAE00]1[-] Ultimate Move Gauge [FFAE00]orb(s)[-].
-    - Inflicts damage equal to [FFAE00]450%[-] of Attack on [FFFFFF]one enemy[-] and [00D5FF]depletes[-] [FFAE00]3[-] Ultimate Move Gauge [FFAE00]orb(s)[-].
+    - 'Inflicts [00D5FF]Sacred Light[-] damage equal to [FFAE00]132%[-] of Attack on [FFFFFF]one enemy[-], and [00D5FF]depletes[-] [FFAE00]1[-] Ultimate Move Gauge [FFAE00]orb(s)[-].
+
+
+      [00D5FF]Sacred Light: [FFAE00]5x[-] Pierce Rate Increase
+
+      For [FFAE00]every[-] Buff applied on them, the hero''s damage dealt [FFAE00]+[FFAE00]30%[-][-][-]'
+    - 'Inflicts [00D5FF]Sacred Light[-] damage equal to [FFAE00]330%[-] of Attack on [FFFFFF]one enemy[-], and [00D5FF]depletes[-] [FFAE00]2[-] Ultimate Move Gauge [FFAE00]orb(s)[-].
+
+
+      [00D5FF]Sacred Light: [FFAE00]5x[-] Pierce Rate Increase
+
+      For [FFAE00]every[-] Buff applied on them, the hero''s damage dealt [FFAE00]+[FFAE00]30%[-][-][-]'
+    - 'Inflicts [00D5FF]Sacred Light[-] damage equal to [FFAE00]495%[-] of Attack on [FFFFFF]one enemy[-], and [00D5FF]depletes[-] [FFAE00]3[-] Ultimate Move Gauge [FFAE00]orb(s)[-].
+
+
+      [00D5FF]Sacred Light: [FFAE00]5x[-] Pierce Rate Increase
+
+      For [FFAE00]every[-] Buff applied on them, the hero''s damage dealt [FFAE00]+[FFAE00]30%[-][-][-]'
   skill_2:
     nombre: Healing Mist
     rangos:
-    - Heals HP of [FFFFFF]all allies[-] equal to [00FF00]200%[-] of Attack.
-    - Heals HP of [FFFFFF]all allies[-] equal to [00FF00]240%[-] of Attack and [00D5FF]removes Debuffs[-].
-    - Heals HP of [FFFFFF]all allies[-] equal to [00FF00]400%[-] of Attack and [00D5FF]removes Debuffs[-].
+    - 'Heals [FFFFFF]all allies[-]''s HP equal to [00FF00]220%[-] of Attack.
+
+      After [00D5FF]removing Debuffs[-], Crit Resistance and Crit Defense increase by [FFAE00]30%[-] for [FFAE00]2 turn(s)[-].'
+    - 'Heals [FFFFFF]all allies[-]''s HP equal to [00FF00]264%[-] of Attack.
+
+      After [00D5FF]removing Debuffs[-], Crit Resistance and Crit Defense increase by [FFAE00]50%[-] for [FFAE00]2 turn(s)[-].'
+    - 'Heals [FFFFFF]all allies[-]''s HP equal to [00FF00]440%[-] of Attack.
+
+      After [00D5FF]removing Debuffs[-], Crit Resistance and Crit Defense increase by [FFAE00]80%[-] for [FFAE00]3 turn(s)[-].'
   ulti:
     nombre: Dancing Ray
-    texto: '[00D5FF]Removes Debuffs[-] from [FFFFFF]all allies[-]. Grants [00D5FF]Debuff Immunity[-] and increases [00D5FF]Defense-related stats[-] by [FFAE00]150%[-] for [FFAE00]4 turns[-].'
+    texto: '[00D5FF]Removes Debuffs[-] from [FFFFFF]all allies[-]. For [FFAE00]4 turns[-], [00D5FF]Debuff Immunity[-] is granted, Attack-related stats increase by [FFAE00][FFAE00]50[-]%[-], and Defense-related
+      stats increase by [FFAE00][FFAE00]150[-]%[-].'
   pasiva:
     nombre: Goddess's Helper
-    texto: Increases basic stats of [00D5FF]Goddess allies[-] by [FFAE00]5%[-] for [FFAE00]every[-] [00D5FF]Goddess ally[-] participating in battle. Increases [00D5FF]Goddess allies[-]' damage dealt by
-      [FFAE00]3%[-] for [FFAE00]every[-] Buff applied to [00D5FF]Goddess allies[-].\n[00D5FF](Limit [FFAE00]8 times[-])[-]
+    texto: 'For [FFAE00]each[-] [00D5FF]Goddess ally[-] participating in battle, their basic stats increase by [FFAE00]5%[-] and Max HP increases by [FFAE00]10%[-].
+
+
+      At the start of the battle, for [FFAE00]2 turn(s)[-], [00D5FF]Protection of Purity[-] is granted to [00D5FF]Goddess allies[-].
+
+      [C0C0C0]Protection of Purity: Defense-related stats [FFAE00]+40%[-]
+
+      Immediately recovers [FFAE00]50%[-] of damage taken when attacked during the enemy''s turn.[-]
+
+
+      For [FFAE00]every[-] Buff the [00D5FF]Goddess allies[-] have, [00D5FF]Goddess allies''[-] [00D5FF]damage dealt[-] increases by [FFAE00]10%[-] and their [00D5FF]damage taken[-] decreases by [FFAE00]10%[-].
+      [FFAE00](10%70199410% time(s))[-]
+
+
+      Each time the hero reduces the enemy''s Ultimate Move Gauge, all the stats of enemies decrease by [FFAE00]5%[-], and [00D5FF]Goddess allies''[-] basic stats increase by [FFAE00]10%[-]. [FFAE00](3%
+      time(s))[-]'
   reliquia:
     nombre: Aurora Sword of the Far North
     texto: Increases allies' basic stats by [FFAE00]3%[-] every time the hero uses a skill in [00D5FF]Knighthood Boss Battle[-].\n[00D5FF](Limit [FFAE00]5% time(s)[-])[-]
+  reliquia_2:
+    nombre: Blessed Sword of the Ljosalfar
+    texto: 'For [FFAE00]each[-] [00D5FF]Goddess ally[-] participating in battle, the hero''s basic stats increase by [FFAE00]5%[-].
+
+
+      When the hero [00D5FF]participates in battle while being in the Secondary Slot[-], grants [00D5FF]Goddess allies[-] an effect that increases all their stats by [FFAE00]10%[-] for [FFAE00]2 turn(s)[-]
+
+
+      When the hero [00D5FF]uses their Recovery Skill[-], grants [00D5FF]Goddess allies[-] an effect that increases their Attack by [FFAE00]40%[-] for [FFAE00]2 turn(s)[-]. (Limit: [FFAE00]once[-])'
   perfil:
     altura: 162cm
     cumpleanos: 5/21
@@ -1358,13 +1508,30 @@ cleaner_enjin_claro:
       [FFAE00]3x[-] Pierce Rate and [FFAE00]3x[-] Crit Chance Increase.\nIncreases damage dealt by half of Pierce Rate.[-]'
   pasiva:
     nombre: Leader of Akuta
-    texto: 'Increases [00D5FF]Human allies''[-] basic stats by [FFAE00]6%[-] and Pierce Rate by [FFAE00]20%[-] for [FFAE00]each[-] one participating in battle.\n\nGains [00D5FF]Umbreaker[-] at the start
-      of the battle.\n[C0C0C0]Umbreaker: Attack-related stats [FFAE00]+30%[-], Pierce Rate [FFAE00]+80%[-].\nUmbreaker is Upgraded when the hero defeats an enemy. (Limit [FFAE00]once[-]).\nUpgrade: Enhances
-      the Umbreaker by [FF8000]50%[-].[-]\n\n[00D5FF]Revives[-] with the same amount of HP before dying, but Recovery Rate decreases by [FFAE00]50%[-]. [FFAE00](Once)[-]\n\nAt the end of the allies'' turn
-      or enemy''s turn, or when a [00D5FF]Human ally[-] uses a skill during the allies'' turn, the hero gains [00D5FF]Drive[-] for [FFAE00]3 turns[-]. Using a skill while [00D5FF]Drive[-] is at max stacks
-      grants the hero [00D5FF]Overheat[-] for [FFAE00]1 turn[-] and allies a [FFAE00]5%[-] Defense Decrease for [FFAE00]2 turns[-].\n[C0C0C0]Drive: Pierce Rate [FFAE00]+80%[-]. (Stacks [FFAE00]3 times[-])\nOverheat:
-      Inflicts additional damage equal to [FF8000]150%[-] of the hero''s Attack on all enemies and decreases their Attack-related stats by [FFAE00]-30%[-] for [FFAE00]2 turns[-] at the start of the enemy''s
-      turn.\n(Removes all Drive effects when removed)[-]'
+    texto: 'Increases [00D5FF]Human allies''[-] basic stats by [FFAE00]6%[-] and Pierce Rate by [FFAE00]20%[-] for [FFAE00]each[-] one participating in battle.
+
+
+      Gains [00D5FF]Umbreaker[-] at the start of the battle.
+
+      [C0C0C0]Umbreaker: Attack-related stats [FFAE00]+30%[-], Pierce Rate [FFAE00]+80%[-].
+
+      Umbreaker is Upgraded when the hero defeats an enemy. (Limit [FFAE00]once[-])
+
+      Upgrade: Enhances the Umbreaker by [FF8000]50%[-].[-]
+
+
+      [00D5FF]Revives[-] with the same amount of HP before dying, but final Recovery Rate decreases by [FFAE00]50%[-]. [FFAE00](Once)[-]
+
+
+      At the end of the allies'' turn or enemy''s turn, or when a [00D5FF]Human ally[-] uses a skill during the allies'' turn, the hero gains [00D5FF]Drive[-] for [FFAE00]3 turns[-]. Using a skill while
+      [00D5FF]Drive[-] is at max stacks grants the hero [00D5FF]Overheat[-] for [FFAE00]1 turn[-] and allies a [FFAE00]5%[-] Defense Decrease for [FFAE00]2 turns[-].
+
+      [C0C0C0]Drive: Pierce Rate [FFAE00]+80%[-]. (Stacks [FFAE00]3 times[-])
+
+      Overheat: Inflicts additional damage equal to [FF8000]150%[-] of the hero''s Attack on all enemies and decreases their Attack-related stats by [FFAE00]30%[-] for [FFAE00]2 turns[-] at the start of
+      the enemy''s turn.
+
+      (Removes all Drive effects when removed)[-]'
   reliquia:
     nombre: Compass of Asgard
     texto: When a [00D5FF]Human ally[-] uses a skill on an enemy while the hero has [00D5FF]Overheat[-], [00D5FF]damage dealt[-] increases by [FFAE00]50%[-] of the hero's increased Pierce Rate.
@@ -1396,11 +1563,29 @@ cleaner_riyo_verde:
       [FFAE00]each[-] The Ripper on the hero.[-]'
   pasiva:
     nombre: Snip!
-    texto: 'Increases [00D5FF]Human allies''[-] basic stats by [FFAE00]6%[-] for [FFAE00]each[-] one participating in battle.\n\n[00D5FF]Revives[-] with the same amount of HP before dying, but Recovery
-      Rate decreases by [FFAE00]50%[-]. [FFAE00](Once)[-]\n\nGrants [00D5FF]Human allies[-] [00D5FF]Survival Instinct[-] for [FF8000]3 turns[-] at the start of the battle.\n[C0C0C0]Survival Instinct: HP-related
-      stats [FF8000]+30%[-].\n[FFAE00]0%[-] chance to take critical strike damage from enemy skills.\nStats do not fall below their initial values.[-]\n\nWhen a [00D5FF]Human ally[-] [00D5FF]uses a single-target
-      attack[-], or when taking damage from a skill during the enemy''s turn, the hero gains [00D5FF]The Ripper[-] for [FFAE00]2 turns[-].\n[C0C0C0]The Ripper: Human allies'' Pierce Rate [FF8000]+50%[-].\n(Stacks
-      [FFAE00]3 times[-])[-]\n\nRemoves [FFAE00]1 orb[-] from the target''s Ultimate Move Gauge when the hero uses a Stance Cancel skill to remove an enemy''s Stance.'
+    texto: 'Increases [00D5FF]Human allies''[-] basic stats by [FFAE00]6%[-] for [FFAE00]each[-] one participating in battle.
+
+
+      [00D5FF]Revives[-] with the same amount of HP before dying, but final Recovery Rate decreases by [FFAE00]50%[-]. [FFAE00](Once)[-]
+
+
+      Grants [00D5FF]Human allies[-] [00D5FF]Survival Instinct[-] for [FF8000]3 turns[-] at the start of the battle.
+
+      [C0C0C0]Survival Instinct: HP-related stats [FF8000]+30%[-].
+
+      Lowers Crit Chance to [FFAE00]0%[-] when an enemy uses their skill.
+
+      All stats do not fall below their initial values.[-]
+
+
+      When a [00D5FF]Human ally[-] [00D5FF]uses a single-target attack[-], or when taking damage from a skill during the enemy''s turn, the hero gains [00D5FF]The Ripper[-] for [FFAE00]2 turns[-].
+
+      [C0C0C0]The Ripper: Human allies'' Pierce Rate [FF8000]+50%[-].
+
+      (Stacks [FFAE00]3 times[-])[-]
+
+
+      Removes [FFAE00]1 orb[-] from the target''s Ultimate Move Gauge when the hero uses a Stance Cancel skill to remove an enemy''s Stance.'
   reliquia:
     nombre: Soul Shears of Nastrond
     texto: Each time [00D5FF]The Ripper[-] is gained, the hero's Attack-related stats increase by [FFAE00]10%[-]. [FFAE00](3 times)[-]
@@ -1431,13 +1616,33 @@ cleaner_rudo_rojo:
       [FFAE00]3x[-] Pierce Rate Increase.\nRemoves [FFAE00]1[-] Buff effect from the target.\nDamage dealt [FFAE00]+[FFAE00]50%[-][-] while Recycle is active.[-]'
   pasiva:
     nombre: Sphereite
-    texto: 'For [FFAE00]each[-] [00D5FF]Human ally[-] participating in battle, their basic stats increase by [FFAE00]6%[-] and the hero''s Max HP increases by [FFAE00]15%[-].\n\nGains [00D5FF]Reduce[-]
-      for [FFAE00]2 turns[-] at the start of the battle.\n[C0C0C0]Reduce: Allies other than the hero cannot be targeted.\nDecreases final damage by [FF8000]50%[-] when an ally takes damage from an enemy''s
-      skill.\nDoes not trigger if a non-Human ally is participating in battle.[-]\n\nWhen [00D5FF]Reduce[-] is removed from the hero, allies receive [FF8000]60%[-] [00D5FF]Damage Taken Suppression[-] for
-      [FFAE00]2 turns[-].\n\n[00D5FF]Revives[-] with the same amount of HP before dying, but Recovery Rate decreases by [FFAE00]50%[-]. [FFAE00](Once)[-]\n\nWhen the hero uses a skill, or if a [00D5FF]Human
-      ally[-] takes damage from a skill during the enemy''s turn, the hero gains [00D5FF]Reuse[-] for [FFAE00]2 turns[-]. At the start of the allies'' turn, [00D5FF]Reuse[-] is removed and [00D5FF]Recycle[-]
-      is gained for [FFAE00]2 turns[-].\n[C0C0C0]Reuse: Defense-related stats [FFAE00]+50%[-], damage taken [FF8000]-100%[-].\nRecycle: Attack [FFAE00]+50%[-], Crit Chance [FFAE00]+100%[-].[-]\n\nRemoves
-      [FFAE00]1[-] Debuff from self and grants [00D5FF]Human allies[-] [FFAE00]1[-] [00D5FF]Evade[-] for [FFAE00]1 turn[-] at the start of the allies'' turn.'
+    texto: 'For [FFAE00]each[-] [00D5FF]Human ally[-] participating in battle, their basic stats increase by [FFAE00]6%[-] and the hero''s Max HP increases by [FFAE00]15%[-].
+
+
+      Gains [00D5FF]Reduce[-] for [FFAE00]2 turns[-] at the start of the battle.
+
+      [C0C0C0]Reduce: Allies other than the hero cannot be targeted.
+
+      Decreases final damage by [FF8000]50%[-] when an ally takes damage from an enemy''s skill.
+
+      Does not trigger if a non-Human ally is participating in battle.[-]
+
+
+      When [00D5FF]Reduce[-] is removed from the hero, allies receive [FF8000]60%[-] [00D5FF]Damage Taken Suppression[-] for [FFAE00]2 turns[-].
+
+
+      [00D5FF]Revives[-] with the same amount of HP before dying, but final Recovery Rate decreases by [FFAE00]50%[-]. [FFAE00](Once)[-]
+
+
+      When the hero uses a skill, or if a [00D5FF]Human ally[-] takes damage from a skill during the enemy''s turn, the hero gains [00D5FF]Reuse[-] for [FFAE00]2 turns[-]. At the start of the allies'' turn,
+      [00D5FF]Reuse[-] is removed and [00D5FF]Recycle[-] is gained for [FFAE00]2 turns[-].
+
+      [C0C0C0]Reuse: Defense-related stats [FFAE00]+50%[-], damage taken [FF8000]-100%[-].
+
+      Recycle: Attack [FFAE00]+50%[-], Crit Chance [FFAE00]+100%[-].[-]
+
+
+      Removes [FFAE00]1[-] Debuff from self and grants [00D5FF]Human allies[-] [FFAE00]1[-] [00D5FF]Evade[-] for [FFAE00]1 turn[-] at the start of the allies'' turn.'
   reliquia:
     nombre: Blazing Dvergr Boots
     texto: Each time [00D5FF]Recycle[-] is gained or enemy Buff effects are removed using a [00D5FF]Reforge[-] skill, [00D5FF]Human allies'[-] Attack-related stats increase by [FFAE00]5%[-]. [FFAE00](5
@@ -1537,6 +1742,11 @@ covenant_of_light_ludociel_rojo:
   reliquia:
     nombre: Angurvadal
     texto: For each ally from [00D5FF][The Four Archangels][-] on the battlefield, increases the hero's damage dealt to enemies by [FFAE00]5%[-] and decreases the hero's damage taken by [FFAE00]5%[-].
+  gracia:
+    nombre: Grace of Flash
+    texto: 'Increases the hero''s attack by [FFAE00]5%[-] for [FFAE00]each[-] Stance or Buff on the enemy when using a skill.
+
+      [00D5FF](Applies before skill activation)[-]'
   perfil:
     edad: 22 years old
     altura: 165cm
@@ -1572,6 +1782,11 @@ covenant_of_light_sariel_rojo:
     nombre: Njord's Storm Gloves
     texto: Increases Attack by [FFAE00]20%[-] for [FFAE00]1 turn[-] when the enemy uses a skill to attack the hero. When the hero uses a [00D5FF]skill or counter[-] to deal damage to an enemy, the hero
       recovers HP by [FFAE00]15%[-] of the damage dealt.
+  gracia:
+    nombre: Grace of Tornado
+    texto: 'Decreases all enemies'' Crit Chance by [FFAE00]3%[-] and Crit Damage by [FFAE00]8%[-] for [FFAE00]2 turns[-] whenever the hero uses a skill.
+
+      [00D5FF](Limit 5 times)[-]'
   perfil:
     edad: 14 years old
     altura: 148cm
@@ -1607,6 +1822,11 @@ covenant_of_light_sariel_verde:
     nombre: Njord's Storm Gloves
     texto: Increases Attack by [FFAE00]20%[-] for [FFAE00]1 turn[-] when the enemy uses a skill to attack the hero. When the hero uses a [00D5FF]skill or counter[-] to deal damage to an enemy, the hero
       recovers HP by [FFAE00]15%[-] of the damage dealt.
+  gracia:
+    nombre: Grace of Tornado
+    texto: 'Decreases all enemies'' Crit Chance by [FFAE00]3%[-] and Crit Damage by [FFAE00]8%[-] for [FFAE00]2 turns[-] whenever the hero uses a skill.
+
+      [00D5FF](Limit 5 times)[-]'
   perfil:
     edad: 14 years old
     altura: 148cm
@@ -1640,6 +1860,12 @@ covenant_of_light_tarmiel_rojo:
   reliquia:
     nombre: Hvergelmir Rapids Bracelets
     texto: Applies an [00D5FF]Ultimate Move Disable effect[-] for [FFAE00]2 turns[-] every time an enemy Ultimate Move Gauge reaches [FFAE00]5 orb(s)[-] or more.
+  gracia:
+    nombre: Grace of Ocean
+    texto: 'If the hero is attacked during the enemy''s turn, immediately recovers [FFAE00]30%[-] of damage taken. If taking damage [FFAE00]twice[-] or more from skills of the same enemy in the same turn,
+      [00D5FF]restricts all skill effects, including Ultimate Moves[-], of that enemy for [FFAE00]2 turns[-].
+
+      [00D5FF](Excludes Stance and Recovery Skills)[-]'
   perfil:
     cumpleanos: 7/13
     voz: Ryota Suzuki
@@ -1962,6 +2188,11 @@ derieri_of_purity_azul:
     nombre: Modgudr's Gauntlet
     texto: Increases HP by [FFAE00]5%[-] for [FFAE00]3 turns[-] each time the [00D5FF]hero uses a skill[-], up to [FFAE00]3 times[-]. When this effect reaches [00D5FF]max stacks[-], Crit Chance is increased
       by [FFAE00]20%[-] and Crit Damage by [FFAE00]80%[-] for [FFAE00]2 turns[-].
+  mandamiento:
+    nombre: Commandment of Purity
+    texto: 'Decreases the damage of ranged skills by [FFAE00]35%[-] in PVP.
+
+      [00D5FF](Applies to both allies and enemies when entering battle, excludes Ultimate Moves)[-]'
   perfil:
     edad: 377 years old
     altura: 162cm
@@ -1992,6 +2223,11 @@ derieri_of_purity_rojo:
     nombre: Modgudr's Gauntlet
     texto: Increases HP by [FFAE00]5%[-] for [FFAE00]3 turns[-] each time the [00D5FF]hero uses a skill[-], up to [FFAE00]3 times[-]. When this effect reaches [00D5FF]max stacks[-], Crit Chance is increased
       by [FFAE00]20%[-] and Crit Damage by [FFAE00]80%[-] for [FFAE00]2 turns[-].
+  mandamiento:
+    nombre: Commandment of Purity
+    texto: 'Decreases the damage of ranged skills by [FFAE00]35%[-] in PVP.
+
+      [00D5FF](Applies to both allies and enemies when entering battle, excludes Ultimate Moves)[-]'
   perfil:
     edad: 377 years old
     altura: 162cm
@@ -2022,6 +2258,11 @@ derieri_of_purity_verde:
     nombre: Modgudr's Gauntlet
     texto: Increases HP by [FFAE00]5%[-] for [FFAE00]3 turns[-] each time the [00D5FF]hero uses a skill[-], up to [FFAE00]3 times[-]. When this effect reaches [00D5FF]max stacks[-], Crit Chance is increased
       by [FFAE00]20%[-] and Crit Damage by [FFAE00]80%[-] for [FFAE00]2 turns[-].
+  mandamiento:
+    nombre: Commandment of Purity
+    texto: 'Decreases the damage of ranged skills by [FFAE00]35%[-] in PVP.
+
+      [00D5FF](Applies to both allies and enemies when entering battle, excludes Ultimate Moves)[-]'
   perfil:
     edad: 377 years old
     altura: 162cm
@@ -2053,6 +2294,10 @@ drole_of_patience_azul:
   reliquia:
     nombre: Mundilfari's Gloves
     texto: Decreases allies' damage taken by [FFAE00]5%[-] for [FFAE00]each[-] Buff on the hero.\n[00D5FF](Limit [FFAE00]8[-] time(s))[-]
+  mandamiento:
+    nombre: Commandment of Patience
+    texto: Applies an effect that increases Resistance by [FFAE00]30%[-] for [FFAE00]3 turns[-] upon taking damage from a skill in PVP. [00D5FF](Applies to Allied and Enemy heroes, applies when entering
+      battle, stacks up to 3 times)[-]
   perfil:
     edad: Around 880 years old
     altura: 2580cm
@@ -2088,6 +2333,10 @@ drole_of_patience_rojo:
   reliquia:
     nombre: Mundilfari's Gloves
     texto: Decreases allies' damage taken by [FFAE00]5%[-] for [FFAE00]each[-] Buff on the hero.\n[00D5FF](Limit [FFAE00]8[-] time(s))[-]
+  mandamiento:
+    nombre: Commandment of Patience
+    texto: Applies an effect that increases Resistance by [FFAE00]30%[-] for [FFAE00]3 turns[-] upon taking damage from a skill in PVP. [00D5FF](Applies to Allied and Enemy heroes, applies when entering
+      battle, stacks up to 3 times)[-]
   perfil:
     edad: Around 880 years old
     altura: 2580cm
@@ -2120,6 +2369,10 @@ drole_of_patience_verde:
   reliquia:
     nombre: Mundilfari's Gloves
     texto: Decreases allies' damage taken by [FFAE00]5%[-] for [FFAE00]each[-] Buff on the hero.\n[00D5FF](Limit [FFAE00]8[-] time(s))[-]
+  mandamiento:
+    nombre: Commandment of Patience
+    texto: Applies an effect that increases Resistance by [FFAE00]30%[-] for [FFAE00]3 turns[-] upon taking damage from a skill in PVP. [00D5FF](Applies to Allied and Enemy heroes, applies when entering
+      battle, stacks up to 3 times)[-]
   perfil:
     edad: Around 880 years old
     altura: 2580cm
@@ -2661,6 +2914,9 @@ escanor_the_indomitable_verde:
       ally[-] participating in battle, and the hero''s Attack-related stats are increased by [FFAE00]20%[-] for [FFAE00]each[-] [00D5FF]applicable ally[-] that dies. The hero is always [00D5FF]immune to
       stat decrease effects[-].\n\n[00D5FF]Burning Sun: Inflicts additional damage equal to [FFAE00]40%[-] of the target''s increased Max HP when using a single-target attack.\nApplicable Ally: Humans,
       [The Seven Deadly Sins][-]'
+  gracia:
+    nombre: Grace of Sunshine
+    texto: Increases the hero's Max HP and Crit Defense by [FFAE00]10%[-].
   perfil:
     edad: 40 years old
     altura: 165~325cm
@@ -2692,6 +2948,11 @@ estarossa_of_love_rojo:
     nombre: Chaos Dagger of Elivagar
     texto: For [FFAE00]each[-] [00D5FF]Demon ally[-] participating in battle, their [00D5FF]damage taken[-] decreases by [FFAE00]20%[-].\n\nWhile the hero is assuming a Stance, their Attack-related stats
       increase by [FFAE00]30%[-] and all enemies' Defense-related stats decrease by [FFAE00]20%[-].
+  mandamiento:
+    nombre: Commandment of Love
+    texto: 'Decreases Attack-related stats by [FFAE00]20%[-] for [FFAE00]3 turns[-] upon inflicting damage with a skill.
+
+      [00D5FF](Applies to both allies and enemies when entering battle, excludes Death Match)[-]'
   perfil:
     edad: 380 years old
     altura: 200cm
@@ -2733,6 +2994,11 @@ estarossa_of_love_verde:
     nombre: Chaos Dagger of Elivagar
     texto: For [FFAE00]each[-] [00D5FF]Demon ally[-] participating in battle, their [00D5FF]damage taken[-] decreases by [FFAE00]20%[-].\n\nWhile the hero is assuming a Stance, their Attack-related stats
       increase by [FFAE00]30%[-] and all enemies' Defense-related stats decrease by [FFAE00]20%[-].
+  mandamiento:
+    nombre: Commandment of Love
+    texto: 'Decreases Attack-related stats by [FFAE00]20%[-] for [FFAE00]3 turns[-] upon inflicting damage with a skill.
+
+      [00D5FF](Applies to both allies and enemies when entering battle, excludes Death Match)[-]'
   perfil:
     edad: 380 years old
     altura: 200cm
@@ -2831,6 +3097,11 @@ executioner_zeldris_verde:
   reliquia:
     nombre: Kvasir's Blade of Resentment
     texto: Decreases Debuffed enemies' Attack-related stats by [FFAE00]10%[-] when using skills.
+  mandamiento:
+    nombre: Commandment of Piety
+    texto: 'If a critical strike occurs from skill use, decreases Crit Chance and Crit Damage of the target by [FFAE00]10%[-] each.
+
+      [00D5FF](Applies to both allies and enemies when entering battle, excludes Death Match, stacks up to 3 times)[-]'
   perfil:
     edad: 252 years old
     altura: 152cm
@@ -3466,6 +3737,17 @@ freyja_roja:
     texto: In [00D5FF]Demonic Beast Battle Nidhoggr[-], the hero's single-target attacks have a [00D5FF]Stance Cancel[-] effect. Increases all stats of allies by [FFAE00]4%[-] every time the hero inflicts
       damage using skills, up to [FFAE00]5% times[-]. The hero is given the additional race [00D5FF]Goddess[-], which is affected by Goddesses' Unique Abilities. If all allies on the battlefield are [00D5FF]Goddesses[-],
       [FFAE00]each[-] [00D5FF]Goddess ally[-] increases the hero's Attack-related stats by [FFAE00]10%[-].
+  reliquia_2:
+    nombre: Avatar of Skoll
+    texto: 'For [FFAE00]each[-] [00D5FF]Applicable Ally[-] participating in battle, their Crit Chance increases by [FFAE00]20%[-] and the hero''s Attack-related stats increase by [FFAE00]10%[-].
+
+      [C0C0C0]Applicable Allies: Unknown races and [Ragnarok][-]
+
+
+      When an [00D5FF]Applicable Ally[-] takes damage during the enemy''s turn, that ally recovers [FFAE00]15%[-] of Max HP at the start of the allies'' turn.
+
+
+      The hero steals [FFAE00]1 orb(s)[-] from the target''s Ultimate Move Gauge when inflicting damage [00D5FF]using a single-target attack[-].'
   perfil:
     altura: 190cm
     peso: 59kg
@@ -3504,6 +3786,11 @@ galland_of_truth_azul:
     nombre: Syn's Spear of Truth
     texto: If there is a [00D5FF]Coerced[-] enemy at the start of the battle, the hero's basic stats increase by [FFAE00]30%[-].\n\nThe hero's [00D5FF]Crit Chance[-] and [00D5FF]Crit Damage[-] increase
       by [FFAE00]10%[-] for [FFAE00]each[-] Buff [00D5FF]applied to the hero[-], up to a maximum of [FFAE00]50%[-].
+  mandamiento:
+    nombre: Commandment of Truth
+    texto: '[FFAE00]Petrifies[-] heroes who use Rank Up and Rank Down skills for [00D5FF]2 turns[-].
+
+      [00D5FF](Applies to both allies and enemies when entering battle, excludes Death Match)[-]'
   perfil:
     edad: 991 years old
     altura: 408cm
@@ -3534,6 +3821,11 @@ galland_of_truth_rojo:
     nombre: Syn's Spear of Truth
     texto: If there is a [00D5FF]Coerced[-] enemy at the start of the battle, the hero's basic stats increase by [FFAE00]30%[-].\n\nThe hero's [00D5FF]Crit Chance[-] and [00D5FF]Crit Damage[-] increase
       by [FFAE00]10%[-] for [FFAE00]each[-] Buff [00D5FF]applied to the hero[-], up to a maximum of [FFAE00]50%[-].
+  mandamiento:
+    nombre: Commandment of Truth
+    texto: '[FFAE00]Petrifies[-] heroes who use Rank Up and Rank Down skills for [00D5FF]2 turns[-].
+
+      [00D5FF](Applies to both allies and enemies when entering battle, excludes Death Match)[-]'
   perfil:
     edad: 991 years old
     altura: 408cm
@@ -3665,18 +3957,47 @@ gawain:
       [FFAE00]5x[-] Pierce Rate and [FFAE00]2x[-] Crit Damage Increase.\nDamage dealt [FFAE00]+[-][FFAE00]100%[-] against enemies affected by Fulmination.[-]'
   pasiva:
     nombre: Golden Warrior
-    texto: 'Increases all stats of [00D5FF]Applicable Allies[-] by [FFAE00]4%[-] and Max HP by [FFAE00]10%[-] for [FFAE00]each[-] one participating in battle.\n[C0C0C0]Applicable Allies: Unknown race and
-      [Four Knights of the Apocalypse][-]\n\nThe hero gains [00D5FF]Sun''s Blessing[-] at the start of the battle.\n[C0C0C0]Sun''s Blessing: Applicable Allies'' damage dealt or taken accumulate up to [FFAE00]300,000[-],
-      inflicting additional damage equal to [FF8000]80%[-] of the accumulated damage when the hero uses a skill.\nWhen fully stacked, the hero gains Light of Judgment for [FFAE00]2 turn(s)[-].\n[FFAE00]40%[-]
-      Damage Taken Suppression against single-target attacks (including counters).[-]\n\n[00D5FF]Applicable Allies[-] become [00D5FF]immune to stat decrease effects[-], and their final damage taken from
-      enemies decreases by [FF8000]50%[-].\n\nThe hero [00D5FF]Fulminates[-] an amount of the enemy''s Max HP equal to the damage the hero dealt via the [00D5FF]Brilliance[-] effect.\n[C0C0C0]Fulmination:
-      Fulminates up to [FFAE00]50%[-] of Max HP at the start of battle.\nWhen fully stacked, decreases the target''s Recovery Rate by [FFAE00]70%[-].\n(Max [FFAE00]300,000[-] Fulmination, takes priority
-      over Incineration)[-]\n\nWhen a [00D5FF][Four Knights of the Apocalypse] ally[-] survives with HP at or below [FFAE00]50%[-], that allied hero is granted [00D5FF]Light of Judgment[-] for [FFAE00]2
-      turn(s)[-]. [FFAE00](Once)[-]\n[C0C0C0]Light of Judgment: All stats [FFAE00]+20%[-], damage dealt [FFAE00]+80%[-].\nHP does not fall below [FFAE00]50%[-] (or below its value at the time of application,
-      if already under [FFAE00]50%[-]).[-]\n\nWhen [00D5FF]Light of Judgment[-] is removed from the hero, or when an [00D5FF]Applicable Ally[-] [00D5FF]uses a Talent[-], the hero gains [00D5FF]Brilliance[-]
-      for [FFAE00]3 turn(s)[-], and upon defeating an enemy, the hero gains [00D5FF]Light of Judgment[-] for [FFAE00]1 turn(s)[-]. (Limit: [FFAE00]1 time(s)[-])\n[C0C0C0]Brilliance: Attack-related stats
-      [FFAE00]+50%[-], Crit Chance [FFAE00]+100%[-].[-]\n\nFor [FFAE00]each[-] Buff active on the battlefield, [00D5FF]Applicable Allies[-]'' basic stats increase by [FFAE00]4%[-] and [00D5FF]damage dealt[-]
-      increases by [FF8000]10%[-]. [FFAE00](5 time(s))[-]'
+    texto: 'Increases all stats of [00D5FF]Applicable Allies[-] by [FFAE00]4%[-] and Max HP by [FFAE00]10%[-] for [FFAE00]each[-] one participating in battle.
+
+      [C0C0C0]Applicable Allies: Unknown race and [Four Knights of the Apocalypse][-]
+
+
+      The hero gains [00D5FF]Sun''s Blessing[-] at the start of the battle.
+
+      [C0C0C0]Sun''s Blessing: Applicable Allies'' damage dealt or taken accumulate up to [FFAE00]300,000[-], inflicting additional damage equal to [FF8000]80%[-] of the accumulated damage when the hero
+      uses a skill.
+
+      When fully accumulated, the hero gains Light of Judgment for [FFAE00]2 turn(s)[-].
+
+      [FFAE00]40%[-] Damage Taken Suppression against single-target attacks (including counters).[-]
+
+
+      [00D5FF]Applicable Allies[-] become [00D5FF]immune to stat decrease effects[-], and their final damage taken from enemies decreases by [FF8000]50%[-].
+
+
+      The hero [00D5FF]Fulminates[-] an amount of the enemy''s Max HP equal to the damage the hero dealt via the [00D5FF]Brilliance[-] effect.
+
+      [C0C0C0]Fulmination: Fulminates up to [FFAE00]50%[-] of Max HP at the start of battle.
+
+      Stacking the max number of times decreases the target''s final Recovery Rate by [FFAE00]70%[-].
+
+      (Max [FFAE00]300,000[-] Fulmination, takes priority over Incineration)[-]
+
+
+      When a [00D5FF][Four Knights of the Apocalypse] ally[-] survives with HP at or below [FFAE00]50%[-], that allied hero is granted [00D5FF]Light of Judgment[-] for [FFAE00]2 turn(s)[-]. [FFAE00](Once)[-]
+
+      [C0C0C0]Light of Judgment: All stats [FFAE00]+20%[-], damage dealt [FFAE00]+80%[-].
+
+      HP does not fall below [FFAE00]50%[-] (or below its value at the time of application, if already under [FFAE00]50%[-]).[-]
+
+
+      When [00D5FF]Light of Judgment[-] is removed from the hero, or when an [00D5FF]Applicable Ally[-] [00D5FF]uses a Talent[-], the hero gains [00D5FF]Brilliance[-] for [FFAE00]3 turn(s)[-], and upon
+      defeating an enemy, the hero gains [00D5FF]Light of Judgment[-] for [FFAE00]1 turn(s)[-]. (Limit: [FFAE00]1 times[-])
+
+      [C0C0C0]Brilliance: Attack-related stats [FFAE00]+50%[-], Crit Chance [FFAE00]+100%[-].[-]
+
+
+      For [FFAE00]each[-] Buff active on the battlefield, [00D5FF]Applicable Allies[-]'' basic stats increase by [FFAE00]4%[-] and [00D5FF]damage dealt[-] increases by [FF8000]10%[-]. [FFAE00](5 times)[-]'
   perfil:
     edad: 16 years old
     altura: 225cm
@@ -3857,6 +4178,11 @@ gloxinia_of_repose_rojo:
     nombre: Spear of Gunnthra
     texto: In [00D5FF]PVP[-], increases basic stats of [00D5FF]Fairy allies[-] by [FFAE00]5%[-] for [FFAE00]every[-] [00D5FF]Fairy ally[-] participating in battle. Increases Fairy allies' [00D5FF]Crit Chance[-]
       by [FFAE00]5%[-] and [00D5FF]Crit Damage[-] by [FFAE00]10%[-] for [FFAE00]every[-] Debuff applied to enemies.\n[00D5FF](Limit [FFAE00]4 times[-])[-]
+  mandamiento:
+    nombre: Commandment of Repose
+    texto: 'Decreases Attack-related stats of heroes who [00D5FF]use 2 or more skills[-] in [FFAE00]1 turn[-] by [FFAE00]30%[-] for [FFAE00]2 turns[-] in PVP.
+
+      [00D5FF](Applies to both allies and enemies when entering battle. Applies before the second skill is activated)[-]'
   perfil:
     edad: Around 1,400 years old
     altura: 162cm
@@ -3892,6 +4218,11 @@ gloxinia_of_repose_verde:
     nombre: Spear of Gunnthra
     texto: In [00D5FF]PVP[-], increases basic stats of [00D5FF]Fairy allies[-] by [FFAE00]5%[-] for [FFAE00]every[-] [00D5FF]Fairy ally[-] participating in battle. Increases Fairy allies' [00D5FF]Crit Chance[-]
       by [FFAE00]5%[-] and [00D5FF]Crit Damage[-] by [FFAE00]10%[-] for [FFAE00]every[-] Debuff applied to enemies.\n[00D5FF](Limit [FFAE00]4 times[-])[-]
+  mandamiento:
+    nombre: Commandment of Repose
+    texto: 'Decreases Attack-related stats of heroes who [00D5FF]use 2 or more skills[-] in [FFAE00]1 turn[-] by [FFAE00]30%[-] for [FFAE00]2 turns[-] in PVP.
+
+      [00D5FF](Applies to both allies and enemies when entering battle. Applies before the second skill is activated)[-]'
   perfil:
     edad: Around 1,400 years old
     altura: 162cm
@@ -4033,6 +4364,14 @@ god_of_war_tyr_rojo:
     texto: 'For [FFAE00]each[-] [00D5FF]Applicable Ally[-] participating in battle, their basic stats increase by [FFAE00]5%[-] and the hero''s Crit Chance increases by [FFAE00]10%[-].\n[C0C0C0]Applicable
       Ally: Unknown race and [Ragnarok][-]\n\nIncreases [00D5FF]Applicable Allies''[-] [00D5FF]damage dealt[-] to Debuffed enemies by [FFAE00]50%[-].\n\nWhen the hero uses a skill, Crit Damage increases
       by [FFAE00]2%[-] for every [FFAE00]1%[-] of their HP diminished.'
+  unidad:
+    nombre: Unity of the Battle God
+    texto: 'Increases Crit Defense of [00D5FF]applicable allies[-] with a Unity effect by [FFAE00]20%[-].
+
+      [00D5FF](Unity effect is enhanced based on Ultimate Move level)[-]
+
+
+      [00D5FF]Applicable Ally: [Ragnarok], Unknown Race[-]'
   perfil:
     altura: 175cm
     peso: 63kg
@@ -4071,6 +4410,14 @@ god_of_war_tyr_verde:
     texto: 'For [FFAE00]each[-] [00D5FF]Applicable Ally[-] participating in battle, their basic stats increase by [FFAE00]5%[-] and the hero''s Crit Chance increases by [FFAE00]10%[-].\n[C0C0C0]Applicable
       Ally: Unknown race and [Ragnarok][-]\n\nIncreases [00D5FF]Applicable Allies''[-] [00D5FF]damage dealt[-] to Debuffed enemies by [FFAE00]50%[-].\n\nWhen the hero uses a skill, Crit Damage increases
       by [FFAE00]2%[-] for every [FFAE00]1%[-] of their HP diminished.'
+  unidad:
+    nombre: Unity of the Battle God
+    texto: 'Increases Crit Defense of [00D5FF]applicable allies[-] with a Unity effect by [FFAE00]20%[-].
+
+      [00D5FF](Unity effect is enhanced based on Ultimate Move level)[-]
+
+
+      [00D5FF]Applicable Ally: [Ragnarok], Unknown Race[-]'
   perfil:
     altura: 175cm
     peso: 63kg
@@ -4170,6 +4517,17 @@ goddess_of_beauty_freyja_azul:
     texto: In [00D5FF]Demonic Beast Battle Nidhoggr[-], the hero's single-target attacks have a [00D5FF]Stance Cancel[-] effect. Increases all stats of allies by [FFAE00]4%[-] every time the hero inflicts
       damage using skills, up to [FFAE00]5% times[-]. The hero is given the additional race [00D5FF]Goddess[-], which is affected by Goddesses' Unique Abilities. If all allies on the battlefield are [00D5FF]Goddesses[-],
       [FFAE00]each[-] [00D5FF]Goddess ally[-] increases the hero's Attack-related stats by [FFAE00]10%[-].
+  reliquia_2:
+    nombre: Avatar of Skoll
+    texto: 'For [FFAE00]each[-] [00D5FF]Applicable Ally[-] participating in battle, their Crit Chance increases by [FFAE00]20%[-] and the hero''s Attack-related stats increase by [FFAE00]10%[-].
+
+      [C0C0C0]Applicable Allies: Unknown races and [Ragnarok][-]
+
+
+      When an [00D5FF]Applicable Ally[-] takes damage during the enemy''s turn, that ally recovers [FFAE00]15%[-] of Max HP at the start of the allies'' turn.
+
+
+      The hero steals [FFAE00]1 orb(s)[-] from the target''s Ultimate Move Gauge when inflicting damage [00D5FF]using a single-target attack[-].'
   perfil:
     altura: 190cm
     peso: 59kg
@@ -4207,6 +4565,17 @@ goddess_of_beauty_freyja_verde:
     texto: In [00D5FF]Demonic Beast Battle Nidhoggr[-], the hero's single-target attacks have a [00D5FF]Stance Cancel[-] effect. Increases all stats of allies by [FFAE00]4%[-] every time the hero inflicts
       damage using skills, up to [FFAE00]5% times[-]. The hero is given the additional race [00D5FF]Goddess[-], which is affected by Goddesses' Unique Abilities. If all allies on the battlefield are [00D5FF]Goddesses[-],
       [FFAE00]each[-] [00D5FF]Goddess ally[-] increases the hero's Attack-related stats by [FFAE00]10%[-].
+  reliquia_2:
+    nombre: Avatar of Skoll
+    texto: 'For [FFAE00]each[-] [00D5FF]Applicable Ally[-] participating in battle, their Crit Chance increases by [FFAE00]20%[-] and the hero''s Attack-related stats increase by [FFAE00]10%[-].
+
+      [C0C0C0]Applicable Allies: Unknown races and [Ragnarok][-]
+
+
+      When an [00D5FF]Applicable Ally[-] takes damage during the enemy''s turn, that ally recovers [FFAE00]15%[-] of Max HP at the start of the allies'' turn.
+
+
+      The hero steals [FFAE00]1 orb(s)[-] from the target''s Ultimate Move Gauge when inflicting damage [00D5FF]using a single-target attack[-].'
   perfil:
     altura: 190cm
     peso: 59kg
@@ -4254,6 +4623,11 @@ goddess_of_fate_skuld_verde:
     texto: 'For [FFAE00]each[-] [00D5FF]Applicable Ally[-] participating in battle, the hero''s Max HP increases by [FFAE00]10%[-] and Crit Damage increases by [FFAE00]30%[-].\n[C0C0C0]Applicable Allies:
       Giants and [Ragnarok][-]\n\nGains [00D5FF]Stance Cancel Immunity[-] for [FFAE00]1 turn(s)[-] at the start of the battle.\n\nIf the hero is assuming a Stance, [00D5FF]Applicable Allies''[-] damage
       taken from enemy skills does not exceed [FFAE00]50%[-] of Max HP.\n\nSurviving with [FFAE00]50%[-] HP or less removes all Debuffs from the hero and fully restores HP. [FFAE00](Once)[-]'
+  unidad:
+    nombre: Unity of Foresight
+    texto: 'Increases HP-related stats of allies with a Unity effect by 3%[-].
+
+      [00D5FF](Effect is enhanced based on Ultimate Move level)[-]'
   perfil:
     altura: 173cm
     peso: 61kg
@@ -7218,6 +7592,11 @@ ludociel_lr:
   reliquia:
     nombre: Angurvadal
     texto: For each ally from [00D5FF][The Four Archangels][-] on the battlefield, increases the hero's damage dealt to enemies by [FFAE00]5%[-] and decreases the hero's damage taken by [FFAE00]5%[-].
+  gracia:
+    nombre: Grace of Flash
+    texto: 'Increases the hero''s attack by [FFAE00]5%[-] for [FFAE00]each[-] Stance or Buff on the enemy when using a skill.
+
+      [00D5FF](Applies before skill activation)[-]'
   perfil:
     edad: 22 years old
     altura: 165cm
@@ -7247,6 +7626,11 @@ ludociel_of_flash_azul:
   reliquia:
     nombre: Frigg's Gauntlet
     texto: Does not have a special effect, but greatly increases the basic stats of the Holy Relic.
+  gracia:
+    nombre: Grace of Flash
+    texto: '[00D5FF]Evades[-] [00D5FF]Petrify, Freeze, and Stun[-] effects for [FFAE00]2 turns[-] at the start of the battle.
+
+      [00D5FF](Includes Unique and Commandment effects, excludes Ultimate Moves, excludes Death Match)[-]'
   perfil:
     edad: 6,000 years old
     altura: 188cm
@@ -7276,6 +7660,11 @@ ludociel_of_flash_verde:
   reliquia:
     nombre: Frigg's Gauntlet
     texto: Does not have a special effect, but greatly increases the basic stats of the Holy Relic.
+  gracia:
+    nombre: Grace of Flash
+    texto: '[00D5FF]Evades[-] [00D5FF]Petrify, Freeze, and Stun[-] effects for [FFAE00]2 turns[-] at the start of the battle.
+
+      [00D5FF](Includes Unique and Commandment effects, excludes Ultimate Moves, excludes Death Match)[-]'
   perfil:
     edad: 6,000 years old
     altura: 188cm
@@ -7314,6 +7703,9 @@ mael_of_sunshine_claro:
     nombre: Fafnir's Spirit Gauntlets
     texto: Increases the hero's damage dealt by [FFAE00]20%[-], up to [FFAE00]60%[-], when a [00D5FF]Goddess ally[-] uses a single-target attack. Increases the hero's Attack-related stats by [FFAE00]10%[-],
       up to [FFAE00]30%[-], when a [00D5FF]Goddess ally[-] uses an all-target attack.
+  gracia:
+    nombre: Grace of Sunshine
+    texto: Increases the hero's damage dealt by [FFAE00]20%[-].
   perfil:
     edad: 3,500 years old
     altura: 187cm
@@ -7659,6 +8051,11 @@ melascula_of_faith_azul:
     nombre: Gunnthra's Darkness
     texto: Increases Attack-related stats of allies with the [00D5FF]Revival[-] effect by [FFAE00]30%[-], then increases allies' basic stats by [FFAE00]3%[-] for [FFAE00]each[-] Ignite effect applied to
       enemies, up to [FFAE00]30% times[-].
+  mandamiento:
+    nombre: Commandment of Faith
+    texto: 'At the end of every turn, applies [FFAE00]2[-] [00D5FF]Ignite[-] effects for [FFAE00]5 turns[-] on heroes who have not used skills in PVP.
+
+      [00D5FF](Applies to both allies and enemies when entering battle)[-]'
   perfil:
     edad: 362 years old
     altura: 154cm
@@ -7698,6 +8095,11 @@ melascula_of_faith_rojo:
     nombre: Gunnthra's Darkness
     texto: Increases Attack-related stats of allies with the [00D5FF]Revival[-] effect by [FFAE00]30%[-], then increases allies' basic stats by [FFAE00]3%[-] for [FFAE00]each[-] Ignite effect applied to
       enemies, up to [FFAE00]30% times[-].
+  mandamiento:
+    nombre: Commandment of Faith
+    texto: 'At the end of every turn, applies [FFAE00]2[-] [00D5FF]Ignite[-] effects for [FFAE00]5 turns[-] on heroes who have not used skills in PVP.
+
+      [00D5FF](Applies to both allies and enemies when entering battle)[-]'
   perfil:
     edad: 362 years old
     altura: 154cm
@@ -7728,6 +8130,11 @@ melascula_of_faith_verde:
     nombre: Gunnthra's Darkness
     texto: Increases Attack-related stats of allies with the [00D5FF]Revival[-] effect by [FFAE00]30%[-], then increases allies' basic stats by [FFAE00]3%[-] for [FFAE00]each[-] Ignite effect applied to
       enemies, up to [FFAE00]30% times[-].
+  mandamiento:
+    nombre: Commandment of Faith
+    texto: 'At the end of every turn, applies [FFAE00]2[-] [00D5FF]Ignite[-] effects for [FFAE00]5 turns[-] on heroes who have not used skills in PVP.
+
+      [00D5FF](Applies to both allies and enemies when entering battle)[-]'
   perfil:
     edad: 362 years old
     altura: 154cm
@@ -8141,11 +8548,23 @@ mona_azul:
       for [FFAE00]4 turns[-].'
   pasiva:
     nombre: '[The Phantoms]'
-    texto: 'For [FFAE00]each[-] [00D5FF]Applicable Ally[-] participating in battle, their basic stats increase by [FFAE00]5%[-] and [00D5FF]damage dealt[-] by [FFAE00]25%[-].\n[C0C0C0]Applicable Allies:
-      [The Phantoms][-]\n\nWhen the hero [00D5FF]enters the battle from the Secondary Slot[-], it grants [00D5FF]Guardian''s Breeze[-] to [00D5FF]Applicable Allies[-] for [FFAE00]2 turns[-] and steals [FFAE00]1
-      orb(s)[-] from each enemy''s Ultimate Move Gauge.\n[C0C0C0]Guardian''s Breeze: Damage dealt with single-target attacks [FFAE00]+100%[-].\nDamage taken from skills during the enemy''s turn does not
-      exceed [FF8000]50%[-] of Max HP.[-]\n\nIf the hero decreases an enemy''s Ultimate Move Gauge, [00D5FF]Applicable Allies[-] recover [FF8000]10%[-] of Max HP, and their Attack increases by [FF8000]10%[-],
-      up to [FF8000]30%[-].\n\nIn [00D5FF]PVP[-], enemies who are not [00D5FF][The Phantoms][-] have their Recovery Rate decreased by [FFAE00]70%[-] at the start of the battle for [FFAE00]3 turn(s)[-].'
+    texto: 'For [FFAE00]each[-] [00D5FF]Applicable Ally[-] participating in battle, their basic stats increase by [FFAE00]5%[-] and [00D5FF]damage dealt[-] by [FFAE00]25%[-].
+
+      [C0C0C0]Applicable Allies: [The Phantoms][-]
+
+
+      When the hero [00D5FF]enters the battle from the Secondary Slot[-], it grants [00D5FF]Guardian''s Breeze[-] to [00D5FF]Applicable Allies[-] for [FFAE00]2 turns[-] and steals [FFAE00]1 orb(s)[-] from
+      each enemy''s Ultimate Move Gauge.
+
+      [C0C0C0]Guardian''s Breeze: Damage dealt with single-target attacks [FFAE00]+100%[-].
+
+      Damage taken from skills during the enemy''s turn does not exceed [FF8000]50%[-] of Max HP.[-]
+
+
+      If the hero decreases an enemy''s Ultimate Move Gauge, [00D5FF]Applicable Allies[-] recover [FF8000]10%[-] of Max HP, and their Attack increases by [FF8000]10%[-], up to [FF8000]30%[-].
+
+
+      In [00D5FF]PVP[-], enemies who are not [00D5FF][The Phantoms][-] have their final Recovery Rate decreased by [FFAE00]70%[-] at the start of the battle for [FFAE00]3 turn(s)[-].'
   reliquia:
     nombre: Claiomh Solais
     texto: 'Increases HP-related stats of [00D5FF]Applicable Allies[-] participating in battle by [FFAE00]20%[-].\n[C0C0C0]Applicable Allies: [The Phantoms][-]'
@@ -8310,6 +8729,11 @@ monspeet_of_reticence_rojo:
     nombre: Nastrond's Flame
     texto: Applies [FFAE00]2[-] [00D5FF]Ignite[-] effects on all enemies for [FFAE00]3 turns[-] at the start of the allies' turn. Applies [FFAE00]1[-] additional Ignite effect if allies participating in
       battle are [00D5FF]all Demons[-]. [FFAE00]Each[-] [00D5FF]Ignite[-] effect on enemies increases allies' damage dealt by [FFAE00]3%[-].\n[00D5FF](Limit [FFAE00]10 time(s)[-])[-]
+  mandamiento:
+    nombre: Commandment of Reticence
+    texto: 'Prevents Ultimate Move Gauges from filling through skill use in PVP.
+
+      [00D5FF](Applies to both allies and enemies when entering battle)[-]'
   perfil:
     edad: 415 years old
     altura: 182cm
@@ -8343,6 +8767,11 @@ monspeet_of_reticence_verde:
     nombre: Nastrond's Flame
     texto: Applies [FFAE00]2[-] [00D5FF]Ignite[-] effects on all enemies for [FFAE00]3 turns[-] at the start of the allies' turn. Applies [FFAE00]1[-] additional Ignite effect if allies participating in
       battle are [00D5FF]all Demons[-]. [FFAE00]Each[-] [00D5FF]Ignite[-] effect on enemies increases allies' damage dealt by [FFAE00]3%[-].\n[00D5FF](Limit [FFAE00]10 time(s)[-])[-]
+  mandamiento:
+    nombre: Commandment of Reticence
+    texto: 'Prevents Ultimate Move Gauges from filling through skill use in PVP.
+
+      [00D5FF](Applies to both allies and enemies when entering battle)[-]'
   perfil:
     edad: 415 years old
     altura: 182cm
@@ -8626,6 +9055,11 @@ nightmare_sabunak_rojo:
     texto: 'Increases [00D5FF]Applicable Allies''[-] basic stats by [FFAE00]4%[-] for [FFAE00]each[-] one participating in battle.\n[C0C0C0]Applicable Ally: [Sacrifice] and [The Seven Catastrophes][-]\nRemoves
       all Debuffs from the hero when gaining [00D5FF]Dark Moon''s Shield[-].\n\nIf the hero has a [00D5FF]Dark Moon''s Shield[-] Buff, [00D5FF]Applicable Allies''[-] damage taken from enemy skills does
       not exceed [FFAE00]60%[-] of their Max HP.'
+  unidad:
+    nombre: Afterimage Trauma (Unity)
+    texto: 'Increases Attack-related stats of allies with a Unity effect by [FFAE00]8%[-] and decreases their Defense-related stats by [FFAE00]5%[-].
+
+      [00D5FF](Attack-related Stats Increase effect is enhanced based on Ultimate Move level)[-]'
   perfil:
     altura: 155cm
     voz: Kana Ueda
@@ -8661,6 +9095,11 @@ nightmare_salos_verde:
       a skill on that ally, the enemy is inflicted with [00D5FF]Cursed Chains[-] for [FFAE00]1 turn[-].\n[C0C0C0]Cursed Chains: Attack-related stats [FFAE00]-20%[-] (Stacks [FFAE00]3 times[-])[-]\n\nWhen
       an ally with [00D5FF]Chains of the Covenant[-] attacks an enemy afflicted with [00D5FF]Cursed Chains[-], their Attack-related stats increase by [FFAE00]30%[-].\n\nInflicts additional damage equal
       to [FF8000]600%[-] of the target''s increased Defense when the hero uses a skill.'
+  unidad:
+    nombre: Nightmare Trauma (Unity)
+    texto: 'Increases HP-related stats of allies with a Unity effect by 15% and decreases their Defense-related stats by [FFAE00]5%[-].
+
+      [00D5FF](HP-related Stats Increase effect is enhanced based on Ultimate Move level)[-]'
   perfil:
     altura: 170cm
     voz: Yui Ishikawa
@@ -10061,6 +10500,11 @@ repose_of_souls_hel_verde:
       Attack by [FFAE00]30%[-] for [FFAE00]2 turns[-] when removed.[-]\n\nWhen an [00D5FF]Applicable Ally[-] dies they are granted [00D5FF]Retrogression[-] for [FFAE00]2 turns[-].\n[00D5FF](Limit [FFAE00]once[-])[-]\n\nWhenever
       [00D5FF]Retrogression[-] is applied to an [00D5FF]Applicable Ally[-] all stats of the hero increase by [FFAE00]15%[-] and [00D5FF]Applicable Allies''[-] damage dealt increases by [FFAE00]15%[-].\n[00D5FF](Limit
       [FFAE00]2 times[-])[-]'
+  unidad:
+    nombre: Unity of Souls
+    texto: 'Increases Crit Resistance of allies with a Unity effect by 20%[-].
+
+      [00D5FF](Crit Resistance effect is enhanced based on Ultimate Move level)[-]'
   perfil:
     altura: 158cm
     peso: 37kg
@@ -10229,6 +10673,11 @@ roxy_of_madness_azul:
   reliquia:
     nombre: Saw Blade of Greed
     texto: Increases the hero's basic stats by [FFAE00]3%[-] and Crit Damage by [FFAE00]30%[-] for [FFAE00]each[-] [00D5FF]Human ally[-] in battle.
+  unidad:
+    nombre: Unity of Madness
+    texto: 'Increases Attack-related stats of Human heroes with a Unity effect by [FFAE00]3%[-].
+
+      [00D5FF](Unity effect is enhanced based on Ultimate Move level)[-]'
   perfil:
     edad: 27 years old
     altura: 168cm
@@ -10259,6 +10708,11 @@ roxy_of_madness_rojo:
   reliquia:
     nombre: Saw Blade of Greed
     texto: Increases the hero's basic stats by [FFAE00]3%[-] and Crit Damage by [FFAE00]30%[-] for [FFAE00]each[-] [00D5FF]Human ally[-] in battle.
+  unidad:
+    nombre: Unity of Madness
+    texto: 'Increases Attack-related stats of Human heroes with a Unity effect by [FFAE00]3%[-].
+
+      [00D5FF](Unity effect is enhanced based on Ultimate Move level)[-]'
   perfil:
     edad: 27 years old
     altura: 168cm
@@ -10349,6 +10803,9 @@ sariel_of_tornado_rojo:
   reliquia:
     nombre: Njord's Wind Gauntlets
     texto: Increases basic stats by [FFAE00]8%[-] if the hero deals Crit Damage with a skill.\n[00D5FF](Limit 5% time(s))[-]
+  gracia:
+    nombre: Grace of Tornado
+    texto: If a Critical Strike occurs when the hero attacks an enemy, ignores [FFAE00]50%[-] of the enemy's Crit Defense.
   perfil:
     cumpleanos: 10/4
     voz: Shun Horie
@@ -10763,6 +11220,9 @@ tarmiel_of_ocean_azul:
   reliquia:
     nombre: Hvergelmir Wave Bracelets
     texto: Decreases allies' damage taken by [FFAE00]20%[-]\n when in a stance, and increases damage dealt by counters by [FFAE00]30%[-].
+  gracia:
+    nombre: Grace of Ocean
+    texto: When taking damage during the enemy's turn, the hero recovers HP equal to [FFAE00]150%[-] of Defense at the start of the allies' turn.
   perfil:
     cumpleanos: 7/13
     voz: Satoshi Tsuruoka
@@ -12233,6 +12693,11 @@ zeldris_of_piety_azul:
     nombre: Tearing Sword of Gunnthra
     texto: If the hero's Ultimate Move Gauge is decreased, or if the hero's skill use decreases an enemy's Ultimate Move Gauge, increases allies' basic stats by [FFAE00]6%[-] for [FFAE00]each[-] Ultimate
       Move Gauge orb removed, up to [FFAE00]5 times[-]\n[00D5FF](Excludes depletion from Ultimate Move use)[-]
+  mandamiento:
+    nombre: Commandment of Piety
+    texto: 'Depletes [FFAE00]1 orb(s)[-] from the Ultimate Move Gauge and removes Debuffs when moving skills.
+
+      [00D5FF](Applies to both allies and enemies when entering battle, excludes Death Match)[-]'
   perfil:
     edad: 252 years old
     altura: 152cm
@@ -12263,6 +12728,11 @@ zeldris_of_piety_rojo:
     nombre: Tearing Sword of Gunnthra
     texto: If the hero's Ultimate Move Gauge is decreased, or if the hero's skill use decreases an enemy's Ultimate Move Gauge, increases allies' basic stats by [FFAE00]6%[-] for [FFAE00]each[-] Ultimate
       Move Gauge orb removed, up to [FFAE00]5 times[-]\n[00D5FF](Excludes depletion from Ultimate Move use)[-]
+  mandamiento:
+    nombre: Commandment of Piety
+    texto: 'Depletes [FFAE00]1 orb(s)[-] from the Ultimate Move Gauge and removes Debuffs when moving skills.
+
+      [00D5FF](Applies to both allies and enemies when entering battle, excludes Death Match)[-]'
   perfil:
     edad: 252 years old
     altura: 152cm
@@ -12300,7 +12770,7 @@ highest_ranking_demon_cusack_verde:
       [00D5FF]Weak Point: 3x damage against Debuffed enemies.[-]'
   pasiva:
     nombre: The Master's Teachings
-    texto: 'For [FFAE00]each[-] [00D5FF]Demon ally[-] participating in battle, allies'' basic stats increase by [FFAE00]6%[-] and their Max HP increase by [FFAE00]10%[-].
+    texto: 'For [FFAE00]each[-] [00D5FF]Demon ally[-] participating in battle, their basic stats increase by [FFAE00]6%[-] and their Max HP increase by [FFAE00]10%[-].
 
 
       If the same [00D5FF]Demon ally[-] uses [FFAE00]2 skills[-] in a single turn it grants an effect that increases [00D5FF]Demon allies''[-] [00D5FF]damage dealt[-] by [FFAE00]70%[-] for [FFAE00]2 turn(s)[-]
@@ -12395,12 +12865,12 @@ bloody_ellie_claro:
       Deals additional damage equal to [FFAE00][FFAE00]50%[-][-] of the final damage dealt to all enemies participating in battle.[-]'
   pasiva:
     nombre: Crimson Goddess
-    texto: 'For [FFAE00]each[-] [00D5FF]Goddess ally[-] participating in battle, their stats increase by [FFAE00]5%[-], and the hero''s [00D5FF]damage dealt[-] increases by [FF8000]30%[-].
+    texto: 'For [FFAE00]each[-] [00D5FF]Goddess ally[-] participating in battle, all their stats increase by [FFAE00]5%[-], and the hero''s [00D5FF]damage dealt[-] increases by [FF8000]30%[-].
 
 
       Gains [00D5FF]Enchant: "Ark"[-] for [FFAE00]2 turn(s)[-] at the start of the battle.
 
-      [C0C0C0]Enchant: "Ark": Goddess allies ignore damage increased from skill effects.
+      [C0C0C0]Enchant: "Ark": Goddess allies ignore damage increased from skill effects of enemies.
 
       The hero is immune to Buffs and Debuffs, excluding those applied by the hero.[-]
 
