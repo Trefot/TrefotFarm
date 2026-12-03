@@ -1,6 +1,6 @@
 """Lumen Farm: farmeo automatico para 7DS Grand Cross."""
 
-__version__ = "0.49.4-alpha"
+__version__ = "0.49.5-alpha"
 
 
 def _yaml_rapido():

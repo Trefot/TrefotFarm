@@ -857,7 +857,7 @@ class DemonioTiempoReal(Modo):
     def _cerrar_diario(self, resultado: str):
         if self.diario.pelea is not None and not self.diario.pelea.get("equipo"):
             self.diario.pelea["equipo"] = self.equipo_de_la_sesion() or []
-        self.diario.terminar(resultado)
+        self.diario.terminar(resultado, getattr(self, "fase_pelea", 1))  # en que fase gano o perdio
 
     def _contar_heroes(self, mano):
         for c in mano:
@@ -870,7 +870,8 @@ class DemonioTiempoReal(Modo):
         if self.diario.pelea is not None:
             self.diario.confirmar(self.decision_pendiente, False)
             self.decision_pendiente = self.diario.decision(
-                1, self.turno_diario or None, len(self.diario.pelea["turnos"]) + 1, mano, idx,
+                getattr(self, "fase_pelea", 1), self.turno_diario or None, len(self.diario.pelea["turnos"]) + 1,
+                mano, idx,
                 getattr(self.jugador, "razones", None), confirmada=False)
             if self.decision_pendiente is not None:
                 self.decision_pendiente["observacion"] = self.jugador.observacion
@@ -1013,12 +1014,15 @@ class DemonioTiempoReal(Modo):
         return int(m.group(1)) if m else None
 
     def _mirar_fase(self, p):
-        """Al empezar cada turno. Las estrategias pueden tener otra prioridad por fase (en Indura, la 3.a: un objetivo).
+        """Al empezar cada turno. Las estrategias pueden tener otra prioridad por fase (en Indura, la 1.a y la 3.a) y
+        el juego Inteligente juega y aprende por fase.
         Solo avanza: la fase siguiente vale con una lectura; un salto mayor, si se lee igual dos turnos seguidos (una
         mala lectura no debe cambiar la forma de jugar)."""
         leida = self.leer_fase(p)
         if leida is not None and leida > self.fase_pelea and (leida == self.fase_pelea + 1 or leida == self.fase_leida):
             self.fase_pelea = leida
+            # Inteligente tambien: lo aprendido y las mecanicas van por fase (antes creia toda la pelea en la 1)
+            self.jugador.fase = leida
             self.log(f"Fase {leida} de {self.nombre}.", "info")
         self.fase_leida = leida
 
