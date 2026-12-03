@@ -96,7 +96,7 @@ class Flujo(unittest.TestCase):
         self.m.abrir_sala(F["sala_vacia"], (0, 0))
         self.assertIsNone(self.m.sala_propia(F["sala_con_amigo"], (0, 0)))
         self.assertEqual(self.clics[-1], "sala_preparacion")
-        self.m.sala_propia(F["sala_con_amigo"], (0, 0))  # no lo vuelve a pulsar (lo quitaria)
+        self.m.sala_propia(F["sala_con_amigo"], (0, 0))  # enseguida no lo repite: el toque puede estar entrando
         self.assertEqual(self.clics.count("sala_preparacion"), 1)
         self.assertEqual(self.m.sala_propia(F["pelea"], (0, 0)), "pelea_corta")
 
@@ -111,15 +111,25 @@ class Flujo(unittest.TestCase):
         self.m.abrir_sala(F["sala_vacia"], (0, 0))
         with mock.patch.object(M.AMIGO_LISTO, "buscar", return_value=None):
             self.m.sala_propia(F["sala_con_amigo"], (0, 0))
+            self.m.preparar_en -= 7  # tampoco espera a que la otra este lista para repetirlo
             self.m.sala_propia(F["sala_con_amigo"], (0, 0))
-        self.assertEqual(self.clics.count("sala_preparacion"), 1)
+        self.assertEqual(self.clics.count("sala_preparacion"), 2)
 
     def test_vuelve_a_pulsar_si_su_toque_no_entro(self):
+        # 2026-12-03: la sala se quedaba como en esta captura (la otra lista, yo "Preparing for Battle") sin empezar
         self.m.abrir_sala(F["sala_vacia"], (0, 0))
-        self.m.sala_propia(F["sala_con_amigo"], (0, 0))
-        self.m.listo_en -= 11  # 11 s despues, la otra lista y debajo de mi sigue "Preparing for Battle"
-        self.m.sala_propia(F["sala_con_amigo"], (0, 0))
-        self.assertEqual(self.clics.count("sala_preparacion"), 2)
+        for _ in range(3):
+            self.m.sala_propia(F["sala_con_amigo"], (0, 0))
+            self.m.preparar_en -= 7
+        self.assertEqual(self.clics.count("sala_preparacion"), 3)
+
+    def test_ya_lista_no_pulsa_preparation(self):
+        # con las dos listas el boton grande es "Death Match Start" y "Cancel Preparation" va aparte
+        self.m.abrir_sala(F["sala_vacia"], (0, 0))
+        with mock.patch.object(M.SALA_EMPEZAR, "esta", return_value=False):
+            self.m.sala_propia(F["sala_lista_empezar"], (0, 0))
+        self.assertNotIn("sala_preparacion", self.clics)
+        self.assertNotIn(M.PUNTO_PREPARACION, self.clics)
 
     def test_sola_en_la_sala_no_pulsa(self):
         self.m.abrir_sala(F["sala_vacia"], (0, 0))
@@ -154,7 +164,7 @@ class Flujo(unittest.TestCase):
 
     def test_los_dos_listos_pulsa_death_match_start(self):
         self.m.abrir_sala(F["sala_vacia"], (0, 0))
-        self.m.listo_en = M.time.time()  # ya pulso Preparation Complete
+        self.m.preparar_en = M.time.time()  # ya pulso Preparation Complete
         self.assertIsNone(self.m.sala_propia(F["sala_lista_empezar"], (0, 0)))
         self.assertEqual(self.clics, ["sala_empezar"])
         self.assertTrue(M.SALA_EMPEZAR.esta(F["sala_lista_empezar"], 0.8))

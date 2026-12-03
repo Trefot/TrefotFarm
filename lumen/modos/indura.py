@@ -620,14 +620,17 @@ class DemonioTiempoReal(Modo):
         otro_dentro = en_sala and (amigo_listo or not SALA_INVITAR.esta(p, 0.8))
         if otro_dentro:
             self.otro_desde = getattr(self, "otro_desde", None) or ahora
-            listo_en = getattr(self, "listo_en", 0.0)
-            # Pulsar una vez al entrar la otra cuenta. Otra vez solo si ella ya esta lista y debajo de mi sigue
-            # "Preparing for Battle" (el toque no entro): pulsarlo estando listo lo quitaria.
-            if not listo_en or (amigo_listo and PREPARANDO.esta(p, 0.7) and ahora - listo_en >= 10.0):
+            # Pulsar mientras siga el boton grande "Preparation Complete": al estar lista esta cuenta el juego lo
+            # cambia por "Cancel Preparation" (otro sitio), asi que repetir no la quita. Antes se pulsaba una vez y
+            # solo se repetia si la otra cuenta ya estaba lista: si el toque no entraba, la sala se quedaba parada.
+            boton = SALA_PREPARACION.esta(p, 0.7)
+            sin_boton = not boton and PREPARANDO.esta(p, 0.7)  # el boton tapado (avisos), pero aun preparando
+            espera = 6.0 if boton else 12.0
+            if (boton or sin_boton) and ahora - getattr(self, "preparar_en", 0.0) >= espera:
+                self.preparar_en = ahora
                 self.log("La otra cuenta está en la sala. Pulso Preparation Complete.", "ok")
-                if not self.clic_si(SALA_PREPARACION, p, o, umbral=0.65, espera=2.0):
+                if not self.clic_si(SALA_PREPARACION, p, o, umbral=0.7, espera=2.0):
                     entrada.clic(PUNTO_PREPARACION, o, espera=2.0)
-                self.listo_en = ahora
             elif ahora - self.otro_desde > 90 and not getattr(self, "avisado_sala", False):
                 self.avisado_sala = True
                 self.log("La pelea no empieza con la otra cuenta en la sala. Te mando una foto al móvil.", "aviso")
@@ -636,7 +639,7 @@ class DemonioTiempoReal(Modo):
             return None
         if not self._en_sala_propia(p):
             return "abrir_sala"  # se cerro la sala o esta cargando la pelea (abrir_sala sabe esperar)
-        self.listo_en, self.otro_desde = 0.0, None  # sola en la sala (la otra cuenta se fue): empezar de cero
+        self.otro_desde, self.preparar_en = None, 0.0  # sola en la sala (la otra cuenta se fue): empezar de cero
         if ahora - self.invitado_en >= CADA_INVITACION:
             self.clic_si(SALA_INVITAR, p, o, umbral=0.8, espera=1.5)
         minutos = float(self.valores["minutos_sin_invitacion"])
@@ -647,6 +650,7 @@ class DemonioTiempoReal(Modo):
 
     def _empezar_pelea_corta(self):
         self.listo_en, self.otro_desde, self.avisado_sala = 0.0, None, False  # la proxima sala empieza de cero
+        self.preparar_en = 0.0
         self.lanzadas, self.libres_vistas = 0, None
         self.libres_antes, self.tocado_en, self.ultima_tocada, self.rechazadas = -1, 0.0, None, []
         self.log("¡Empieza la pelea! Lanzo 3 cartas y me salgo.", "ok")
