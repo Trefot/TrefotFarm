@@ -7,7 +7,7 @@ from lumen.modos import bestias_piso4, bestias_pisos1a3, fuerte_solgres, indura
 TODOS_LOS_MODOS = {m.id: m for m in (*bestias_pisos1a3.TODAS, PerrosPiso4, *bestias_piso4.TODOS, *indura.TODOS, *fuerte_solgres.TODOS)}
 
 # Cerrados hasta que funcionen bien: salen en gris ("proximamente") y no se pueden empezar ni poner en el plan.
-# Ratatoskr: el usuario lo cerro el 2026-11-09 (las mecanicas de los pisos 1-3 aun fallan en el juego).
-CERRADOS = {"rata_pisos1a3"}
+# Ratatoskr: cerrado el 2026-11-09 (sus mecanicas fallaban); reabierto el 2026-12-03 para probarlo en vivo.
+CERRADOS: set[str] = set()
 
 MODOS = {k: m for k, m in TODOS_LOS_MODOS.items() if k not in CERRADOS}

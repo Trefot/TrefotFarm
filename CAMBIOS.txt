@@ -29,6 +29,11 @@ Etapas previstas:
 
 CAMBIOS
 -------
+0.52.0-alpha
+  - Ratatoskr (Floor 1-3) se vuelve a abrir para probarlo en vivo: ya no sale como "Proximamente". Desde que se cerro
+    (2026-11-09) aprendio a ver troncos por su espiral, a marcar el objetivo en cada turno, el trio de desventajas
+    del Floor 3 y a no romper el tronco del centro en el Floor 2.
+
 0.51.2-alpha
   - Botin: las cartas ya tienen nombre y cuentan. En la victoria el juego no ensena la carta sino su reverso, que solo
     dice la rareza (gris R, morado SSR, rojo UR): eran los "Sin nombre (46/47/48)". Ahora se mira que carta de esa
