@@ -391,10 +391,10 @@ class Interfaz(unittest.TestCase):
         self.assertIsNone(f.plan_paso)
         self.assertFalse(f.plan_prueba)
         resultados = [r["resultado"] for r in f.plan_resultados]
-        self.assertEqual(resultados, ["ok", "fallo", "no_empezo", "sin_victoria"] + ["ok"] * 11)
+        self.assertEqual(resultados, ["ok", "fallo", "no_empezo", "sin_victoria"] + ["ok"] * (len(ids) - 4))
         self.assertIn("no empezó: Juego cerrado", f.plan_resultados[2]["motivo"])
         texto = informes[0]
-        self.assertIn("Resultado: 12 de 15 bien", texto)
+        self.assertIn(f"Resultado: {len(ids) - 3} de {len(ids)} bien", texto)
         self.assertIn("✗", texto)
         self.assertIn("KeyError", texto)
         self.assertIn(texto, enviados, "el informe tambien va al movil")
