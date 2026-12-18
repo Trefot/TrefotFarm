@@ -5751,3 +5751,17 @@ bloody_ellie_claro:
     ulti:
       descripcion: Área (Divine Judgment)
   estreno: '2026-11-25'
+covenant_of_light_ludociel_verde:
+  clave: '[Envoy of the Holy Night] Covenant of Light Ludociel'
+  nombre: Covenant of Light Ludociel
+  color: verde
+  raza: desconocida
+  roles: []
+  cartas:
+    skill_1:
+      descripcion: Un objetivo (Holy Flare)
+    skill_2:
+      descripcion: Apoyo (Celestial Blessing)
+    ulti:
+      descripcion: Un objetivo (Opening Greeting)
+  estreno: '2026-12-10'

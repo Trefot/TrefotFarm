@@ -200,6 +200,7 @@ capital punishment: 'Inflicts damage equal to 25% of the hero''s Max HP on one e
 captivating beauty: 'Applies Mark of Craving on one enemy for 1 turn, then inflicts Craving damage equal to 200% of Attack.
   Craving: 3x Pierce Rate Increase. Damage dealt to enemies with Mark of Craving +150%.'
 catapult: Inflicts damage equal to 120% of Attack on all enemies.
+celestial blessing: Removes Debuffs from all allies and increases all stats by 15% for 2 turn(s).
 celestial rain: 'Applies Peaceful Protection on all allies for 3 turns, then inflicts Pulverize damage equal to 400% of Attack
   on all enemies. Peaceful Protection: Basic stats +5% Increases the hero''s skill ranks when removed. Pulverize: 10% additional
   damage for each orb in the hero''s Ultimate Move Gauge.'
@@ -730,6 +731,8 @@ holy bell: 'Heals HP of all allies equal to 130% of Attack. Rejuvenates for 1 tu
   to 60% of recovered HP at the start of every turn.'
 holy blade: 'Inflicts Charge damage equal to 143% of Attack on all enemies and decreases their Crit Resistance by 20% for
   1 turn(s). Charge: Ignores Defense.'
+holy flare: 'Inflicts one enemy with an effect that increases their damage taken by 80% for 2 turn(s). After dealing Pierce
+  damage equal to 200% of Attack, removes 1 orb(s) from their Ultimate Move Gauge. Pierce: 3x Pierce Rate Increase.'
 holy light: For 1 turn(s), increases Attack of all allies by 15% and, if taking damage when attacked, applies an effect which
   decreases damage dealt by all enemies by 5% for 1 turn. (Can be stacked up to 3 times)
 holy strike: Inflicts damage equal to 120% of Attack on one enemy and depletes 1 Ultimate Move Gauge orb(s).
